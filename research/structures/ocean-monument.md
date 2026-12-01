@@ -1,6 +1,6 @@
 # Ocean Monument
 
-**Status:** Candidate; details not yet designed
+**Status:** Design proposal from the item progression pass; not implemented
 
 ## Progression Role
 
@@ -8,11 +8,15 @@ Optional ocean milestone for aquatic mobs and building resources.
 
 ## Build and Activation
 
-No player-built layout or activation behavior has been specified.
+Tier 3 optional, after the Deep Ocean. Prismarine only comes from guardians, so the
+player builds the monument shape underwater in `stone_bricks` with glass and a lodestone
+anchor around eight `gold_block`s (the vanilla core). Activation converts the shell into
+prismarine, prismarine bricks, dark prismarine and sea lanterns.
 
 ## Rewards and Unlocks
 
-Potential resources and encounters: Sponge, Guardians, Elder Guardians, and Prismarine.
+Guardians (prismarine shards and crystals) keep spawning; an elder guardian appears in
+the core (wet sponge -> sponge, tide trim template). Sponge rooms are not regenerated.
 
 ## Related Notes
 

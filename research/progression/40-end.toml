@@ -1,0 +1,156 @@
+# Stronghold, End access, the Dragon, and End resources.
+# Owner: end research pass. Schema: research/progression/README.md
+#
+# World assumption: the datapack keeps vanilla End terrain (noise_settings/end.json only
+# raises the lower density cutoff), the main-island biome keeps end_spike + end_platform,
+# and end_highlands keeps end_gateway_return + chorus_plant. End city structure sets are
+# not overridden, so End cities, End ships and chorus trees generate as in vanilla.
+# Strongholds are disabled (structure_set/strongholds.json is empty), so the portal room
+# is player-built.
+
+# Main End access. The vanilla portal room palette is stone bricks (mossy/cracked mixed
+# in), stone brick stairs, iron bars, a lava pool under the portal and a silverfish
+# spawner on the stairs. End portal frames are not obtainable in survival, so the player
+# places 12 gold blocks in the frame ring; validation turns them into empty End portal
+# frames and places the silverfish spawner. The player activates the portal with 12 eyes
+# (ender pearl + blaze powder). The crossing room chest refills as a vault.
+[[unlock]]
+id = "stronghold"
+name = "Stronghold portal room"
+tier = 5
+route = "main"
+note = "research/structures/stronghold"
+after = ["blaze_spawner"]
+method = "structure"
+summary = "Player-built stone-brick portal room with iron bars, stairs and a lava pool; validation converts 12 gold blocks into End portal frames that the player fills with ender eyes."
+build = ["stone_bricks", "cracked_stone_bricks", "stone_brick_stairs", "stone_brick_slab", "iron_bars", "lava_bucket", "gold_block", "ender_eye", "torch"]
+loot = ["chests/stronghold_crossing"]
+mobs = ["silverfish"]
+
+# Optional library module. Vanilla libraries are oak planks, bookshelves, oak fences
+# (chandeliers with torches), ladders and cobwebs. Validation activates a vault that
+# rolls the vanilla library chest table (books, enchanted books, paper, maps, compass,
+# eye armor trim).
+[[unlock]]
+id = "stronghold_library"
+name = "Stronghold Library"
+tier = 5
+route = "optional"
+note = "research/structures/stronghold-library"
+after = ["stronghold"]
+method = "vault"
+summary = "Two-storey oak-and-bookshelf library attached to the stronghold; validation activates a vault that uses the vanilla stronghold library loot."
+build = ["bookshelf", "oak_planks", "oak_fence", "ladder", "torch", "stone_bricks", "trial_key"]
+loot = ["chests/stronghold_library"]
+
+# Optional prison-cell module: stone bricks, iron bars, iron doors with stone buttons.
+# A trial spawner in the cell runs a silverfish encounter (silverfish are the only
+# stronghold mob) and its vault uses the corridor chest table, the second source of the
+# eye armor trim and Otherside disc.
+[[unlock]]
+id = "stronghold_prison"
+name = "Stronghold Prison"
+tier = 5
+route = "optional"
+note = "research/structures/stronghold-prison"
+after = ["stronghold"]
+method = "encounter"
+summary = "Stone-brick prison cells with iron bars and iron doors; validation places a silverfish trial spawner and a vault with the vanilla stronghold corridor loot."
+build = ["stone_bricks", "mossy_stone_bricks|cracked_stone_bricks", "iron_bars", "iron_door", "stone_button", "trial_key"]
+loot = ["chests/stronghold_corridor"]
+mobs = ["silverfish"]
+
+# Vanilla End fight. The End is not void: the main island, obsidian pillars with end
+# crystals, the exit portal and the gateways generate normally. The dragon drops XP and
+# the single dragon egg; dragon breath is collected with bottles during the fight or a
+# respawned fight (4 end crystals on the exit portal; crystals need ghast tears).
+[[unlock]]
+id = "the_end"
+name = "The End and Ender Dragon"
+tier = 5
+route = "main"
+note = "research/structures/the-end"
+after = ["stronghold"]
+method = "encounter"
+summary = "Enter through the activated portal, destroy the pillar crystals and defeat the Ender Dragon on the vanilla main island; grants end stone, endermen, the dragon egg and the first gateway."
+build = ["bow", "arrow", "cobblestone", "water_bucket", "iron_sword"]
+gives = ["end_stone", "dragon_egg", "obsidian"]
+mobs = ["enderman", "ender_dragon"]
+
+# Main End city access through a gateway (ender pearl). End cities generate naturally, so
+# this is an exploration unlock rather than a player-built structure. Purpur, end stone
+# bricks and end rods are mined from the city, the End ship holds the elytra (item frame)
+# and a dragon head on the bow, the chests use end_city_treasure (spire armor trim), and
+# shulkers are the renewable source of shells. Shulkers duplicate when hit by a shulker
+# bullet, so a captured shulker gives a renewable farm.
+[[unlock]]
+id = "end_city"
+name = "End City"
+tier = 5
+route = "main"
+note = "research/structures/end-city"
+after = ["the_end"]
+method = "structure"
+summary = "Reach the outer islands through an End gateway and raid naturally generated End cities and ships for elytra, dragon heads, purpur, end rods and shulkers."
+build = ["ender_pearl", "end_stone", "diamond_pickaxe"]
+gives = ["purpur_block", "purpur_pillar", "purpur_stairs", "end_stone_bricks", "end_rod", "elytra", "dragon_head", "chorus_flower", "chorus_fruit"]
+loot = ["chests/end_city_treasure"]
+mobs = ["shulker"]
+
+# Optional chorus garden in the highlands. Chorus trees generate naturally in
+# end_highlands; the player plants chorus flowers on end stone around the dragon egg as an
+# anchor. Validation makes end stone renewable (cobblestone next to the egg plinth slowly
+# turns into end stone, the End analogue of the mineshaft ore conversion).
+[[unlock]]
+id = "end_highlands"
+name = "End Highlands (chorus)"
+tier = 5
+route = "optional"
+note = "research/structures/the-end"
+after = ["end_city"]
+method = "structure"
+summary = "Chorus garden on an end stone platform anchored by the dragon egg; validation turns nearby cobblestone into end stone over time."
+build = ["dragon_egg", "end_stone", "end_stone_bricks", "chorus_flower", "end_rod"]
+gives = ["chorus_flower", "chorus_fruit"]
+
+[[process]]
+id = "end_stone_renewal"
+unlock = "end_highlands"
+requires = ["cobblestone"]
+gives = ["end_stone"]
+note = "Cobblestone next to the validated dragon egg plinth converts into end stone."
+
+[[process]]
+id = "dragon_breath_bottling"
+unlock = "the_end"
+requires = ["glass_bottle"]
+gives = ["dragon_breath"]
+note = "Collect the dragon's breath attack with glass bottles during the first or a respawned fight."
+
+[[process]]
+id = "dragon_respawn"
+unlock = "the_end"
+requires = ["end_crystal"]
+gives = ["dragon_breath", "mob:ender_dragon"]
+note = "Four end crystals on the exit portal respawn the dragon for more breath and XP; it never drops a second egg."
+
+[[process]]
+id = "endermite_from_pearls"
+requires = ["ender_pearl"]
+gives = ["mob:endermite"]
+note = "Thrown ender pearls have a 5% chance to spawn an endermite (vanilla)."
+
+[[process]]
+id = "shulker_duplication"
+unlock = "end_city"
+requires = ["mob:shulker"]
+gives = ["mob:shulker"]
+note = "A shulker hit by a shulker bullet can duplicate; captured shulkers make shells renewable."
+
+[[exclude]]
+reason = "Not obtainable in survival even with Silk Touch: End portal frames are only converted in place by the stronghold activation, chorus plants only drop chorus fruit."
+items = ["end_portal_frame", "chorus_plant"]
+
+[[exclude]]
+reason = "Infested blocks cannot be obtained in survival (Silk Touch does not work; they drop the plain block). Silverfish come from the stronghold spawner and prison trial spawner instead."
+items = ["infested_stone", "infested_cobblestone", "infested_stone_bricks", "infested_mossy_stone_bricks", "infested_cracked_stone_bricks", "infested_chiseled_stone_bricks", "infested_deepslate"]

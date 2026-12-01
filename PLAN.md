@@ -79,91 +79,26 @@ The starting island should not assume natural access to every hostile mob. The f
 controlled mob source and the point at which natural spawning becomes available remain
 design decisions.
 
-## Proposed Progression Outline
+## Progression Outline
 
-This is a provisional structure for discussion, not a final mandatory list. The main
-line should follow resource dependencies while each tier also contains optional content.
+The full tiered progression, with build requirements, rewards, optional routes, and item
+coverage, is in `research/ItemProgression.md`. It is backed by checked definitions in
+`research/progression/` and the solver `tools/progression.py`, which expands them through
+the vanilla 26.3 recipes, loot tables, and trades. The current proposal makes all 1534
+in-scope items obtainable, 1126 of them on the main line. Every main unlock can be built
+from earlier main-line content. Rates and runtime behaviour still need in-game validation.
 
-### Tier 1 - Early Overworld
+| Tier | Main line | Optional routes |
+| --- | --- | --- |
+| 0 - Starter island | Starter Island, Abandoned Camp restoration | - |
+| 1 - Early Overworld | Pasture, Beach, Village (4 professions), Mineshaft, Trail Ruins | Birch, Spruce, Savanna, Dappled Forest, Flower Meadow, Mushroom Island |
+| 2 - Developed Overworld | Dripstone Cave (renewable lava), Mineshaft Depths (first diamonds), Trial Chambers, Village Professions | Dark Forest, Jungle, Bamboo, Cherry, Mangrove, Lush Caves, Desert, Badlands, Snowy Tundra, Warm and Deep Ocean, Monster Room, Geode, Jungle Temple, Swamp Hut, Desert Well, Ocean Ruins, Shipwreck, Buried Treasure, Igloo, Sulfur Caves, Camp Cache |
+| 3 - Advanced Overworld | Deep Dark, Pale Garden, Ruined Portal (Nether access) | Ominous Trials, Ancient City, Desert Pyramid, Pillager Outpost, Woodland Mansion, Ocean Monument |
+| 4 - Nether | Nether Wastes, Blaze Spawner, Fortress Crossroads, Bastion | Crimson, Warped, Soul Sand Valley, Basalt Deltas, Bastion Treasure, Village Temple |
+| 5 - End | Stronghold, The End, End City | Stronghold Library, Stronghold Prison, End Highlands |
 
-**Main line candidates:**
-
-- Early village or villager access
-- Beach or ocean structure for sand, glass, fishing, and water-related resources
-- Trail Ruins for suspicious gravel and archaeology resources
-- Basic cave-resource milestone for ores beyond the starting generator
-
-**Optional content:**
-
-- Birch Forest and bees
-- Acacia
-- Moss and azalea
-- Spruce
-- Early passive mobs and biome-specific villager variations
-
-### Tier 2 - Developed Overworld
-
-**Main line candidates:**
-
-- Mineshaft for renewable ores and cave resources
-- Dripstone Cave for renewable lava and dripstone
-- Trial Chambers for renewable diamonds and other gated vault loot
-- Villager breeding and biome conversion for expanded trades and saplings
-
-**Optional content:**
-
-- Jungle and jungle temple
-- Mangrove
-- Dark Oak and woodland mansion
-- Ocean ruins and other ocean resources
-- Additional passive mobs, aquatic mobs, and biome-specific variants
-
-### Tier 3 - Advanced Overworld
-
-**Main line candidates:**
-
-- Deep Dark for deepslate and access to ominous trial content
-- Pale Oak content, including the Creaking and resin
-- A reliable route into the Nether
-
-**Optional content:**
-
-- Desert pyramid and desert resources
-- Villages and advanced villager trades
-- Ocean Monument for guardians and prismarine
-- Woodland Mansion and remaining Overworld structures
-
-### Tier 4 - Nether Progression
-
-**Main line candidates:**
-
-- Nether biomes and renewable Nether materials
-- Nether Fortress resources for potion and End progression
-- Nether Bastion for renewable netherite-related resources
-- Gold-based villager progression or other Nether-specific villager mechanics
-
-**Optional content:**
-
-- Hoglins and other Nether mobs
-- Ghasts, magma cubes, and biome-specific Nether resources
-- Additional bastion and fortress loot
-
-### Tier 5 - Endgame
-
-**Main line candidates:**
-
-- End access through a player-built stronghold-style structure. A possible activation
-  is to validate the build and convert designated gold blocks into End portal frames;
-  the exact layout and activation costs need a prototype.
-- Ender Dragon fight
-- Renewable access to End resources
-- Elytra and Shulker Boxes
-
-**Optional content:**
-
-- End structures and chorus resources
-- Renewable shulkers and other End mobs
-- Remaining resources that are normally obtained through End exploration
+Change the progression by editing the definitions and re-running the tool, then update
+`research/ItemProgression.md` and the affected structure notes.
 
 ## Systems To Design
 
@@ -231,17 +166,10 @@ custom asset system.
 
 ## Content Inventory
 
-The following content still needs to be assigned to the main line or an optional tier:
-
-- Trees: cherry, mangrove, poplar, bamboo, and remaining vanilla tree types
-- Hostile mobs: Guardian, Elder Guardian, Stray, Bogged, Parched, Cave Spider,
-  Breeze, Hoglin, Pillager, Drowned, Phantom, Raid mobs, Ghast, Shulker, and Sulfur Cube
-- Passive and neutral mobs: Chicken, Pig, Sheep, Cow, Horse, Donkey, Goat, Llama,
-  Wolf, Nautilus, Axolotl, Ocelot, Parrot, and other biome-specific spawns
-- Structures: villages, desert pyramids, jungle temples, ocean ruins, monuments,
-  mansions, mineshafts, trail ruins, trial chambers, Nether structures, and End structures
-- Resources: all blocks and items normally obtained through exploration, including
-  amethyst and calcite
+Every tree, mob, structure, and exploration resource listed in earlier drafts is now
+assigned to a tier and route in `research/ItemProgression.md`. Run
+`python tools/progression.py --missing` to find any item that loses its route after a
+design change.
 
 ## Structure Idea Notes
 
@@ -257,7 +185,10 @@ confirmed progression decisions in this plan and implementation work in `TASKS.m
 ## Open Questions
 
 1. What exact structure should be the first mandatory post-island milestone?
+   *Proposed:* restoring the Abandoned Camp (tier 0), then Pasture, Beach, and Mineshaft.
 2. Which structures are mandatory for reaching the Nether, and which are optional?
+   *Proposed:* Mineshaft and Dripstone Cave (renewable lava for obsidian), then the
+   Ruined Portal; see `research/ItemProgression.md`.
 3. How large should each biome region be, and how should overlapping regions work?
 4. Can the target version's datapack features reliably identify and modify local biomes?
 5. What structure validation approach is practical: block templates, key block checks,
@@ -265,6 +196,8 @@ confirmed progression decisions in this plan and implementation work in `TASKS.m
 6. Should the world keep the normal day/night cycle and difficulty settings?
 7. Should the datapack support multiplayer from the beginning?
 8. How should the starting Abandoned Camp contribute to early progression?
+   *Proposed:* completing the camp turns its barrel and chest into restocking vanilla
+   camp loot; see [[research/structures/abandoned-camp]].
 9. Which Trial Key custom-data features are possible without resource-pack assets?
 10. Which resources should be renewable through structures, vaults, trades, mob drops,
     or a combination of sources?
@@ -275,5 +208,6 @@ confirmed progression decisions in this plan and implementation work in `TASKS.m
 - [Minecraft Wiki - Loot Tables](https://minecraft.wiki/w/Loot_table)
 - [Minecraft Wiki - Trees](https://minecraft.wiki/w/Tree)
 - See `research/Structures.md` for the structure-idea index and linked concept notes
+- See `research/ItemProgression.md` for the tiered item progression and coverage
 - See `research/` for detailed mechanic documentation
 - See `research/DatapackFeasibility.md` for implementation feasibility notes

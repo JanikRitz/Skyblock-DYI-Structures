@@ -1,22 +1,36 @@
 # Mineshaft
 
-**Status:** Early Overworld progression concept
+**Status:** Tier 1 module implemented; tier 2 Depths module proposed
 
 ## Progression Role
 
-Main-line resource milestone associated with Iron and Coal progression.
+Main-line resource milestone: tier 1 coal and iron, tier 2 Depths module for gold,
+redstone, lapis, cobwebs, cave spiders and the first diamonds.
 
 ## Build and Activation
 
-The sketches suggest a stone-and-chain mine structure and a separate hanging track built
-with wood and Chains. A lodestone or another anchor needs to be selected. Existing
-implementation work has a small Mineshaft module; see the datapack README for its current
-build specification.
+Two modules share the lodestone anchor and stone shell.
+
+- **Mineshaft (tier 1, main, implemented):** a 5x5 `stone` tunnel with an `oak_fence`
+  and `oak_log` support arch over a `lodestone`; see the datapack README for the exact
+  layout. Shell stone slowly converts to coal ore (70%) and iron ore (30%).
+- **Mineshaft Depths (tier 2, main, proposed):** a lower corridor of the same module
+  extended with `oak_planks` supports, `rail`, `torch` and a `chest_minecart`. Deep
+  shell stone converts to gold, redstone and lapis ore. A cave spider trial spawner
+  (vanilla `trial_chamber/small_melee/cave_spider` config) wakes in the corridor and
+  cobwebs regrow around it; the chest minecart acts as a vault.
 
 ## Rewards and Unlocks
 
-Potential resources include Iron, Coal, Diamonds, Cobwebs, Rails, and possibly Mushrooms.
-The hanging-track sketch proposes a Cave Spider Trial Spawner.
+- Tier 1: coal ore and iron ore (raw iron, coal) only. The vanilla
+  `chests/abandoned_mineshaft` table is deliberately *not* used here because it contains
+  diamonds and enchanted golden apples.
+- Tier 2 depths: gold ore, redstone ore, lapis ore and cobwebs; cave spiders; the cave
+  spider spawner ejects `spawners/trial_chamber/key` trial keys and consumables, and the
+  keys open the minecart vault with `chests/abandoned_mineshaft` loot (rails, name tags,
+  first diamonds, golden and enchanted golden apples, the Bounce disc).
+- Copper ore comes from [[research/structures/dripstone-cave]]; diamond and deepslate ores
+  from [[research/structures/deep-dark]].
 
 ## Related Notes
 
@@ -27,5 +41,5 @@ The hanging-track sketch proposes a Cave Spider Trial Spawner.
 
 ## Open Questions
 
-- Are the stone-and-chain mine and hanging track one module or separate modules?
-- Which resources are guaranteed, and which are gated behind an encounter or Vault?
+- Is the Depths module a longer version of the same tunnel or the separate hanging track?
+- Can a trial spawner key drop open a vault that uses a non-trial loot table in-game?

@@ -1,29 +1,35 @@
 # Blaze Spawner
 
-**Status:** Early Nether encounter concept
+**Status:** Main-line design draft (tier 4)
 
 ## Progression Role
 
-Nether milestone intended to follow the shape of a normal Blaze-spawner structure as
-closely as practical.
+Nether Fortress module that provides Blaze Rods: Blaze Powder for brewing, Eyes of Ender
+(with Ender Pearls from Endermen or bartering) and Fire Charges. Required before the
+[[research/structures/nether-bastion]] and the Stronghold.
 
 ## Build and Activation
 
-The sketch proposes a Nether Brick base layer and Nether Brick Fences. A Respawn Anchor
-or Glowstone is questioned as the anchor; neither is a settled requirement.
+- A vanilla-style blaze platform: Nether Brick floor (Nether Bricks from smelted
+  Netherrack), Nether Brick Fence railings and Nether Brick Stairs.
+- A Glowstone block marks the centre; on validation the datapack replaces it with a
+  vanilla Blaze monster spawner.
+- Requires the [[research/structures/nether-wastes]] island first.
 
 ## Rewards and Unlocks
 
-Blaze encounter and the usual Fortress progression resources are candidates.
+- A Blaze monster spawner (Blaze Rods).
 
 ## Related Notes
 
 - [[research/Structures]]
 - [[research/structures/nether-fortress]]
 - [[research/structures/fortress-crossroads]]
+- [[research/structures/stronghold]]
 
 ## Open Questions
 
-- What exact blocks and dimensions identify a valid module?
-- Is a Respawn Anchor or another block the activation anchor?
-- How are natural Blaze spawns controlled?
+- What exact dimensions identify a valid module?
+- A Respawn Anchor was also suggested as the anchor; Glowstone was chosen because it is
+  available on the main line before Crying Obsidian is common.
+- Should natural Blaze spawning in the module region also be enabled?

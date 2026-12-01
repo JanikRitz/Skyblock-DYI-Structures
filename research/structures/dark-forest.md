@@ -1,6 +1,6 @@
 # Dark Forest
 
-**Status:** Early biome-unlock concept
+**Status:** Candidate biome-seed design (see `research/progression/10-overworld-biomes.toml`)
 
 ## Progression Role
 
@@ -8,12 +8,15 @@ Optional forest milestone for dark oak and mushroom access.
 
 ## Build and Activation
 
-The sketch proposes dirt and a full red mushroom, converting oak saplings to dark oak.
-Changing the local biome is also suggested, but is not confirmed.
+Dirt and grass with a grown huge red mushroom (red mushroom blocks and mushroom stem) and a
+2x2 square of oak saplings. On validation the area becomes a dark forest region and 2x2 oak
+saplings planted inside convert to dark oak saplings.
 
 ## Rewards and Unlocks
 
-Dark oak saplings and potentially red mushrooms.
+- Dark oak saplings, logs and leaves (apples from leaves), leaf litter.
+- Red and brown mushrooms (dark, shaded floor).
+- Farm animals (sheep, pig, chicken, cow). The woodland mansion builds on this region.
 
 ## Related Notes
 
@@ -24,5 +27,4 @@ Dark oak saplings and potentially red mushrooms.
 
 ## Open Questions
 
-- Should the transformation change the biome, the sapling, or both?
-- What exact build is required beyond dirt and a mushroom?
+- Should dark forests also seed the tall forest flowers (lilac, rose bush, peony)?

@@ -1,0 +1,396 @@
+# Player-built Overworld structures, encounters, vaults, and archaeology.
+# Owner: structures research pass. Schema: research/progression/README.md
+#
+# Ore plan (keeps the main line from flattening):
+#   tier 1  mineshaft          coal_ore, iron_ore (implemented module)
+#   tier 2  dripstone_cave     copper_ore (vanilla's larger copper blobs), tuff
+#   tier 2  mineshaft_depths   gold_ore, redstone_ore, lapis_ore, cobweb; first diamonds via its vault
+#   tier 2  trial_chambers     diamonds/emeralds as vault and chest loot only
+#   tier 3  deep_dark          deepslate and every deepslate ore, including diamond and emerald ore
+# Stone-variant emerald_ore is left to the mountain/snowy biome pass.
+
+# Implemented module (skyblock_datapack/README.md). Its loot is deliberately NOT the
+# vanilla mineshaft chest: chests/abandoned_mineshaft contains diamonds, so the chest
+# minecart vault and the cave spider spawner live in the tier-2 mineshaft_depths unlock.
+[[unlock]]
+id = "mineshaft"
+name = "Mineshaft"
+tier = 1
+route = "main"
+note = "research/structures/mineshaft"
+after = ["starter_island"]
+method = "structure"
+summary = "5x5 stone tunnel with an oak fence and log support arch over a lodestone anchor; shell stone slowly converts to coal ore (70%) and iron ore (30%)."
+build = ["stone", "oak_fence", "oak_log", "lodestone"]
+gives = ["coal_ore", "iron_ore"]
+
+# Archaeology starts here: trail ruins are the earliest vanilla archaeology site and give
+# emeralds, clay, dyes, candles and the first sherds. The brush needs a copper ingot and a
+# feather, so copper must exist at tier 1 (drowned on the beach / abandoned camp loot).
+[[unlock]]
+id = "trail_ruins"
+name = "Trail Ruins"
+tier = 1
+route = "main"
+note = "research/structures/trail-ruins"
+after = ["mineshaft"]
+method = "structure"
+summary = "Half-buried ruin of mud bricks, bricks and terracotta around a gravel floor; marked gravel slowly turns into suspicious gravel that is brushed with trail ruins archaeology loot."
+build = ["mud_bricks", "bricks", "terracotta", "gravel", "brush"]
+loot = ["archaeology/trail_ruins_common", "archaeology/trail_ruins_rare"]
+
+# Coal block anchor (note proposal) gates the cave behind the mineshaft. Vanilla dripstone
+# caves have larger copper blobs and drowned in their aquifers; tuff is added because the
+# cave floor reaches the tuff blob layer and trial chambers need it next.
+[[unlock]]
+id = "dripstone_cave"
+name = "Dripstone Cave"
+tier = 2
+route = "main"
+note = "research/structures/dripstone-cave"
+after = ["mineshaft"]
+method = "structure"
+summary = "Tall stone cave with small water pools around a coal block anchor; ceiling stone becomes dripstone blocks with pointed dripstone, some wall stone becomes copper ore and the floor becomes tuff."
+build = ["stone", "cobblestone", "water_bucket", "lava_bucket|once:lava_bucket", "coal_block"]
+gives = ["dripstone_block", "pointed_dripstone", "copper_ore", "tuff"]
+mobs = ["drowned"]
+
+# Second mineshaft module: the chest-minecart corridor and cave spider spawner of a vanilla
+# mineshaft. A normal cave spider trial spawner ejects trial keys that open a vault with the
+# vanilla abandoned_mineshaft loot (first diamonds, rails, name tags, enchanted golden apples).
+[[unlock]]
+id = "mineshaft_depths"
+name = "Mineshaft Depths (spider corridor)"
+tier = 2
+route = "main"
+note = "research/structures/mineshaft"
+after = ["mineshaft"]
+method = "vault"
+summary = "Lower mineshaft corridor with oak plank supports, rails and a chest minecart; deep shell stone converts to gold, redstone and lapis ore, a cave spider trial spawner drops trial keys for a vault with mineshaft chest loot, and cobwebs regrow around the spawner."
+build = ["unlock:mineshaft", "stone", "oak_planks", "oak_fence", "rail", "chest_minecart", "torch", "lodestone"]
+gives = ["gold_ore", "redstone_ore", "lapis_ore", "cobweb"]
+loot = ["chests/abandoned_mineshaft", "spawners/trial_chamber/key", "spawners/trial_chamber/consumables"]
+mobs = ["cave_spider"]
+
+# Main-line source of renewable diamonds and of breezes. Chiseled tuff pedestals become
+# trial spawners and a copper block in the reward alcove becomes a vault. The spawner pool
+# is the vanilla one (trial_spawner.json). Flow, guster and scrape sherds only exist on the
+# pre-decorated pots of vanilla chambers, so the activation places such pots.
+[[unlock]]
+id = "trial_chambers"
+name = "Trial Chambers"
+tier = 2
+route = "main"
+note = "research/structures/trial-chambers"
+after = ["dripstone_cave", "mineshaft_depths"]
+method = "vault"
+summary = "Tuff brick and copper chamber with chiseled tuff pedestals and a copper block reward alcove; pedestals become trial spawners and the copper block a vault that takes trial keys, plus decorated pots with the trial chamber sherds."
+build = ["tuff_bricks", "polished_tuff", "chiseled_tuff", "chiseled_tuff_bricks", "cut_copper", "copper_grate", "copper_block", "copper_door", "trial_key"]
+gives = ["flow_pottery_sherd", "guster_pottery_sherd", "scrape_pottery_sherd"]
+loot = [
+  "chests/trial_chambers/reward",
+  "chests/trial_chambers/corridor",
+  "chests/trial_chambers/entrance",
+  "chests/trial_chambers/intersection",
+  "chests/trial_chambers/intersection_barrel",
+  "chests/trial_chambers/supply",
+  "pots/trial_chambers/corridor",
+  "dispensers/trial_chambers/chamber",
+  "spawners/trial_chamber/key",
+  "spawners/trial_chamber/consumables",
+]
+mobs = ["breeze", "zombie", "husk", "spider", "cave_spider", "skeleton", "stray", "bogged", "silverfish", "slime"]
+
+# Ominous trials belong to tier 3 (PLAN: deep dark gives access to ominous trial content).
+# Bad Omen from an ominous bottle turns the spawners ominous; their ominous keys open the
+# ominous vault (heavy core -> mace, flow template, creator disc).
+[[unlock]]
+id = "ominous_trials"
+name = "Ominous Trial Chambers"
+tier = 3
+route = "optional"
+note = "research/structures/trial-chambers"
+after = ["trial_chambers", "deep_dark"]
+method = "vault"
+summary = "Extends the trial chamber with a deepslate tile wing and a second vault; drinking an ominous bottle makes the spawners ominous, they drop ominous trial keys for the ominous vault."
+build = ["unlock:trial_chambers", "ominous_bottle", "deepslate_tiles", "polished_deepslate", "copper_block"]
+loot = [
+  "chests/trial_chambers/reward_ominous",
+  "spawners/ominous/trial_chamber/key",
+  "spawners/ominous/trial_chamber/consumables",
+  "spawners/trial_chamber/items_to_drop_when_ominous",
+]
+mobs = ["breeze"]
+
+# Vanilla dungeon: a spawner (zombie, skeleton or spider) and two simple_dungeon chests,
+# modelled as a monster spawner on a mossy floor plus a refilling vault.
+[[unlock]]
+id = "monster_room"
+name = "Monster Room"
+tier = 2
+route = "optional"
+note = "research/structures/monster-room"
+after = ["mineshaft"]
+method = "encounter"
+summary = "7x7 cobblestone and mossy cobblestone room with two chests; the centre mossy block becomes a zombie, skeleton or spider spawner and the chests refill from dungeon loot."
+build = ["cobblestone", "mossy_cobblestone", "chest", "torch"]
+loot = ["chests/simple_dungeon"]
+mobs = ["zombie", "skeleton", "spider"]
+
+# Only overworld source of calcite and smooth basalt and the only amethyst source.
+[[unlock]]
+id = "amethyst_geode"
+name = "Amethyst Geode"
+tier = 2
+route = "optional"
+note = "research/structures/amethyst-geode"
+after = ["dripstone_cave"]
+method = "structure"
+summary = "Hollow three-layer sphere (smooth stone, stone, glass lining); the layers turn into smooth basalt, calcite and amethyst with budding amethyst that keeps growing clusters."
+build = ["smooth_stone", "stone", "glass", "tuff"]
+gives = ["smooth_basalt", "calcite", "amethyst_block", "amethyst_cluster", "small_amethyst_bud", "medium_amethyst_bud", "large_amethyst_bud", "amethyst_shard"]
+
+[[unlock]]
+id = "jungle_temple"
+name = "Jungle Temple"
+tier = 2
+route = "optional"
+note = "research/structures/jungle-temple"
+after = ["jungle"]
+method = "vault"
+summary = "Mossy cobblestone temple with the tripwire dispenser trap and the lever puzzle; completing the traps turns the hidden chest into a vault with jungle temple loot."
+build = ["cobblestone", "mossy_cobblestone", "chiseled_stone_bricks", "vine", "dispenser", "tripwire_hook", "string", "sticky_piston", "lever", "redstone"]
+loot = ["chests/jungle_temple", "chests/jungle_temple_dispenser"]
+
+# The hut turns the area into a swamp region: witches, black cats and swamp slimes spawn,
+# and swamp-only flora grows.
+[[unlock]]
+id = "swamp_hut"
+name = "Swamp Hut"
+tier = 2
+route = "optional"
+note = "research/structures/swamp-hut"
+after = ["village"]
+method = "biome"
+summary = "Spruce hut on oak log stilts over mud and water with a cauldron and potted mushroom; activation converts the surrounding area into a swamp region with witches, a black cat and slimes."
+build = ["spruce_planks", "spruce_stairs", "spruce_fence", "oak_log", "mud", "cauldron", "flower_pot", "red_mushroom", "crafting_table"]
+gives = ["blue_orchid", "lily_pad"]
+mobs = ["witch", "cat", "slime"]
+
+# Parched (26.x desert skeleton) trial spawner, as proposed in the note.
+[[unlock]]
+id = "desert_well"
+name = "Desert Well"
+tier = 2
+route = "optional"
+note = "research/structures/desert-well"
+after = ["desert"]
+method = "encounter"
+summary = "Sandstone well with a water source; the sand around it becomes suspicious sand with desert well archaeology loot and a hidden parched trial spawner wakes under the well."
+build = ["sandstone", "sandstone_slab", "cut_sandstone", "sand", "water_bucket", "brush"]
+loot = ["archaeology/desert_well", "spawners/trial_chamber/key"]
+mobs = ["parched"]
+
+# Source of the sniffer egg (warm ruins) and buried treasure maps.
+[[unlock]]
+id = "ocean_ruins"
+name = "Ocean Ruins"
+tier = 2
+route = "optional"
+note = "research/structures/ocean-ruins"
+after = ["beach"]
+method = "structure"
+summary = "Submerged stone brick (cold) or sandstone (warm) ruin; sand and gravel inside turn into suspicious blocks with ocean ruin archaeology loot, the chest refills, and drowned spawn."
+build = ["stone_bricks", "mossy_stone_bricks", "cracked_stone_bricks", "sandstone", "sand", "gravel", "brush"]
+loot = ["archaeology/ocean_ruin_cold", "archaeology/ocean_ruin_warm", "chests/underwater_ruin_big", "chests/underwater_ruin_small"]
+mobs = ["drowned"]
+
+[[unlock]]
+id = "shipwreck"
+name = "Shipwreck"
+tier = 2
+route = "optional"
+note = "research/structures/shipwreck"
+after = ["beach"]
+method = "vault"
+summary = "Wooden hull of mixed planks, logs, fences and trapdoors in water; the map, supply and treasure chests refill with shipwreck loot."
+build = ["oak_planks", "spruce_planks", "oak_log", "spruce_log", "oak_fence", "oak_trapdoor", "chest", "water_bucket"]
+loot = ["chests/shipwreck_map", "chests/shipwreck_supply", "chests/shipwreck_treasure"]
+mobs = ["drowned"]
+
+# The treasure map (shipwreck / ocean ruins) is consumed to activate it: one heart of the sea
+# per map keeps conduits rare.
+[[unlock]]
+id = "buried_treasure"
+name = "Buried Treasure"
+tier = 2
+route = "optional"
+note = "research/structures/buried-treasure"
+after = ["beach"]
+method = "vault"
+summary = "Chest buried under sand and sandstone at the X of a buried treasure map; using the map on it fills the chest with buried treasure loot."
+build = ["buried_treasure_map", "sand", "sandstone", "chest"]
+loot = ["chests/buried_treasure"]
+
+# Igloo basement teaches zombie villager curing (golden apple in the chest); packed and blue
+# ice are crafted from ice, so no extra gives are needed.
+[[unlock]]
+id = "igloo"
+name = "Igloo"
+tier = 2
+route = "optional"
+note = "research/structures/igloo"
+after = ["snowy_tundra"]
+method = "encounter"
+summary = "Snow block dome with ice windows, white carpet and a trapdoor basement with cells; the basement spawns a zombie villager to cure and its chest refills with igloo loot."
+build = ["snow_block", "ice", "white_carpet", "redstone_torch", "furnace", "oak_trapdoor", "ladder", "stone_bricks", "iron_bars", "cauldron", "chest"]
+loot = ["chests/igloo_chest"]
+mobs = ["zombie_villager"]
+
+# 26.x sulfur caves are an Overworld cave biome at lush/dripstone cave depth (not Nether).
+[[unlock]]
+id = "sulfur_caves"
+name = "Sulfur Caves"
+tier = 2
+route = "optional"
+note = "research/structures/sulfur-caves"
+after = ["dripstone_cave"]
+method = "biome"
+summary = "Flat stone cave with shallow water pools around pointed dripstone; walls turn into layered sulfur and cinnabar, pool floors into potent sulfur, sulfur spikes grow, and sulfur cubes and cave spiders spawn."
+build = ["stone", "tuff", "pointed_dripstone", "water_bucket", "gunpowder"]
+gives = ["sulfur", "cinnabar", "potent_sulfur", "sulfur_spike"]
+mobs = ["sulfur_cube", "cave_spider"]
+
+# Main-line deepslate. The cave floor converts to deepslate and ore pockets to deepslate
+# ores; pockets above the deepslate line give stone diamond and emerald ore (the vanilla deep dark lies under mountains); a sculk catalyst
+# forms at the anchor and spreads sculk when mobs die.
+[[unlock]]
+id = "deep_dark"
+name = "Deep Dark"
+tier = 3
+route = "main"
+note = "research/structures/deep-dark"
+after = ["trial_chambers"]
+method = "biome"
+summary = "Large dark cave of stone and tuff built at the bottom of the island with a lodestone anchor; the floor becomes deepslate with deepslate ores, a sculk catalyst forms and sculk, sensors and shriekers spread."
+build = ["stone", "tuff", "cobblestone", "pointed_dripstone", "lodestone", "diamond"]
+gives = [
+  "deepslate", "cobbled_deepslate",
+  "deepslate_coal_ore", "deepslate_iron_ore", "deepslate_copper_ore", "deepslate_gold_ore",
+  "deepslate_redstone_ore", "deepslate_lapis_ore", "deepslate_diamond_ore", "deepslate_emerald_ore",
+  "diamond_ore", "emerald_ore",
+  "sculk", "sculk_vein", "sculk_sensor", "sculk_catalyst", "sculk_shrieker",
+]
+
+# Ancient city: warden summoning shriekers plus chest loot (echo shards, swift sneak,
+# ward/silence templates, disc fragments).
+[[unlock]]
+id = "ancient_city"
+name = "Ancient City"
+tier = 3
+route = "optional"
+note = "research/structures/ancient-city"
+after = ["deep_dark"]
+method = "vault"
+summary = "Deepslate brick and tile plaza with gray wool, candles and a reinforced-deepslate-shaped portal frame of chiseled deepslate; shriekers become able to summon the warden and the chests refill with ancient city loot."
+build = ["deepslate_bricks", "deepslate_tiles", "polished_deepslate", "chiseled_deepslate", "cracked_deepslate_bricks", "gray_wool", "candle", "sculk_shrieker", "sculk_sensor", "packed_ice"]
+loot = ["chests/ancient_city", "chests/ancient_city_ice_box"]
+mobs = ["warden"]
+
+[[unlock]]
+id = "desert_pyramid"
+name = "Desert Pyramid"
+tier = 3
+route = "optional"
+note = "research/structures/desert-pyramid"
+after = ["desert_well"]
+method = "vault"
+summary = "Sandstone pyramid with orange and blue terracotta and the TNT pressure plate trap; the four treasure chests refill with desert pyramid loot and sand in the side rooms becomes suspicious sand."
+build = ["sandstone", "cut_sandstone", "chiseled_sandstone", "smooth_sandstone", "orange_terracotta", "blue_terracotta", "tnt", "stone_pressure_plate", "brush"]
+loot = ["chests/desert_pyramid", "archaeology/desert_pyramid"]
+mobs = ["husk"]
+
+# Outpost gives pillagers and caged allays; the raid process below gives the raid mobs.
+[[unlock]]
+id = "pillager_outpost"
+name = "Pillager Outpost and raids"
+tier = 3
+route = "optional"
+note = "research/structures/pillager-outpost"
+after = ["village"]
+method = "encounter"
+summary = "Dark oak and birch watchtower with a banner on top and dark oak fence cages; pillagers spawn around it, a caged allay appears and the top chest refills with outpost loot."
+build = ["dark_oak_log", "dark_oak_planks", "birch_planks", "cobblestone", "mossy_cobblestone", "dark_oak_fence", "white_banner", "chest"]
+loot = ["chests/pillager_outpost"]
+mobs = ["pillager", "allay"]
+
+[[unlock]]
+id = "woodland_mansion"
+name = "Woodland Mansion"
+tier = 3
+route = "optional"
+note = "research/structures/woodland-mansion"
+after = ["dark_forest", "pillager_outpost"]
+method = "encounter"
+summary = "Dark oak and cobblestone mansion wing with birch floors, carpets and a jail cell; vindicators and an evoker spawn inside, an allay sits in the cell and the chests refill with mansion loot."
+build = ["dark_oak_log", "dark_oak_planks", "cobblestone", "birch_planks", "white_carpet", "glass_pane", "bookshelf", "chest"]
+loot = ["chests/woodland_mansion"]
+mobs = ["vindicator", "evoker", "vex", "allay"]
+
+# Prismarine only comes from guardians, so the player builds the monument shape in stone
+# bricks around the vanilla gold block core and the activation turns it into prismarine.
+[[unlock]]
+id = "ocean_monument"
+name = "Ocean Monument"
+tier = 3
+route = "optional"
+note = "research/structures/ocean-monument"
+after = ["deep_ocean"]
+method = "encounter"
+summary = "Underwater stone brick monument around eight gold blocks with sponge-room stubs; the shell becomes prismarine variants with sea lanterns, guardians spawn around it and an elder guardian appears in the core."
+build = ["stone_bricks", "gold_block", "water_bucket", "glass", "lodestone"]
+gives = ["prismarine", "prismarine_bricks", "dark_prismarine", "sea_lantern"]
+mobs = ["guardian", "elder_guardian"]
+
+# --------------------------------------------------------------------------- processes
+
+[[process]]
+id = "dripstone_lava"
+unlock = "dripstone_cave"
+requires = ["pointed_dripstone", "cauldron", "lava_bucket|once:lava_bucket"]
+gives = ["lava_bucket"]
+note = "Pointed dripstone under a lava source fills a cauldron: renewable lava (and obsidian)."
+
+[[process]]
+id = "raid"
+unlock = "pillager_outpost"
+requires = ["ominous_bottle", "mob:villager", "#beds"]
+mobs = ["pillager", "vindicator", "ravager", "evoker", "witch", "vex"]
+gives = ["white_banner"]
+note = "Bad Omen from an ominous bottle starts a raid at the player's village; evokers drop totems of undying."
+
+[[process]]
+id = "sniffer_hatching"
+unlock = "ocean_ruins"
+requires = ["sniffer_egg", "moss_block|dirt|grass_block"]
+mobs = ["sniffer"]
+note = "Sniffer eggs from warm ocean ruin suspicious sand hatch; sniffers breed with torchflower seeds."
+
+[[process]]
+id = "sniffer_digging"
+requires = ["mob:sniffer", "grass_block|dirt|moss_block|mud"]
+loot = ["gameplay/sniffer_digging"]
+note = "Sniffers dig up torchflower seeds and pitcher pods."
+
+[[process]]
+id = "sulfur_cube_bucket"
+requires = ["mob:sulfur_cube", "bucket"]
+gives = ["sulfur_cube_bucket"]
+note = "A sulfur cube is scooped up with an empty bucket."
+
+[[process]]
+id = "dungeon_skeleton_creeper_discs"
+unlock = "monster_room"
+requires = ["mob:skeleton"]
+gives = ["#creeper_drop_music_discs"]
+note = "Creepers lured into the skeleton spawner's arrows drop the creeper music discs (mob:creeper is avoided until the tool parses 26.3 tag loot entries)."

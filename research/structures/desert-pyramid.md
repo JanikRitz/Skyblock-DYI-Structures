@@ -1,6 +1,6 @@
 # Desert Pyramid
 
-**Status:** Early structure concept
+**Status:** Design proposal from the item progression pass; not implemented
 
 ## Progression Role
 
@@ -8,14 +8,15 @@ Optional desert milestone for sand, sandstone, and gated loot.
 
 ## Build and Activation
 
-The sketch proposes sandstone and TNT. Exact dimensions, anchor, and validation rules
-are not specified.
+Tier 3 optional, after the Desert Well. A sandstone pyramid (cut, chiseled, smooth)
+with orange and blue terracotta and the TNT pressure plate trap; needs a `brush`. TNT is
+part of the build.
 
 ## Rewards and Unlocks
 
-Trial Vault rewards considered: enchanted books, sugar cane, and iron or gold horse
-armor. The broader inventory also lists sand, sandstone, diamonds, TNT, and cactus as
-possible rewards or renewable resources.
+`chests/desert_pyramid` (dune template, horse armors, enchanted golden apples,
+diamonds, emeralds) and `archaeology/desert_pyramid` (archer, miner, prize and skull
+sherds); husks spawn around it.
 
 ## Related Notes
 

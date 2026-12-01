@@ -1,19 +1,30 @@
 # Fortress Crossroads
 
-**Status:** Early Nether encounter concept
+**Status:** Main-line design draft (tier 4)
 
 ## Progression Role
 
-Nether Fortress module for a Wither Skeleton encounter and gated loot.
+Nether Fortress module for the Wither Skeleton encounter, Fortress loot and Nether Wart.
+Leads to the Wither, Nether Star and Beacon.
 
 ## Build and Activation
 
-The sketch proposes a Nether Skeleton Trial Spawner in a Fortress Crossroads-style
-module. Exact construction requirements and anchor are not specified.
+- A covered fortress bridge crossing built from Nether Bricks, Nether Brick Fences,
+  Stairs and Slabs.
+- A small Soul Sand planter (Soul Sand from piglin bartering) like the vanilla
+  stairway gardens.
+- On validation the datapack activates a Wither Skeleton trial spawner (custom config;
+  "Nether Skeleton" in the sketch means Wither Skeleton) and a vault next to it.
 
 ## Rewards and Unlocks
 
-A Trial Vault containing Diamond Horse Armor is suggested.
+- Wither Skeletons (Bones, Coal, Wither Skeleton Skulls) and Skeletons.
+- The vault reuses vanilla `chests/nether_bridge`: Diamonds, Iron and Gold, gold gear,
+  Saddle, horse armor (including Diamond Horse Armor), Obsidian, Flint and Steel, Nether
+  Wart and the Rib armor trim template. The trial spawner's reward provides the keys.
+- Nether Wart is planted in the Soul Sand planter.
+- Three skulls plus Soul Sand summon the vanilla Wither: Nether Star (Beacon) and Wither
+  Roses.
 
 ## Related Notes
 
@@ -23,5 +34,6 @@ A Trial Vault containing Diamond Horse Armor is suggested.
 
 ## Open Questions
 
-- Does "Nether Skeleton" mean Wither Skeleton?
-- What additional rewards and encounter rules are needed for progression?
+- Should the trial spawner use a dedicated key item (custom-data Trial Key) for the vault?
+- Should normal Wither Skeleton spawning in the crossroads region also be enabled, or
+  only the trial spawner?

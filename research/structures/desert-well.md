@@ -1,6 +1,6 @@
 # Desert Well
 
-**Status:** Early encounter concept
+**Status:** Design proposal from the item progression pass; not implemented
 
 ## Progression Role
 
@@ -8,12 +8,15 @@ Small desert milestone and possible source of renewable sand and sandstone.
 
 ## Build and Activation
 
-The sketch asks whether the well could be made from Bone Blocks and transform on
-activation. No footprint or anchor is specified.
+Tier 2 optional, after the Desert biome. A `sandstone`/`cut_sandstone` well with
+slabs and a water source in `sand`; needs a `brush`. Surrounding sand becomes suspicious
+sand, and a hidden parched trial spawner wakes under the well.
 
 ## Rewards and Unlocks
 
-A Parched Trial Spawner is proposed, with sand and sandstone as its associated rewards.
+`archaeology/desert_well` (arms up and brewer sherds, emeralds, bricks, suspicious
+stew), parched (bones, arrows) and trial keys from the spawner. Sand itself stays a
+desert-biome resource.
 
 ## Related Notes
 

@@ -1,20 +1,22 @@
 # Stronghold Prison
 
-**Status:** Early Stronghold module concept
+**Status:** Optional Stronghold module; chosen progression design
 
 ## Progression Role
 
-Stronghold encounter module.
+Optional tier 5 encounter module after the [[research/structures/stronghold]] portal room.
 
 ## Build and Activation
 
-The sketch proposes Bricks and Iron Bars, with a Trial Spawner. Exact layout and anchor
-are not specified.
+Prison cells in the vanilla style: stone bricks (mossy or cracked variants mixed in), iron
+bars, iron doors opened with stone buttons. Validation places a Trial Spawner in the cell
+block running a silverfish encounter (the only stronghold mob) and a Vault next to it.
 
 ## Rewards and Unlocks
 
-Encounter and reward details are open; this module contributes to the broader
-player-built Stronghold concept.
+- Silverfish trial spawner (Trial Keys as the encounter reward).
+- Vault with the vanilla `chests/stronghold_corridor` loot: iron gear, ender pearls,
+  diamonds, horse armor, the Eye armor trim template and the Otherside music disc.
 
 ## Related Notes
 
@@ -24,5 +26,5 @@ player-built Stronghold concept.
 
 ## Open Questions
 
-- Which mobs and rewards belong in the prison encounter?
-- Is a Trial Spawner required for End access or optional loot?
+- Silverfish alone are weak; should the ominous variant add endermites or cave spiders?
+- Is a Trial Key from elsewhere needed for the vault, or only keys from this spawner?

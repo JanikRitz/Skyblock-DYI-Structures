@@ -38,6 +38,35 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
   - Scope: incomplete, successful, and already-completed messages or actionbar feedback.
   - Acceptance: each state is distinguishable during normal play and does not spam every tick.
 
+## Item Progression
+
+- [x] Item progression path and coverage checker: `research/ItemProgression.md`,
+  definitions in `research/progression/`, solver `tools/progression.py`.
+  - Every in-scope 26.3 item is obtainable; all main unlocks are buildable from main-line content.
+  - Keep it green: run `python tools/progression.py` after changing any definition and
+    commit the regenerated `Coverage.md` and `coverage.csv`.
+
+- [ ] Restrict starter plains spawns to zombie, skeleton, spider, and creeper.
+  - Scope: remove passive mobs, slimes, witches, endermen, zombie villagers, and zombie-horse
+    riders from `plains.json`; keep the plains bone-meal flower feature.
+  - Acceptance: a night on the island spawns only the four hostiles; bone meal still grows
+    plains flowers.
+
+- [ ] Remove the master mason quartz block and quartz pillar trades.
+  - Acceptance: a master mason offers no quartz before the Nether; a replacement trade, if
+    any, is recorded in `research/progression/10-overworld-biomes.toml`.
+
+- [ ] Implement the Abandoned Camp restoration module (tier 0 main).
+  - Acceptance: a completed camp activates once; its barrel and chest restock from the
+    vanilla camp loot on a cooldown; an incomplete camp gives clear feedback.
+
+- [ ] Implement the Beach module: shore dirt to sand, pond floor to gravel and clay.
+  - Acceptance: conversions follow the mineshaft pattern and never touch blocks outside the
+    validated pond.
+
+- [ ] Implement the Dripstone Cave module and verify renewable lava from dripstone cauldrons.
+  - Acceptance: the single starter lava bucket is enough to build it; lava refills a cauldron.
+
 ## Feasibility Gates
 
 - [ ] [EXP] Test `/fillbiome` precision on a small island region.

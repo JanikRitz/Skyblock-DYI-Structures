@@ -1,6 +1,6 @@
 # Birch Forest
 
-**Status:** Early biome-unlock concept
+**Status:** Candidate biome-seed design (see `research/progression/10-overworld-biomes.toml`)
 
 ## Progression Role
 
@@ -8,12 +8,16 @@ Optional Overworld biome milestone that adds birch wood and forest features.
 
 ## Build and Activation
 
-The sketch proposes dirt, flowers or a beehive, and a fallen log. Oak saplings would be
-converted to birch saplings. The beehive and fallen-log details are tentative.
+A grove of grown oak trees on grass with a fallen log and a small flower bed (dandelion or
+poppy). On validation the area becomes a birch forest region; oak saplings planted inside
+convert to birch saplings. The region also stands in for the vanilla forest biome.
 
 ## Rewards and Unlocks
 
-Birch saplings; potentially flowers and bees.
+- Birch saplings, logs and leaves; oak and birch trees grown near flowers have a 5% chance
+  of a bee nest.
+- Bone meal on grass: wildflowers, dandelion, poppy, bush.
+- Mobs: bee.
 
 ## Related Notes
 
@@ -23,5 +27,5 @@ Birch saplings; potentially flowers and bees.
 
 ## Open Questions
 
-- Is this a biome region, a compact player-built garden, or both?
-- Should the unlock change the biome or directly provide birch saplings?
+- Should the forest biome (oak + birch, wolves) be its own region?
+- Is a beehive part of the build or only a bonus?

@@ -1,6 +1,6 @@
 # Jungle Tree
 
-**Status:** Early biome-resource concept
+**Status:** Candidate biome-seed design (see `research/progression/10-overworld-biomes.toml`)
 
 ## Progression Role
 
@@ -8,12 +8,16 @@ Optional Jungle unlock for vines, jungle wood, and cocoa beans.
 
 ## Build and Activation
 
-The sketch proposes vines, wood, dirt, and leaves. Leaves would transform on activation;
-the exact transformation is not specified.
+The player hand-builds a giant jungle-style tree from oak logs (2x2 trunk) and a wide oak
+leaf canopy over dirt and water. On validation the canopy's oak leaves convert to jungle
+leaves (which drop jungle saplings), vines and cocoa pods appear on the trunk, and the area
+becomes a jungle region.
 
 ## Rewards and Unlocks
 
-Cocoa beans and potentially jungle saplings or vines.
+- Jungle leaves and saplings; grown 2x2 jungle trees carry vines and cocoa.
+- Cocoa beans (replantable on jungle logs), vines, melon.
+- Mobs: parrot, ocelot, panda, chicken. Jungle villager type.
 
 ## Related Notes
 
@@ -23,4 +27,4 @@ Cocoa beans and potentially jungle saplings or vines.
 
 ## Open Questions
 
-- What leaf transformation is intended, and what anchor validates the tree?
+- Should the anchor be a specific block in the trunk (e.g. a cocoa-bearing log)?

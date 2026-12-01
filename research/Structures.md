@@ -5,6 +5,9 @@ Each note records an exploratory, player-built structure or structure-linked unl
 Sketch-derived details are kept tentative until tested or promoted to a design decision
 in `PLAN.md`.
 
+The tiered progression that connects these notes, and the item coverage it achieves, is in
+[[research/ItemProgression]]; its checked definitions live in [[research/progression/README]].
+
 ## Detailed Ideas From the Sketches
 
 - [[research/structures/abandoned-camp]] - starter island campsite
@@ -43,6 +46,24 @@ in `PLAN.md`.
 - [[research/structures/amethyst-geode]]
 - [[research/structures/monster-room]]
 - [[research/structures/village-variants]]
+- [[research/structures/deep-dark]] - deepslate, deep ores, and sculk
+- [[research/structures/sulfur-caves]] - sulfur, cinnabar, and sulfur cubes (26.x)
+
+## Biome Regions
+
+Small player-built biome seeds that set a local biome region and convert a sapling or block.
+
+- Overworld: [[research/structures/pasture]], [[research/structures/beach]],
+  [[research/structures/spruce-taiga]], [[research/structures/savanna]],
+  [[research/structures/dappled-forest]], [[research/structures/flower-meadow]],
+  [[research/structures/bamboo-jungle]], [[research/structures/cherry-grove]],
+  [[research/structures/mangrove-swamp]], [[research/structures/lush-caves]],
+  [[research/structures/desert]], [[research/structures/badlands]],
+  [[research/structures/snowy-tundra]], [[research/structures/warm-ocean]],
+  [[research/structures/deep-ocean]], [[research/structures/pale-garden]]
+- Nether: [[research/structures/nether-wastes]], [[research/structures/crimson-forest]],
+  [[research/structures/warped-forest]], [[research/structures/soul-sand-valley]],
+  [[research/structures/basalt-deltas]]
 
 ## Related Notes
 

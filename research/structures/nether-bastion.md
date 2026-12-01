@@ -1,22 +1,34 @@
 # Nether Bastion
 
-**Status:** Early Nether progression concept
+**Status:** Main-line design draft (tier 4), with an optional treasure tier
 
 ## Progression Role
 
-Nether milestone for Blackstone, Gold, Piglin Brutes, and Netherite-related progression.
+Final Nether milestone: Piglin Brutes, Hoglins, Gilded Blackstone, and the gated
+renewable route to Netherite.
 
 ## Build and Activation
 
-The sketch suggests building a small portion of a real Bastion and dividing the rewards
-into two tiers. Exact anchor and validation rules are open.
+Two tiers:
+
+- **Bastion** (main, after both Fortress modules): a rampart of Blackstone (bartered),
+  Polished Blackstone Bricks and Stairs with Iron Chains, a Lava pool and a Gold Block
+  anchor. The datapack activates a Piglin Brute trial spawner, a hoglin-stable region
+  (Hoglins, Piglins) and vaults.
+- **Treasure room** (optional, after the Bastion): a lava-filled core with Polished
+  Blackstone Bricks, Gilded Blackstone, Gold Blocks and Magma; Netherite Scrap is offered
+  at the anchor.
 
 ## Rewards and Unlocks
 
-One tier may use a Gold Block associated with a Piglin Brute encounter. A Trial Spawner
-and Vaults are proposed for Netherite resources and the Smithing Template. The wider
-progression notes also associate Blackstone and Gold with bartering or zombified-piglin
-resource farms.
+- Bastion vaults reuse `chests/bastion_bridge`, `chests/bastion_hoglin_stable` and
+  `chests/bastion_other`: Ancient Debris, Netherite Scrap, Netherite Upgrade template,
+  Snout trim, Music Disc Pigstep, Piglin banner pattern, Gilded Blackstone, Crying
+  Obsidian, gold, Lodestone. This is the main-line, renewable (key-gated) Netherite route.
+- Treasure vault reuses `chests/bastion_treasure` (Netherite Ingot, diamond gear).
+- Treasure room: netherrack under the lava core very slowly turns into Ancient Debris, a
+  non-vault renewable debris route that stays behind the optional tier.
+- Hoglins can be bred; taken to the Overworld they become Zoglins.
 
 ## Related Notes
 
@@ -27,5 +39,6 @@ resource farms.
 
 ## Open Questions
 
-- What separates the two tiers, and which rewards belong in each?
-- Which Netherite-related items can be renewed without bypassing progression?
+- Which key opens the bastion vaults (Piglin Brute trial spawner reward vs. custom key)?
+- How slow must the Ancient Debris conversion be to keep Netherite precious?
+- Should the Piglin Brute spawner be ominous-only for the treasure vault?

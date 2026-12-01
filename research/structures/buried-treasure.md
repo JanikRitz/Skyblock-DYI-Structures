@@ -1,6 +1,6 @@
 # Buried Treasure
 
-**Status:** Candidate; details not yet designed
+**Status:** Design proposal from the item progression pass; not implemented
 
 ## Progression Role
 
@@ -8,11 +8,14 @@ Optional ocean or beach exploration-resource milestone.
 
 ## Build and Activation
 
-No player-built layout or activation behavior has been specified.
+Tier 2 optional. A `chest` buried in `sand` and `sandstone` at the X of a
+`buried_treasure_map` (from shipwrecks or ocean ruins); using the map on it activates it,
+so every treasure costs one map.
 
 ## Rewards and Unlocks
 
-Potential reward: Heart of the Sea.
+`chests/buried_treasure`: heart of the sea (conduit with nautilus shells), nautilus
+armor, iron, gold, diamonds, prismarine crystals, TNT.
 
 ## Related Notes
 

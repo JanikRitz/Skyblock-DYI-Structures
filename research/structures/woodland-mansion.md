@@ -1,6 +1,6 @@
 # Woodland Mansion
 
-**Status:** Candidate; details not yet designed
+**Status:** Design proposal from the item progression pass; not implemented
 
 ## Progression Role
 
@@ -8,12 +8,15 @@ Optional late Overworld structure and combat milestone.
 
 ## Build and Activation
 
-No player-built layout or activation behavior has been specified.
+Tier 3 optional, after the Dark Forest and Pillager Outpost. A wing of dark oak logs
+and planks on cobblestone with birch floors, carpets, glass panes, bookshelves and a jail
+cell.
 
 ## Rewards and Unlocks
 
-Structure-specific rewards and mob access remain to be assigned. Dark Oak is considered
-separately in [[research/structures/dark-forest]].
+Vindicators, an evoker (totems, vexes), an allay in the cell, and
+`chests/woodland_mansion` (vex template, resin clumps, chainmail, enchanted golden
+apples).
 
 ## Related Notes
 

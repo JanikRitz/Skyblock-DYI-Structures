@@ -1,28 +1,76 @@
 # Abandoned Camp
 
-**Status:** Early starter-island concept
+**Status:** Proposed design (progression definitions in `research/progression/00-mechanics.toml`)
 
 ## Progression Role
 
-Part of the starting island and its first player-built milestone.
+The starting island is a broken vanilla 26.3 abandoned camp: the white wool stair tent on oak
+fences, a campfire, a chest (lava bucket, ice) and a red cushion next to a small oak tree.
+Restoring the camp is the first mandatory milestone (tier 0, main line). A hidden copper cache
+under the camp is an optional tier-2 extension.
+
+The Overworld is a fixed `plains` biome, so night spawning follows `plains.json`. The intended
+starter-island spawns are only zombie, skeleton, spider and creeper. Vanilla plains also spawns
+slimes (in slime chunks), witches, endermen, zombie villagers, zombie-horse riders, the passive
+plains animals, bats and glow squid. These should be removed from `plains.json` and come from
+later biome, structure or End unlocks such as `pasture`.
 
 ## Build and Activation
 
-The sketch suggests an abandoned campsite about eight blocks wide, with a tent and a
-tree growing through it. A roughly 9x9 flat area is also noted. Candidate details include
-path blocks, a straw bed, an unlit campfire, flowers, and grass.
+The vanilla camp has a tent piece and a campsite piece. The `campsite_default_*` pieces use a
+campfire, a chest or barrel, cobblestone and mossy cobblestone walls, cushions, dirt paths,
+gravel, and sometimes a small farmland patch with carrots, potatoes or pumpkins. The tent pieces
+use about 40-55 white wool stairs, 8 biome fences, straw beds, barrels, a crafting table and
+sometimes a cauldron.
+
+Restoration requirements, close to that palette:
+
+- Keep the tent intact: white wool stairs on oak fences.
+- Relight the campfire and ring it with cobblestone walls.
+- Put a straw bed and a crafting table in the tent.
+- Place a barrel and a chest at the campsite.
+- Place the island's red cushion by the fire.
+- Lay a dirt path with a shovel.
+- Hoe a small farmland patch and plant wheat seeds.
+
+Validation checks these key blocks around the tent. The camp's barrel and chest then restock
+slowly. The barrel could refill about once per in-game day, and the chest every few days.
 
 ## Rewards and Unlocks
 
-The main progression sketch associates the starting camp with lava, water, and oak.
+- **Restored camp (tier 0, main):** the barrel restocks from `barrels/abandoned_camp_barrel`:
+  bread, wheat, coal, string, leather, rabbit hide, bones, bowls, glass bottles, cobweb, white
+  candles and cushions, straw beds, bundle, wooden axe and fishing rod. The chest restocks from
+  `chests/abandoned_camp_common_chest`: bucket, shears, bow, copper tools and armor, spyglass,
+  compass, map, saddle, lead, gunpowder, arrows and an abandoned camp map. The overgrown crop
+  patch also yields pumpkin seeds, carrots and potatoes, which are the island's basic crops.
+- **Hidden cache (`abandoned_camp_cache`, tier 2, optional):** bury an oxidized copper chest and
+  an oxidized copper lantern under the camp, next to cobblestone or mossy cobblestone walls. It
+  then restocks slowly from `chests/abandoned_camp_secret_chest`: a diamond or potions, iron, gold
+  and copper ingots, iron gear and explorer maps. It is gated to tier 2 because of the diamonds
+  and gold. The oxidized chest comes from the copper oxidation process.
+
+The other tier-0 basics are universal processes, not camp rewards:
+
+- Water from the ice, or from rain filling a cauldron.
+- Cobblestone, stone and obsidian generators.
+- Oak trees, plus bee nests when saplings grow near flowers.
+- Bone meal flowers and grass.
+- Fishing.
+- Copper from zombies drowned into drowned.
 
 ## Related Notes
 
 - [[research/Structures]]
 - [[research/structures/mineshaft]]
+- [[research/structures/trail-ruins]]
 
 ## Open Questions
 
-- What is the exact footprint and which camp features are required?
-- Does activation grant anything, or is the camp purely the starting build?
-- The note about a tree growing through the tent needs clarification.
+- Restock timing and trigger: daily timer, sleeping in the straw bed, or a vault-style key?
+- Should the common chest's spyglass, saddle and copper armor be toned down for tier 0?
+- Bone meal flowers on grass need `minecraft:flower_plains` in `plains.json`. Its feature list
+  is currently empty, so bone meal would only grow grass. Is that intended?
+- Copper reaches tier 0 through drowned and smelted camp copper gear. That puts lightning rods,
+  charged-creeper heads and copper golems very early. Is this acceptable?
+- The exact footprint for validation: a fixed 9x9 campsite template, or key-block checks only?

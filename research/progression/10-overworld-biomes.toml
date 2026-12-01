@@ -1,0 +1,664 @@
+# Overworld biome regions, trees, plants, passive and aquatic mobs, and villagers.
+# Owner: biomes research pass. Schema: research/progression/README.md
+#
+# Shared biome-seed pattern: the player builds a small themed "seed" (a grove, pond, cave
+# room, ...). The datapack validates it, sets a local biome region around it (/fillbiome) and
+# performs one small transformation, usually converting oak saplings planted inside the region
+# into that biome's sapling. Biome regions use curated spawn lists: only the biome's distinctive
+# passive, aquatic and hostile mobs are enabled. Generic Overworld hostiles that vanilla spawns
+# in every biome (enderman, witch, zombie villager, slime chunks) are assigned to other domains.
+# Oak growth, bone meal, crops, fishing, buckets, golems, eggs/milk/honey and mob conversions
+# are universal mechanics (00-mechanics.toml).
+
+# Vanilla trades the datapack removes or replaces because they bypass the progression:
+# master masons would sell quartz blocks and pillars at tier 2, before any Nether access.
+remove_trades = ["mason/5/emerald_quartz_block", "mason/5/emerald_quartz_pillar"]
+
+# ---------------------------------------------------------------------------------------------
+# Tier 1 - main
+# ---------------------------------------------------------------------------------------------
+
+# The first passive mobs. Vanilla passive mobs mostly appear at chunk generation, so activation
+# also summons one breeding pair of each plains animal; afterwards the plains region keeps
+# slow natural creature spawning. Pumpkin patches generate in nearly every vanilla biome, so
+# the seeded meadow gets one pumpkin.
+[[unlock]]
+id = "pasture"
+name = "Pasture (plains animals)"
+tier = 1
+route = "main"
+note = "research/structures/pasture"
+after = ["starter_island"]
+method = "biome"
+summary = "Fenced grass meadow with a water trough and hay; becomes a plains region, summons breeding pairs of plains animals and enables plains flowers."
+build = ["grass_block", "oak_fence", "oak_fence_gate", "water_bucket", "hay_block"]
+gives = ["pumpkin"]
+mobs = ["cow", "pig", "sheep", "chicken", "horse", "donkey"]
+
+[[process]]
+id = "plains_bone_meal_flowers"
+unlock = "pasture"
+requires = ["bone_meal", "grass_block"]
+gives = ["short_grass", "tall_grass", "bush", "dandelion", "poppy", "azure_bluet", "oxeye_daisy",
+         "cornflower", "red_tulip", "orange_tulip", "white_tulip", "pink_tulip"]
+note = "Bone meal on grass in a plains region uses flower_plains (noise gradient) and patch_bush."
+
+[[process]]
+id = "mule_breeding"
+requires = ["mob:horse", "mob:donkey", "golden_carrot|golden_apple|wheat|apple|sugar|hay_block"]
+mobs = ["mule"]
+note = "Breeding a horse with a donkey (golden food to enter love mode; any food tames/feeds)."
+
+# Shallow ocean/beach. The pond is dug out and filled by the player; the transformation turns
+# the dirt shore strip slowly into sand (like mineshaft stone -> ore) and the pond floor into
+# gravel and the occasional clay disk (vanilla clay disks generate in shallow water), which
+# makes sand, glass, gravel and clay renewable on the main line.
+[[unlock]]
+id = "beach"
+name = "Beach and shallow ocean"
+tier = 1
+route = "main"
+note = "research/structures/beach"
+after = ["starter_island"]
+method = "biome"
+summary = "Water pond (at least 3 blocks deep) with a dirt shore and a small oak dock; becomes a beach/ocean region whose shore dirt slowly turns into sand and floor into gravel and clay."
+build = ["water_bucket", "dirt", "oak_planks", "oak_fence"]
+gives = ["sand", "gravel", "clay", "sugar_cane", "kelp", "seagrass"]
+mobs = ["turtle", "cod", "salmon", "squid"]
+
+[[process]]
+id = "seagrass_bone_meal"
+unlock = "beach"
+requires = ["bone_meal", "water_bucket", "sand|dirt|gravel"]
+gives = ["seagrass"]
+note = "Bone meal on a submerged block grows seagrass and tall seagrass."
+
+# First villagers. Vanilla villages generate with their villagers; curing a zombie villager
+# needs a golden apple and weakness, which is too late. So the validated house + meeting point
+# spawns two unemployed villagers (type from the local biome region, plains by default) and
+# places the bell. Only the four cheapest professions are unlocked; the datapack resets the
+# profession of villagers that claim a locked job site before their first trade.
+[[unlock]]
+id = "village"
+name = "Village (first villagers)"
+tier = 1
+route = "main"
+note = "research/structures/village-variants"
+after = ["pasture", "beach"]
+method = "structure"
+summary = "Plains-style house (cobblestone base, oak frame, glass panes, door, two beds) plus a meeting point and farm plot; places a bell and spawns two villagers."
+build = ["cobblestone", "oak_log", "oak_planks", "oak_stairs", "oak_door", "glass_pane", "#beds",
+         "composter", "farmland|wheat_seeds", "torch"]
+gives = ["bell"]
+loot = ["chests/village/village_plains_house"]
+mobs = ["villager"]
+trades = ["farmer", "fisherman", "shepherd", "fletcher"]
+
+# ---------------------------------------------------------------------------------------------
+# Tier 1 - optional biome seeds
+# ---------------------------------------------------------------------------------------------
+
+# Birch forest (also stands in for the vanilla forest biome, so bees and leaf litter fit).
+[[unlock]]
+id = "birch_forest"
+name = "Birch Forest"
+tier = 1
+route = "optional"
+note = "research/structures/birch-forest"
+after = ["pasture"]
+method = "biome"
+summary = "Grove of grown oak trees on grass with a fallen log and a flower bed; becomes a birch forest region where oak saplings convert to birch saplings."
+build = ["grass_block", "oak_log", "oak_leaves", "oak_sapling", "dandelion|poppy"]
+gives = ["birch_sapling", "wildflowers", "bush"]
+mobs = ["bee"]
+
+[[process]]
+id = "birch_sapling_conversion"
+unlock = "birch_forest"
+requires = ["oak_sapling"]
+gives = ["birch_sapling"]
+
+[[process]]
+id = "grow_birch"
+requires = ["birch_sapling", "dirt|grass_block"]
+gives = ["birch_log", "birch_leaves", "bee_nest"]
+note = "Bee nest: 5% when grown within 2 blocks of a flower (oak, birch and cherry trees)."
+
+[[process]]
+id = "birch_forest_bone_meal"
+unlock = "birch_forest"
+requires = ["bone_meal", "grass_block"]
+gives = ["wildflowers", "dandelion", "poppy", "short_grass", "bush"]
+
+# Taiga: spruce, sweet berries, ferns, wolves and foxes. Old-growth taiga is the vanilla
+# mushroom biome, so the seed also gets a brown and red mushroom patch.
+[[unlock]]
+id = "spruce_taiga"
+name = "Spruce Taiga"
+tier = 1
+route = "optional"
+note = "research/structures/spruce-taiga"
+after = ["pasture"]
+method = "biome"
+summary = "Clearing with a 2x2 oak sapling square, cobblestone boulders and a campfire; becomes a taiga region where oak saplings convert to spruce and berry bushes, ferns and mushrooms are seeded."
+build = ["grass_block", "oak_sapling", "cobblestone", "campfire", "oak_log"]
+gives = ["spruce_sapling", "sweet_berries", "fern", "large_fern", "brown_mushroom", "red_mushroom"]
+mobs = ["wolf", "fox", "rabbit"]
+
+[[process]]
+id = "spruce_sapling_conversion"
+unlock = "spruce_taiga"
+requires = ["oak_sapling"]
+gives = ["spruce_sapling"]
+
+[[process]]
+id = "grow_spruce"
+requires = ["spruce_sapling", "dirt|grass_block"]
+gives = ["spruce_log", "spruce_leaves", "podzol"]
+note = "A 2x2 mega spruce converts the surrounding ground into podzol."
+
+[[process]]
+id = "taiga_bone_meal"
+unlock = "spruce_taiga"
+requires = ["bone_meal", "grass_block"]
+gives = ["fern", "short_grass", "dandelion", "poppy"]
+note = "Grass in taiga biomes grows ferns; bone meal on a fern gives a large fern."
+
+# Savanna: acacia, horses, armadillos and llamas (savanna plateau).
+[[unlock]]
+id = "savanna"
+name = "Savanna (acacia)"
+tier = 1
+route = "optional"
+note = "research/structures/savanna"
+after = ["pasture"]
+method = "biome"
+summary = "Dry grassland of grass and coarse dirt with tall grass and a hay-roofed shelter; becomes a savanna region where oak saplings convert to acacia saplings."
+build = ["grass_block", "coarse_dirt", "oak_sapling", "hay_block", "oak_fence"]
+gives = ["acacia_sapling", "tall_grass"]
+mobs = ["horse", "donkey", "armadillo", "llama", "wolf"]
+
+[[process]]
+id = "acacia_sapling_conversion"
+unlock = "savanna"
+requires = ["oak_sapling"]
+gives = ["acacia_sapling"]
+
+[[process]]
+id = "grow_acacia"
+requires = ["acacia_sapling", "dirt|grass_block"]
+gives = ["acacia_log", "acacia_leaves"]
+
+# Dappled forest (26.3): poplar with three leaf colours, shelf mushrooms, red shrub, leaf litter.
+[[unlock]]
+id = "dappled_forest"
+name = "Dappled Forest (poplar)"
+tier = 1
+route = "optional"
+note = "research/structures/dappled-forest"
+after = ["pasture"]
+method = "biome"
+summary = "Autumn glade of coarse dirt and grass with leaf litter and a fallen oak log; becomes a dappled forest region where oak saplings convert to poplar saplings and red shrubs and brown mushrooms are seeded."
+build = ["grass_block", "coarse_dirt", "leaf_litter", "oak_log", "oak_sapling"]
+gives = ["poplar_sapling", "red_shrub", "brown_mushroom"]
+mobs = ["fox", "rabbit", "sheep", "pig", "chicken", "cow"]
+
+[[process]]
+id = "poplar_sapling_conversion"
+unlock = "dappled_forest"
+requires = ["oak_sapling"]
+gives = ["poplar_sapling"]
+
+[[process]]
+id = "grow_poplar"
+requires = ["poplar_sapling", "dirt|grass_block"]
+gives = ["poplar_log", "red_poplar_leaves", "orange_poplar_leaves", "yellow_poplar_leaves",
+         "shelf_mushroom"]
+note = "Grown poplars pick one leaf colour and can carry shelf mushrooms on the trunk."
+
+# Flower forest + meadow. The tall forest flowers and sunflower only generate naturally, so
+# the activation places one of each; bone meal on a tall flower then duplicates it.
+[[unlock]]
+id = "flower_meadow"
+name = "Flower Forest and Meadow"
+tier = 1
+route = "optional"
+note = "research/structures/flower-meadow"
+after = ["pasture"]
+method = "biome"
+summary = "Garden with at least eight different plains flowers around an oak tree with a bee nest spot; becomes a flower forest/meadow region and places a lilac, rose bush, peony and sunflower."
+build = ["grass_block", "dandelion", "poppy", "azure_bluet", "oxeye_daisy", "cornflower",
+         "red_tulip", "white_tulip", "pink_tulip", "oak_log", "oak_leaves"]
+gives = ["lilac", "rose_bush", "peony", "sunflower"]
+mobs = ["bee", "rabbit", "donkey", "sheep"]
+
+[[process]]
+id = "flower_forest_bone_meal"
+unlock = "flower_meadow"
+requires = ["bone_meal", "grass_block"]
+gives = ["allium", "lily_of_the_valley", "azure_bluet", "oxeye_daisy", "cornflower", "dandelion",
+         "poppy", "red_tulip", "orange_tulip", "white_tulip", "pink_tulip", "wildflowers"]
+
+[[process]]
+id = "tall_flower_duplication"
+requires = ["bone_meal", "sunflower|lilac|rose_bush|peony"]
+gives = ["sunflower", "lilac", "rose_bush", "peony"]
+note = "Each tall flower only duplicates itself; modelled together because flower_meadow gives all four."
+
+# Mushroom fields: mycelium and mooshrooms; the region has no hostile spawns.
+[[unlock]]
+id = "mushroom_island"
+name = "Mushroom Island"
+tier = 1
+route = "optional"
+note = "research/structures/mushroom-island"
+method = "biome"
+summary = "Dirt islet with a grown huge brown and huge red mushroom; dirt in the region converts to mycelium and it becomes a hostile-free mushroom fields region."
+build = ["dirt", "brown_mushroom", "red_mushroom", "bone_meal"]
+gives = ["mycelium"]
+mobs = ["mooshroom"]
+
+# ---------------------------------------------------------------------------------------------
+# Tier 2 - main
+# ---------------------------------------------------------------------------------------------
+
+# A full village: more houses and beds, a bell, and the job sites of the remaining professions.
+# The cleric needs a brewing stand (blaze rod), so it is a tier-4 temple unlock instead.
+# Iron golems and cats spawn naturally around a village with enough villagers and beds.
+[[unlock]]
+id = "village_professions"
+name = "Village professions and breeding"
+tier = 2
+route = "main"
+note = "research/structures/village-variants"
+after = ["village", "mineshaft"]
+method = "structure"
+summary = "Village grown to at least five houses with beds, a bell and job-site workshops; unlocks the remaining professions (except cleric) and restocks one workshop chest each per cooldown."
+build = ["#beds", "bell", "lectern", "smithing_table", "blast_furnace", "stonecutter",
+         "cartography_table", "cauldron", "smoker", "grindstone", "cobblestone", "oak_planks"]
+loot = ["chests/village/village_armorer", "chests/village/village_butcher",
+        "chests/village/village_cartographer", "chests/village/village_fisher",
+        "chests/village/village_fletcher", "chests/village/village_mason",
+        "chests/village/village_shepherd", "chests/village/village_tannery",
+        "chests/village/village_toolsmith", "chests/village/village_weaponsmith"]
+mobs = ["iron_golem", "cat"]
+trades = ["armorer", "butcher", "cartographer", "leatherworker", "librarian", "mason",
+          "toolsmith", "weaponsmith"]
+
+# ---------------------------------------------------------------------------------------------
+# Tier 2 - optional biome seeds
+# ---------------------------------------------------------------------------------------------
+
+[[unlock]]
+id = "dark_forest"
+name = "Dark Forest"
+tier = 2
+route = "optional"
+note = "research/structures/dark-forest"
+method = "biome"
+summary = "Shaded grove with a huge red mushroom and a 2x2 oak sapling square on dirt; becomes a dark forest region where 2x2 oak saplings convert to dark oak saplings."
+build = ["dirt", "grass_block", "red_mushroom_block", "mushroom_stem", "oak_sapling", "oak_log"]
+gives = ["dark_oak_sapling", "leaf_litter", "red_mushroom", "brown_mushroom"]
+mobs = ["sheep", "pig", "chicken", "cow"]
+
+[[process]]
+id = "dark_oak_sapling_conversion"
+unlock = "dark_forest"
+requires = ["oak_sapling"]
+gives = ["dark_oak_sapling"]
+
+[[process]]
+id = "grow_dark_oak"
+requires = ["dark_oak_sapling", "dirt|grass_block"]
+gives = ["dark_oak_log", "dark_oak_leaves"]
+note = "Needs four saplings in a 2x2 square."
+
+# Jungle: the player builds an oak "giant tree"; the leaves convert to jungle leaves and the
+# trunk gets vines and cocoa pods (per the existing jungle-tree note).
+[[unlock]]
+id = "jungle"
+name = "Jungle tree"
+tier = 2
+route = "optional"
+note = "research/structures/jungle-tree"
+after = ["pasture"]
+method = "biome"
+summary = "Hand-built 2x2-trunk oak giant tree with a wide leaf canopy over dirt and water; its leaves convert to jungle leaves, vines and cocoa pods appear, and the area becomes a jungle region."
+build = ["oak_log", "oak_leaves", "dirt", "grass_block", "water_bucket"]
+gives = ["jungle_leaves", "vine", "cocoa_beans", "melon"]
+mobs = ["parrot", "ocelot", "panda", "chicken"]
+
+[[process]]
+id = "grow_jungle"
+requires = ["jungle_sapling", "dirt|grass_block"]
+gives = ["jungle_log", "jungle_leaves", "vine", "cocoa_beans"]
+note = "Large 2x2 jungle trees grow with vines and cocoa pods."
+
+[[process]]
+id = "cocoa_farming"
+requires = ["cocoa_beans", "jungle_log|jungle_wood|stripped_jungle_log|stripped_jungle_wood"]
+gives = ["cocoa_beans"]
+
+[[process]]
+id = "vine_spreading"
+requires = ["vine"]
+gives = ["vine"]
+note = "Vines spread on their own; shears harvest them."
+
+[[unlock]]
+id = "bamboo_jungle"
+name = "Bamboo Jungle"
+tier = 2
+route = "optional"
+note = "research/structures/bamboo-jungle"
+after = ["jungle"]
+method = "biome"
+summary = "Podzol clearing beside jungle trees; becomes a bamboo jungle region and plants bamboo shoots on the podzol."
+build = ["podzol", "jungle_log", "jungle_leaves", "grass_block"]
+gives = ["bamboo"]
+mobs = ["panda", "parrot", "ocelot"]
+
+[[unlock]]
+id = "cherry_grove"
+name = "Cherry Grove"
+tier = 2
+route = "optional"
+note = "research/structures/cherry-grove"
+after = ["flower_meadow"]
+method = "biome"
+summary = "Stone hilltop meadow with pink flowers and a bee nest beside an oak sapling ring; becomes a cherry grove region where oak saplings convert to cherry saplings."
+build = ["stone", "grass_block", "pink_tulip", "peony", "oak_sapling", "bee_nest|beehive"]
+gives = ["cherry_sapling", "pink_petals"]
+mobs = ["pig", "rabbit", "sheep", "bee"]
+
+[[process]]
+id = "cherry_sapling_conversion"
+unlock = "cherry_grove"
+requires = ["oak_sapling"]
+gives = ["cherry_sapling"]
+
+[[process]]
+id = "grow_cherry"
+requires = ["cherry_sapling", "dirt|grass_block"]
+gives = ["cherry_log", "cherry_leaves", "bee_nest"]
+
+[[process]]
+id = "cherry_bone_meal"
+unlock = "cherry_grove"
+requires = ["bone_meal", "grass_block|pink_petals"]
+gives = ["pink_petals"]
+
+# Swamp + mangrove swamp: mangroves, lily pads, blue orchids, firefly bushes, frogs, slimes
+# and bogged. Swamp oaks carry vines.
+[[unlock]]
+id = "mangrove_swamp"
+name = "Mangrove Swamp"
+tier = 2
+route = "optional"
+note = "research/structures/mangrove-swamp"
+after = ["beach"]
+method = "biome"
+summary = "Shallow mud-floored pond with an oak sapling planted in the water; becomes a mangrove swamp region where submerged oak saplings convert to mangrove propagules and lily pads, blue orchids and firefly bushes are seeded."
+build = ["mud", "water_bucket", "oak_sapling", "oak_log", "grass_block"]
+gives = ["mangrove_propagule", "lily_pad", "blue_orchid", "firefly_bush", "vine", "dead_bush"]
+mobs = ["frog", "slime", "bogged", "tropical_fish"]
+
+[[process]]
+id = "mangrove_conversion"
+unlock = "mangrove_swamp"
+requires = ["oak_sapling"]
+gives = ["mangrove_propagule"]
+
+[[process]]
+id = "grow_mangrove"
+requires = ["mangrove_propagule", "mud|dirt|grass_block"]
+gives = ["mangrove_log", "mangrove_leaves", "mangrove_roots", "muddy_mangrove_roots",
+         "mangrove_propagule", "vine"]
+note = "Bone meal on mangrove leaves grows hanging propagules."
+
+[[process]]
+id = "swamp_bone_meal"
+unlock = "mangrove_swamp"
+requires = ["bone_meal", "grass_block"]
+gives = ["blue_orchid", "short_grass"]
+
+[[process]]
+id = "frog_breeding"
+requires = ["mob:frog", "slime_ball"]
+gives = ["frogspawn"]
+mobs = ["tadpole"]
+
+[[process]]
+id = "lily_pad_and_firefly_bush_bone_meal"
+requires = ["bone_meal", "firefly_bush"]
+gives = ["firefly_bush"]
+
+# Lush caves: moss, azalea, dripleaf, glow berries, spore blossom, axolotls and glow squid.
+[[unlock]]
+id = "lush_caves"
+name = "Lush Caves (moss and azalea)"
+tier = 2
+route = "optional"
+note = "research/structures/lush-caves"
+after = ["dripstone_cave"]
+method = "biome"
+summary = "Enclosed underground stone room with a clay-lined pool and an oak tree growing through a skylight; stone patches turn into moss, and an azalea, spore blossom, dripleaf and glow-berry vines are placed."
+build = ["stone", "clay", "water_bucket", "oak_log", "oak_leaves", "dirt"]
+gives = ["moss_block", "azalea", "flowering_azalea", "small_dripleaf", "big_dripleaf",
+         "spore_blossom", "glow_berries", "glow_lichen"]
+mobs = ["axolotl", "glow_squid", "tropical_fish"]
+
+[[process]]
+id = "moss_bone_meal"
+requires = ["bone_meal", "moss_block"]
+gives = ["moss_block", "moss_carpet", "azalea", "flowering_azalea", "short_grass", "tall_grass"]
+
+[[process]]
+id = "grow_azalea"
+requires = ["azalea|flowering_azalea", "dirt|grass_block|moss_block|rooted_dirt"]
+gives = ["oak_log", "azalea_leaves", "flowering_azalea_leaves", "rooted_dirt"]
+note = "Azalea trees convert the soil below into rooted dirt."
+
+[[process]]
+id = "rooted_dirt_hanging_roots"
+requires = ["rooted_dirt", "#hoes|bone_meal"]
+gives = ["hanging_roots", "dirt"]
+loot = ["till/rooted_dirt"]
+note = "Hoeing rooted dirt drops hanging roots; bone meal on rooted dirt grows them."
+
+[[process]]
+id = "dripleaf_bone_meal"
+requires = ["bone_meal", "small_dripleaf|big_dripleaf"]
+gives = ["big_dripleaf"]
+
+[[process]]
+id = "glow_lichen_spread"
+requires = ["bone_meal", "glow_lichen"]
+gives = ["glow_lichen"]
+note = "Bone meal spreads existing glow lichen; glow berries grow on cave vines separately."
+
+# Desert: cactus (with 26.x cactus flowers), dry grass, dead bushes, camels, husks, parched.
+[[unlock]]
+id = "desert"
+name = "Desert biome"
+tier = 2
+route = "optional"
+note = "research/structures/desert"
+after = ["beach"]
+method = "biome"
+summary = "Sand dune with a sandstone oasis rim around a water source; becomes a desert region and seeds cacti, dead bushes and dry grass."
+build = ["sand", "sandstone", "water_bucket", "sugar_cane"]
+gives = ["cactus", "dead_bush", "short_dry_grass", "tall_dry_grass"]
+mobs = ["rabbit", "camel", "husk", "parched", "camel_husk"]
+
+[[process]]
+id = "cactus_growth"
+requires = ["cactus", "sand|red_sand"]
+gives = ["cactus", "cactus_flower"]
+note = "Cactus flowers grow on top of short cacti (10-25% per growth step)."
+
+[[process]]
+id = "dry_grass_bone_meal"
+requires = ["bone_meal", "short_dry_grass|tall_dry_grass"]
+gives = ["short_dry_grass", "tall_dry_grass"]
+
+# Badlands: red sand and natural terracotta. Wooded badlands add wolves.
+[[unlock]]
+id = "badlands"
+name = "Badlands"
+tier = 2
+route = "optional"
+note = "research/structures/badlands"
+after = ["desert"]
+method = "biome"
+summary = "Banded terracotta mesa built over sand with a cactus and dead bush; becomes a badlands region where sand placed on the mesa slowly turns into red sand and bare terracotta gains its natural colour bands."
+build = ["terracotta", "sand", "cactus", "dead_bush"]
+gives = ["red_sand", "orange_terracotta", "yellow_terracotta", "brown_terracotta", "red_terracotta",
+         "white_terracotta", "light_gray_terracotta"]
+mobs = ["armadillo", "wolf"]
+
+# Snowy plains, snowy taiga and peaks: snow, ice, powder snow, goats, polar bears, strays.
+[[unlock]]
+id = "snowy_tundra"
+name = "Snowy plains and frozen peaks"
+tier = 2
+route = "optional"
+note = "research/structures/snowy-tundra"
+method = "biome"
+summary = "Stone peak with a water pond and a spruce/oak cabin; becomes a snowy region where it snows (snow layers, powder snow in cauldrons) and the pond freezes, making ice renewable."
+build = ["stone", "cobblestone", "oak_log|spruce_log", "water_bucket"]
+gives = ["snowball", "ice"]
+mobs = ["polar_bear", "goat", "rabbit", "fox", "wolf", "stray"]
+
+[[process]]
+id = "snowfall"
+unlock = "snowy_tundra"
+requires = ["#shovels"]
+gives = ["snowball", "snow"]
+note = "Snow layers accumulate in the region; shovels dig snowballs."
+
+[[process]]
+id = "powder_snow_cauldron"
+unlock = "snowy_tundra"
+requires = ["cauldron", "bucket"]
+gives = ["powder_snow_bucket"]
+
+[[process]]
+id = "water_freezing"
+unlock = "snowy_tundra"
+requires = ["water_bucket"]
+gives = ["ice"]
+
+[[process]]
+id = "goat_horns"
+requires = ["mob:goat", "stone|oak_log|spruce_log|packed_ice|coal_ore|iron_ore|copper_ore|emerald_ore"]
+gives = ["goat_horn"]
+note = "Adult goats ramming a snaps_goat_horn block drop a horn."
+
+# Warm ocean: coral reef, sea pickles, tropical fish, pufferfish, dolphins, nautilus.
+[[unlock]]
+id = "warm_ocean"
+name = "Warm ocean and coral reef"
+tier = 2
+route = "optional"
+note = "research/structures/warm-ocean"
+after = ["beach"]
+method = "biome"
+summary = "Sand-floored lagoon (water at least 5 deep) with seagrass and kelp; becomes a warm ocean region and places one block of each coral type with a sea pickle."
+build = ["sand", "water_bucket", "seagrass", "kelp"]
+gives = ["tube_coral_block", "brain_coral_block", "bubble_coral_block", "fire_coral_block",
+         "horn_coral_block", "sea_pickle"]
+mobs = ["tropical_fish", "pufferfish", "dolphin", "nautilus", "squid", "drowned", "zombie_nautilus"]
+
+[[process]]
+id = "coral_bone_meal"
+unlock = "warm_ocean"
+requires = ["bone_meal", "water_bucket", "sand|dirt|gravel|clay"]
+gives = ["tube_coral", "brain_coral", "bubble_coral", "fire_coral", "horn_coral",
+         "tube_coral_fan", "brain_coral_fan", "bubble_coral_fan", "fire_coral_fan", "horn_coral_fan",
+         "tube_coral_block", "brain_coral_block", "bubble_coral_block", "fire_coral_block",
+         "horn_coral_block", "seagrass"]
+note = "Bone meal underwater in warm oceans grows corals and coral fans; coral blocks via silk touch from the seeded reef."
+
+[[process]]
+id = "sea_pickle_bone_meal"
+requires = ["bone_meal", "sea_pickle", "tube_coral_block|brain_coral_block|bubble_coral_block|fire_coral_block|horn_coral_block"]
+gives = ["sea_pickle"]
+
+# Deep, cold and frozen oceans: dolphins, nautilus, drowned, icebergs, polar bears.
+[[unlock]]
+id = "deep_ocean"
+name = "Deep, cold and frozen oceans"
+tier = 2
+route = "optional"
+note = "research/structures/deep-ocean"
+after = ["beach"]
+method = "biome"
+summary = "Large open-water basin at least 15 blocks deep over gravel with a packed-ice floe; becomes a deep/cold/frozen ocean region for deep-sea mobs and seeds an iceberg."
+build = ["water_bucket", "gravel", "packed_ice", "kelp"]
+gives = ["packed_ice", "blue_ice", "snow_block"]
+mobs = ["dolphin", "nautilus", "squid", "cod", "salmon", "drowned", "zombie_nautilus", "polar_bear"]
+
+# ---------------------------------------------------------------------------------------------
+# Tier 3 - main
+# ---------------------------------------------------------------------------------------------
+
+# Pale garden: built from main-line materials only. The datapack converts the grown 2x2 oak
+# canopy into pale oak and places one creaking heart in the trunk; the heart spawns creakings
+# at night and grows resin clumps on nearby pale oak logs when its creaking is hurt.
+[[unlock]]
+id = "pale_garden"
+name = "Pale Garden"
+tier = 3
+route = "main"
+note = "research/structures/pale-garden"
+after = ["village_professions"]
+method = "biome"
+summary = "Silent grey grove: a grown 2x2-trunk oak on moss-free dirt ringed by cobblestone walls, stone-brick paths and lanterns; becomes a pale garden region, the tree converts to pale oak with a creaking heart, and grass turns to pale moss."
+build = ["oak_sapling", "oak_log", "dirt", "grass_block", "bone_meal", "cobblestone_wall",
+         "stone_bricks", "lantern"]
+gives = ["pale_oak_sapling", "pale_oak_log", "pale_oak_leaves", "creaking_heart",
+         "pale_moss_block", "pale_hanging_moss", "closed_eyeblossom"]
+mobs = ["creaking"]
+
+[[process]]
+id = "grow_pale_oak"
+requires = ["pale_oak_sapling", "dirt|grass_block|pale_moss_block"]
+gives = ["pale_oak_log", "pale_oak_leaves"]
+note = "Four saplings in a 2x2 square; bone meal on pale oak leaves grows pale hanging moss."
+
+[[process]]
+id = "creaking_heart_resin"
+requires = ["creaking_heart", "mob:creaking", "pale_oak_log"]
+gives = ["resin_clump"]
+note = "Hurting the creaking makes its heart grow resin clumps on the surrounding pale oak logs."
+
+[[process]]
+id = "pale_moss_bone_meal"
+requires = ["bone_meal", "pale_moss_block"]
+gives = ["pale_moss_block", "pale_moss_carpet", "pale_hanging_moss"]
+
+[[process]]
+id = "pale_garden_flowers"
+unlock = "pale_garden"
+requires = ["bone_meal", "grass_block"]
+gives = ["closed_eyeblossom", "open_eyeblossom"]
+note = "Bone meal grows closed eyeblossoms; they open at night (and can be picked open)."
+
+# ---------------------------------------------------------------------------------------------
+# Tier 4 - optional
+# ---------------------------------------------------------------------------------------------
+
+# Clerics need a brewing stand (blaze rod), so their village temple is gated by the Nether.
+[[unlock]]
+id = "village_temple"
+name = "Village temple (clerics)"
+tier = 4
+route = "optional"
+note = "research/structures/village-variants"
+after = ["village_professions", "blaze_spawner"]
+method = "structure"
+summary = "Cobblestone and stone-brick temple with a brewing stand altar in the village; unlocks the cleric profession and refills the temple chest."
+build = ["brewing_stand", "cobblestone", "stone_bricks", "glass_pane", "#beds"]
+loot = ["chests/village/village_temple"]
+trades = ["cleric"]

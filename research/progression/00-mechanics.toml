@@ -1,0 +1,1049 @@
+# Universal mechanics, block placement mapping, exclusions, and the tier-0 starter island.
+# Owner: mechanics research pass. Schema: research/progression/README.md
+
+# ============================================================================ unlocks
+
+# The island is placed by skstru_world:place_island (structure skyblock_tent): dirt, grass, one
+# oak tree, a white wool stair tent on oak fences, a campfire, a red cushion and a chest with one
+# lava bucket and one ice block. The whole Overworld is a fixed `plains` biome
+# (dimension/overworld.json), so natural spawning follows plains.json. Night spawns on the main
+# line are deliberately limited to the four "classic" Overworld monsters: zombie (rotten flesh,
+# 10% iron nugget, rare carrot/potato), skeleton (bones -> bone meal, arrows), spider (string)
+# and creeper (gunpowder). Slime, witch, enderman, zombie villager and the zombie-horse rider
+# should be removed from plains.json and provided by swamp/structure/End unlocks instead, and
+# passive plains animals, bats and glow squid should only appear with later unlocks (`pasture`).
+[[unlock]]
+id = "starter_island"
+name = "Starter Island"
+tier = 0
+route = "main"
+note = "research/structures/abandoned-camp"
+method = "structure"
+summary = "Pre-placed dirt island with an oak tree, a ruined wool tent, a campfire and a chest (lava bucket, ice); zombies, skeletons, spiders and creepers spawn at night."
+build = []
+gives = ["dirt", "grass_block", "oak_log", "oak_leaves", "white_wool_stairs", "oak_fence", "campfire", "chest", "red_cushion"]
+# Single copies: they can seed a generator or an infinite water pool, but are not renewable.
+once = ["lava_bucket", "ice"]
+mobs = ["zombie", "skeleton", "spider", "creeper"]
+
+# First mandatory milestone. The island tent is a broken vanilla 26.3 abandoned camp; the player
+# completes the campsite in front of it as in the vanilla `campsite_default_*` pieces: relit
+# campfire ringed by cobblestone walls, straw beds and a crafting table in the tent, a barrel and
+# chest, dirt-path floor and a small farmland crop patch. Validation checks the key blocks; the
+# transformation turns the barrel and chest into slowly restocking camp supplies (vanilla
+# abandoned-camp barrel and common-chest loot, e.g. once per in-game day / every few days) and the
+# overgrown crop patch yields the camp's pumpkin, carrot and potato starts.
+[[unlock]]
+id = "abandoned_camp"
+name = "Abandoned Camp restoration"
+tier = 0
+route = "main"
+note = "research/structures/abandoned-camp"
+after = ["starter_island"]
+method = "structure"
+summary = "Complete the campsite in front of the island tent (campfire with cobblestone walls, straw bed, crafting table, barrel, crop patch, dirt path); its barrel and chest then restock from the vanilla abandoned-camp loot."
+build = ["white_wool_stairs", "oak_fence", "campfire", "cobblestone_wall", "straw_bed", "crafting_table", "barrel", "chest", "wheat_seeds", "#hoes", "#shovels", "red_cushion"]
+gives = ["pumpkin_seeds", "carrot", "potato"]
+loot = ["barrels/abandoned_camp_barrel", "chests/abandoned_camp_common_chest"]
+
+# Vanilla camps rarely hide an oxidized copper chest under the camp with better loot. Here the
+# player buries an oxidized copper chest (and lantern) beneath the restored camp; it then acts as
+# a slow vault refilled from the vanilla secret-chest table (diamond, iron/gold/copper ingots,
+# potions, explorer maps). Tier 2 because the table contains diamonds and gold.
+[[unlock]]
+id = "abandoned_camp_cache"
+name = "Abandoned Camp hidden cache"
+tier = 2
+route = "optional"
+note = "research/structures/abandoned-camp"
+after = ["abandoned_camp"]
+method = "vault"
+summary = "Bury an oxidized copper chest with an oxidized copper lantern under the restored camp; it slowly restocks from the vanilla abandoned-camp secret chest loot."
+build = ["oxidized_copper_chest", "oxidized_copper_lantern", "mossy_cobblestone_wall|cobblestone_wall"]
+loot = ["chests/abandoned_camp_secret_chest"]
+
+# ============================================================================ placement
+
+[placement]
+wheat_seeds = "wheat"
+carrot = "carrots"
+potato = "potatoes"
+beetroot_seeds = "beetroots"
+melon_seeds = "melon_stem"
+pumpkin_seeds = "pumpkin_stem"
+sweet_berries = "sweet_berry_bush"
+glow_berries = "cave_vines"
+cocoa_beans = "cocoa"
+torchflower_seeds = "torchflower_crop"
+pitcher_pod = "pitcher_crop"
+bamboo = "bamboo_sapling"
+redstone = "redstone_wire"
+string = "tripwire"
+
+# ============================================================================ ignore_loot
+
+[ignore_loot]
+# Only when the zombie rides a zombie horse (plains rider spawn, removed from the island).
+# The lava chicken disc needs a chicken jockey: modelled by `chicken_jockey_disc`.
+"entities/zombie" = ["red_mushroom", "music_disc_lava_chicken"]
+# Brown/blue eggs come only from warm/cold chicken variants: `warm_chicken_eggs`/`cold_chicken_eggs`.
+"gameplay/chicken_lay" = ["blue_egg", "brown_egg"]
+# Froglights need a frog of a matching variant eating the cube: `frog_froglights_*`.
+"entities/magma_cube" = ["ochre_froglight", "pearlescent_froglight", "verdant_froglight"]
+# Bamboo junk is only fished in jungle biomes, never on the plains island.
+"gameplay/fishing" = ["bamboo"]
+"gameplay/fishing/junk" = ["bamboo"]
+
+# ============================================================================ exclusions
+
+[[exclude]]
+reason = "Creative-only, operator or technical item (not encountered in Survival)"
+items = ["command_block", "chain_command_block", "repeating_command_block", "command_block_minecart",
+  "structure_block", "structure_void", "jigsaw", "barrier", "light", "debug_stick", "test_block",
+  "test_instance_block", "knowledge_book", "petrified_oak_slab", "player_head"]
+
+[[exclude]]
+reason = "Generates in the world but cannot be obtained as an item in Survival (wiki: Unobtainable resource)"
+items = ["bedrock", "reinforced_deepslate", "end_portal_frame", "budding_amethyst", "farmland",
+  "dirt_path", "spawner", "trial_spawner", "vault", "frogspawn", "chorus_plant",
+  "suspicious_sand", "suspicious_gravel",
+  "infested_stone", "infested_cobblestone", "infested_stone_bricks", "infested_mossy_stone_bricks",
+  "infested_cracked_stone_bricks", "infested_chiseled_stone_bricks", "infested_deepslate"]
+
+[[exclude]]
+reason = "Spawn eggs are Creative-only"
+items = ["allay_spawn_egg", "armadillo_spawn_egg", "axolotl_spawn_egg", "bat_spawn_egg", "bee_spawn_egg",
+  "blaze_spawn_egg", "bogged_spawn_egg", "breeze_spawn_egg", "camel_husk_spawn_egg", "camel_spawn_egg",
+  "cat_spawn_egg", "cave_spider_spawn_egg", "chicken_spawn_egg", "cod_spawn_egg", "copper_golem_spawn_egg",
+  "cow_spawn_egg", "creaking_spawn_egg", "creeper_spawn_egg", "dolphin_spawn_egg", "donkey_spawn_egg",
+  "drowned_spawn_egg", "elder_guardian_spawn_egg", "ender_dragon_spawn_egg", "enderman_spawn_egg",
+  "endermite_spawn_egg", "evoker_spawn_egg", "fox_spawn_egg", "frog_spawn_egg", "ghast_spawn_egg",
+  "glow_squid_spawn_egg", "goat_spawn_egg", "guardian_spawn_egg", "happy_ghast_spawn_egg", "hoglin_spawn_egg",
+  "horse_spawn_egg", "husk_spawn_egg", "iron_golem_spawn_egg", "llama_spawn_egg", "magma_cube_spawn_egg",
+  "mooshroom_spawn_egg", "mule_spawn_egg", "nautilus_spawn_egg", "ocelot_spawn_egg", "panda_spawn_egg",
+  "parched_spawn_egg", "parrot_spawn_egg", "phantom_spawn_egg", "pig_spawn_egg", "piglin_brute_spawn_egg",
+  "piglin_spawn_egg", "pillager_spawn_egg", "polar_bear_spawn_egg", "pufferfish_spawn_egg", "rabbit_spawn_egg",
+  "ravager_spawn_egg", "salmon_spawn_egg", "sheep_spawn_egg", "shulker_spawn_egg", "silverfish_spawn_egg",
+  "skeleton_horse_spawn_egg", "skeleton_spawn_egg", "slime_spawn_egg", "sniffer_spawn_egg",
+  "snow_golem_spawn_egg", "spider_spawn_egg", "squid_spawn_egg", "stray_spawn_egg", "strider_spawn_egg",
+  "sulfur_cube_spawn_egg", "tadpole_spawn_egg", "trader_llama_spawn_egg", "tropical_fish_spawn_egg",
+  "turtle_spawn_egg", "vex_spawn_egg", "villager_spawn_egg", "vindicator_spawn_egg",
+  "wandering_trader_spawn_egg", "warden_spawn_egg", "witch_spawn_egg", "wither_skeleton_spawn_egg",
+  "wither_spawn_egg", "wolf_spawn_egg", "zoglin_spawn_egg", "zombie_horse_spawn_egg",
+  "zombie_nautilus_spawn_egg", "zombie_spawn_egg", "zombie_villager_spawn_egg", "zombified_piglin_spawn_egg"]
+
+# ============================================================================ processes
+
+# --- Natural mob equipment: naturally spawned zombies and skeletons sometimes wear armour
+# (leather, golden, chainmail, rarely iron) and zombies carry iron swords or shovels; each
+# piece drops 8.5% of the time. Golden pieces smelt into gold nuggets. The vanilla 0.04%
+# diamond armour roll is deliberately ignored so diamonds stay a tier-2 resource. ---
+
+[[process]]
+id = "natural_mob_equipment"
+requires = ["mob:zombie|mob:skeleton|mob:husk|mob:stray|mob:drowned"]
+gives = ["leather_helmet", "leather_chestplate", "leather_leggings", "leather_boots",
+  "golden_helmet", "golden_chestplate", "golden_leggings", "golden_boots",
+  "chainmail_helmet", "chainmail_chestplate", "chainmail_leggings", "chainmail_boots",
+  "iron_helmet", "iron_chestplate", "iron_leggings", "iron_boots", "iron_sword", "iron_shovel"]
+
+# --- Charged creepers: lightning (thunderstorm + lightning rod, or a Channeling trident) charges
+# a creeper; mobs killed by its explosion drop their head. ---
+
+[[process]]
+id = "charged_creeper_creeper"
+requires = ["mob:creeper", "lightning_rod|trident"]
+loot = ["charged_creeper/creeper"]
+
+[[process]]
+id = "charged_creeper_zombie"
+requires = ["mob:creeper", "lightning_rod|trident", "mob:zombie"]
+loot = ["charged_creeper/zombie"]
+
+[[process]]
+id = "charged_creeper_skeleton"
+requires = ["mob:creeper", "lightning_rod|trident", "mob:skeleton"]
+loot = ["charged_creeper/skeleton"]
+
+[[process]]
+id = "charged_creeper_piglin"
+requires = ["mob:creeper", "lightning_rod|trident", "mob:piglin"]
+loot = ["charged_creeper/piglin"]
+note = "A creeper lured into the Nether, or a piglin brought to the Overworld before it zombifies."
+
+[[process]]
+id = "charged_creeper_wither_skeleton"
+requires = ["mob:creeper", "lightning_rod|trident", "mob:wither_skeleton"]
+loot = ["charged_creeper/wither_skeleton"]
+
+# --- Water, lava and stone ---
+
+[[process]]
+id = "water_from_ice"
+requires = ["ice|once:ice", "bucket"]
+gives = ["water_bucket"]
+note = "Breaking ice over a block leaves a water source; two sources make an infinite water pool."
+
+[[process]]
+id = "water_from_rain"
+requires = ["cauldron", "bucket"]
+gives = ["water_bucket"]
+note = "Rain fills cauldrons in the plains biome."
+
+[[process]]
+id = "water_bottle"
+requires = ["glass_bottle", "water_bucket"]
+gives = ["potion"]
+note = "Filling a glass bottle from water gives a water bottle (minecraft:potion)."
+
+[[process]]
+id = "cobblestone_generator"
+requires = ["water_bucket", "lava_bucket|once:lava_bucket"]
+gives = ["cobblestone", "stone"]
+note = "Water flowing onto flowing lava gives cobblestone; lava flowing onto water gives stone. The lava source is not consumed, so the single starter bucket suffices."
+
+[[process]]
+id = "obsidian_from_lava"
+requires = ["water_bucket", "lava_bucket"]
+gives = ["obsidian"]
+note = "Water over a lava source; consumes the lava source, so it needs renewable lava (dripstone cave)."
+
+[[process]]
+id = "basalt_generator"
+requires = ["lava_bucket", "soul_soil", "blue_ice"]
+gives = ["basalt"]
+note = "Lava flowing over soul soil next to blue ice forms basalt."
+
+# --- Trees, grass and flowers (the island is a plains biome) ---
+
+[[process]]
+id = "oak_tree_growth"
+requires = ["oak_sapling", "dirt|grass_block"]
+gives = ["oak_log", "oak_leaves"]
+note = "Normal and fancy (big) oak trees; leaves drop saplings, sticks and apples."
+
+[[process]]
+id = "oak_tree_bee_nest"
+requires = ["oak_sapling", "dirt|grass_block", "#small_flowers"]
+gives = ["bee_nest"]
+mobs = ["bee"]
+note = "Oak, birch and cherry saplings grown within 2 blocks of a flower have a 5% chance of a bee nest with 2-3 bees."
+
+[[process]]
+id = "azalea_tree_growth"
+requires = ["azalea|flowering_azalea", "dirt|grass_block|moss_block", "bone_meal"]
+gives = ["oak_log", "azalea_leaves", "flowering_azalea_leaves", "rooted_dirt"]
+note = "Azalea trees use oak logs and turn the dirt below into rooted dirt."
+
+[[process]]
+id = "bone_meal_grass"
+requires = ["bone_meal", "grass_block"]
+gives = ["short_grass", "dandelion", "poppy", "azure_bluet", "oxeye_daisy", "cornflower",
+  "red_tulip", "orange_tulip", "white_tulip", "pink_tulip"]
+note = "Bone meal on grass places short grass and the biome's flower_plains flowers. Requires plains.json to keep minecraft:flower_plains in its vegetal decoration step."
+
+[[process]]
+id = "bone_meal_short_grass"
+requires = ["bone_meal", "short_grass"]
+gives = ["tall_grass"]
+
+[[process]]
+id = "bone_meal_fern"
+requires = ["bone_meal", "fern"]
+gives = ["large_fern"]
+
+[[process]]
+id = "composter"
+requires = ["composter", "wheat_seeds|oak_sapling|oak_leaves|short_grass|wheat"]
+gives = ["bone_meal"]
+
+[[process]]
+id = "bone_meal_moss"
+requires = ["bone_meal", "moss_block"]
+gives = ["moss_carpet", "azalea", "flowering_azalea", "short_grass", "tall_grass"]
+note = "Moss spreads onto stone/dirt and grows azaleas and grass."
+
+[[process]]
+id = "bone_meal_rooted_dirt"
+requires = ["bone_meal", "rooted_dirt"]
+gives = ["hanging_roots"]
+
+[[process]]
+id = "bone_meal_small_dripleaf"
+requires = ["bone_meal", "small_dripleaf"]
+gives = ["big_dripleaf"]
+
+[[process]]
+id = "bone_meal_underwater"
+requires = ["bone_meal", "water_bucket", "sand|dirt|gravel"]
+gives = ["seagrass"]
+note = "Bone meal on an underwater block grows seagrass (coral only in warm oceans)."
+
+# --- Mushrooms and fungi ---
+
+[[process]]
+id = "huge_brown_mushroom"
+requires = ["brown_mushroom", "bone_meal", "dirt|grass_block|mycelium|podzol"]
+gives = ["brown_mushroom_block", "mushroom_stem"]
+note = "Mushrooms also spread on their own in low light."
+
+[[process]]
+id = "huge_red_mushroom"
+requires = ["red_mushroom", "bone_meal", "dirt|grass_block|mycelium|podzol"]
+gives = ["red_mushroom_block", "mushroom_stem"]
+
+[[process]]
+id = "bone_meal_crimson_nylium"
+requires = ["bone_meal", "crimson_nylium"]
+gives = ["crimson_fungus", "crimson_roots", "warped_fungus"]
+
+[[process]]
+id = "bone_meal_warped_nylium"
+requires = ["bone_meal", "warped_nylium"]
+gives = ["warped_fungus", "warped_roots", "nether_sprouts", "crimson_fungus"]
+
+[[process]]
+id = "huge_crimson_fungus"
+requires = ["crimson_fungus", "crimson_nylium", "bone_meal"]
+gives = ["crimson_stem", "nether_wart_block", "shroomlight", "weeping_vines"]
+
+[[process]]
+id = "huge_warped_fungus"
+requires = ["warped_fungus", "warped_nylium", "bone_meal"]
+gives = ["warped_stem", "warped_wart_block", "shroomlight", "twisting_vines"]
+
+# --- Crops and plants (most growth is covered by [placement] + block loot) ---
+
+[[process]]
+id = "melon_growth"
+requires = ["melon_seeds", "dirt|grass_block", "#hoes"]
+gives = ["melon"]
+
+[[process]]
+id = "pumpkin_growth"
+requires = ["pumpkin_seeds", "dirt|grass_block", "#hoes"]
+gives = ["pumpkin"]
+
+[[process]]
+id = "carve_pumpkin"
+requires = ["pumpkin", "shears"]
+gives = ["carved_pumpkin", "pumpkin_seeds"]
+
+[[process]]
+id = "torchflower_growth"
+requires = ["torchflower_seeds", "#hoes"]
+gives = ["torchflower"]
+note = "A fully grown torchflower crop becomes a torchflower block."
+
+[[process]]
+id = "cactus_flower_growth"
+requires = ["cactus", "sand|red_sand"]
+gives = ["cactus_flower"]
+note = "Cacti have a 10-25% chance per growth step to grow a flower on top."
+
+[[process]]
+id = "chorus_flower_growth"
+requires = ["chorus_flower", "end_stone"]
+gives = ["chorus_fruit"]
+note = "Chorus flowers grow chorus plants, which drop chorus fruit; chorus plant items are unobtainable."
+
+[[process]]
+id = "mud_from_water_bottle"
+requires = ["dirt", "potion"]
+gives = ["mud"]
+note = "Using a water bottle on dirt, coarse dirt or rooted dirt."
+
+[[process]]
+id = "mud_to_clay"
+requires = ["mud", "pointed_dripstone"]
+gives = ["clay"]
+note = "Mud above a block with pointed dripstone under it dries into clay."
+
+# --- Animals and mob products ---
+
+[[process]]
+id = "milking"
+requires = ["mob:cow|mob:mooshroom|mob:goat", "bucket"]
+gives = ["milk_bucket"]
+
+[[process]]
+id = "mooshroom_stew"
+requires = ["mob:mooshroom", "bowl"]
+gives = ["mushroom_stew", "suspicious_stew"]
+note = "Brown mooshrooms (red ones struck by lightning) fed a flower give suspicious stew."
+
+[[process]]
+id = "chicken_lay"
+requires = ["mob:chicken"]
+loot = ["gameplay/chicken_lay"]
+
+[[process]]
+id = "warm_chicken_eggs"
+requires = ["mob:chicken", "brown_egg|unlock:desert|unlock:savanna|unlock:jungle|unlock:bamboo_jungle|unlock:badlands|unlock:mangrove_swamp|unlock:warm_ocean"]
+gives = ["brown_egg"]
+note = "Warm chickens spawn in warm biomes (or hatch from brown eggs) and lay brown eggs."
+
+[[process]]
+id = "cold_chicken_eggs"
+requires = ["mob:chicken", "blue_egg|unlock:snowy_tundra|unlock:spruce_taiga"]
+gives = ["blue_egg"]
+note = "Cold chickens spawn in cold biomes (or hatch from blue eggs) and lay blue eggs."
+
+[[process]]
+id = "egg_hatching"
+requires = ["egg|brown_egg|blue_egg"]
+mobs = ["chicken"]
+note = "Thrown eggs sometimes hatch a chicken."
+
+[[process]]
+id = "chicken_jockey_disc"
+requires = ["mob:zombie", "mob:chicken"]
+gives = ["music_disc_lava_chicken"]
+note = "Baby zombies spawn riding nearby chickens; the jockey zombie drops the disc."
+
+[[process]]
+id = "beehive_harvest"
+requires = ["mob:bee", "bee_nest|beehive", "glass_bottle", "shears"]
+gives = ["honey_bottle"]
+loot = ["harvest/beehive"]
+
+[[process]]
+id = "armadillo_shed"
+requires = ["mob:armadillo"]
+loot = ["gameplay/armadillo_shed"]
+
+[[process]]
+id = "turtle_breeding"
+requires = ["mob:turtle", "seagrass", "sand|red_sand"]
+gives = ["turtle_egg"]
+loot = ["gameplay/turtle_grow"]
+note = "Bred turtles lay eggs on their home beach; babies drop a scute when they grow up."
+
+[[process]]
+id = "turtle_egg_hatching"
+requires = ["turtle_egg", "sand|red_sand"]
+mobs = ["turtle"]
+
+[[process]]
+id = "sniffer_egg_hatching"
+requires = ["sniffer_egg"]
+mobs = ["sniffer"]
+
+[[process]]
+id = "sniffer_digging"
+requires = ["mob:sniffer", "dirt|grass_block|moss_block|mud|podzol|rooted_dirt|coarse_dirt"]
+loot = ["gameplay/sniffer_digging"]
+
+[[process]]
+id = "sniffer_breeding"
+requires = ["mob:sniffer", "torchflower_seeds"]
+gives = ["sniffer_egg"]
+
+[[process]]
+id = "cat_morning_gift"
+requires = ["mob:cat", "#beds"]
+loot = ["gameplay/cat_morning_gift"]
+
+[[process]]
+id = "panda_sneeze"
+requires = ["mob:panda"]
+loot = ["gameplay/panda_sneeze"]
+
+[[process]]
+id = "goat_horn_ram"
+requires = ["mob:goat", "#logs|stone|packed_ice|iron_ore|copper_ore|emerald_ore"]
+gives = ["goat_horn"]
+note = "Goats ramming a log, stone, packed ice or ore drop a horn."
+
+[[process]]
+id = "frog_froglights_temperate"
+requires = ["mob:frog", "mob:magma_cube"]
+gives = ["ochre_froglight"]
+note = "Temperate frogs (tadpoles grown on the plains island) eat small magma cubes."
+
+[[process]]
+id = "frog_froglights_warm"
+requires = ["mob:frog", "mob:magma_cube", "unlock:desert|unlock:savanna|unlock:jungle|unlock:bamboo_jungle|unlock:badlands|unlock:mangrove_swamp|unlock:warm_ocean|unlock:nether_wastes"]
+gives = ["pearlescent_froglight"]
+note = "Warm frogs (tadpoles grown in a warm biome region) give pearlescent froglights."
+
+[[process]]
+id = "frog_froglights_cold"
+requires = ["mob:frog", "mob:magma_cube", "unlock:snowy_tundra|unlock:deep_dark|unlock:the_end"]
+gives = ["verdant_froglight"]
+note = "Cold frogs (tadpoles grown in a cold biome region) give verdant froglights."
+
+[[process]]
+id = "frog_breeding"
+requires = ["mob:frog", "slime_ball", "water_bucket"]
+mobs = ["tadpole"]
+note = "Frogs fed slimeballs lay frogspawn that hatches tadpoles."
+
+[[process]]
+id = "tadpole_growth"
+requires = ["mob:tadpole"]
+mobs = ["frog"]
+
+# --- Mob buckets ---
+
+[[process]]
+id = "bucket_cod"
+requires = ["mob:cod", "water_bucket"]
+gives = ["cod_bucket"]
+
+[[process]]
+id = "bucket_salmon"
+requires = ["mob:salmon", "water_bucket"]
+gives = ["salmon_bucket"]
+
+[[process]]
+id = "bucket_pufferfish"
+requires = ["mob:pufferfish", "water_bucket"]
+gives = ["pufferfish_bucket"]
+
+[[process]]
+id = "bucket_tropical_fish"
+requires = ["mob:tropical_fish", "water_bucket"]
+gives = ["tropical_fish_bucket"]
+
+[[process]]
+id = "bucket_axolotl"
+requires = ["mob:axolotl", "water_bucket"]
+gives = ["axolotl_bucket"]
+
+[[process]]
+id = "bucket_tadpole"
+requires = ["mob:tadpole", "water_bucket"]
+gives = ["tadpole_bucket"]
+
+[[process]]
+id = "bucket_sulfur_cube"
+requires = ["mob:sulfur_cube", "bucket"]
+gives = ["sulfur_cube_bucket"]
+note = "Large sulfur cubes can be picked up with an empty bucket."
+
+[[process]]
+id = "release_cod"
+requires = ["cod_bucket"]
+mobs = ["cod"]
+
+[[process]]
+id = "release_salmon"
+requires = ["salmon_bucket"]
+mobs = ["salmon"]
+
+[[process]]
+id = "release_pufferfish"
+requires = ["pufferfish_bucket"]
+mobs = ["pufferfish"]
+
+[[process]]
+id = "release_tropical_fish"
+requires = ["tropical_fish_bucket"]
+mobs = ["tropical_fish"]
+
+[[process]]
+id = "release_axolotl"
+requires = ["axolotl_bucket"]
+mobs = ["axolotl"]
+
+[[process]]
+id = "release_sulfur_cube"
+requires = ["sulfur_cube_bucket"]
+mobs = ["sulfur_cube"]
+
+# --- Fishing (works in any water, including on the island) ---
+
+[[process]]
+id = "fishing"
+requires = ["fishing_rod", "water_bucket"]
+loot = ["gameplay/fishing/fish", "gameplay/fishing/junk", "gameplay/fishing/treasure"]
+note = "Treasure needs open water (5x4x5); jungle-only bamboo junk is ignored."
+
+# --- Golems, bosses and mob conversions ---
+
+[[process]]
+id = "build_iron_golem"
+requires = ["iron_block", "carved_pumpkin|jack_o_lantern"]
+mobs = ["iron_golem"]
+
+[[process]]
+id = "build_snow_golem"
+requires = ["snow_block", "carved_pumpkin|jack_o_lantern"]
+mobs = ["snow_golem"]
+note = "Snow trails only in cold biomes (plains is 0.8, too warm); snowballs come from killing it."
+
+[[process]]
+id = "shear_snow_golem"
+requires = ["mob:snow_golem", "shears"]
+gives = ["carved_pumpkin"]
+
+[[process]]
+id = "build_copper_golem"
+requires = ["copper_block", "carved_pumpkin|jack_o_lantern"]
+mobs = ["copper_golem"]
+
+[[process]]
+id = "copper_golem_statue"
+requires = ["mob:copper_golem"]
+gives = ["oxidized_copper_golem_statue", "weathered_copper_golem_statue", "exposed_copper_golem_statue", "copper_golem_statue"]
+note = "A fully oxidized unwaxed copper golem petrifies into a statue; scraping with an axe steps it back (and reanimates it)."
+
+[[process]]
+id = "summon_wither"
+requires = ["soul_sand|soul_soil", "wither_skeleton_skull"]
+gives = ["nether_star", "wither_rose"]
+mobs = ["wither"]
+note = "Mobs killed by the wither drop a wither rose."
+
+[[process]]
+id = "phantoms_insomnia"
+requires = ["unlock:starter_island"]
+mobs = ["phantom"]
+note = "Phantoms spawn over any Overworld biome except mushroom fields once a player skips sleep for 3+ days; not biome-gated."
+
+[[process]]
+id = "zombie_drowning"
+requires = ["mob:zombie", "water_bucket"]
+mobs = ["drowned"]
+note = "Zombies drown into drowned after 30 s underwater (drowned drop copper ingots)."
+
+[[process]]
+id = "husk_drowning"
+requires = ["mob:husk", "water_bucket"]
+mobs = ["zombie"]
+
+[[process]]
+id = "skeleton_freezing"
+requires = ["mob:skeleton", "powder_snow_bucket"]
+mobs = ["stray"]
+note = "Skeletons stuck in powder snow convert into strays."
+
+[[process]]
+id = "zombie_infects_villager"
+requires = ["mob:villager", "mob:zombie"]
+mobs = ["zombie_villager"]
+note = "On Normal (50%) or Hard (100%) difficulty."
+
+[[process]]
+id = "cure_zombie_villager"
+requires = ["mob:zombie_villager", "golden_apple", "splash_potion"]
+mobs = ["villager"]
+note = "Splash potion of Weakness plus a golden apple."
+
+[[process]]
+id = "lightning_pig"
+requires = ["mob:pig", "lightning_rod|trident"]
+mobs = ["zombified_piglin"]
+
+[[process]]
+id = "lightning_villager"
+requires = ["mob:villager", "lightning_rod|trident"]
+mobs = ["witch"]
+
+[[process]]
+id = "overworld_zombification"
+requires = ["mob:piglin"]
+mobs = ["zombified_piglin"]
+note = "Piglins and hoglins outside the Nether zombify after 15 s."
+
+[[process]]
+id = "overworld_zoglin"
+requires = ["mob:hoglin"]
+mobs = ["zoglin"]
+
+[[process]]
+id = "dried_ghast_rehydration"
+requires = ["dried_ghast", "water_bucket"]
+mobs = ["happy_ghast"]
+note = "A waterlogged dried ghast grows into a ghastling and then a happy ghast."
+
+# --- Blocks transformed by the world ---
+
+[[process]]
+id = "wet_sponge"
+requires = ["sponge", "water_bucket"]
+gives = ["wet_sponge"]
+
+[[process]]
+id = "sculk_catalyst_spread"
+requires = ["sculk_catalyst"]
+gives = ["sculk", "sculk_vein", "sculk_sensor", "sculk_shrieker"]
+note = "Mobs dying near a catalyst spread sculk; larger XP drops also grow sensors and non-summoning shriekers."
+
+[[process]]
+id = "anvil_damage"
+requires = ["anvil"]
+gives = ["chipped_anvil", "damaged_anvil"]
+
+# --- Items changed by use ---
+
+[[process]]
+id = "enchanting"
+requires = ["book", "lapis_lazuli", "enchanting_table"]
+gives = ["enchanted_book"]
+note = "Enchanting a book; anvils then combine and apply enchanted books."
+
+[[process]]
+id = "sign_book"
+requires = ["writable_book"]
+gives = ["written_book"]
+
+[[process]]
+id = "fill_map"
+requires = ["map"]
+gives = ["filled_map"]
+
+# --- Axe stripping (every log, wood, stem, hyphae and bamboo block) ---
+
+[[process]]
+id = "strip_acacia_log"
+requires = ["acacia_log", "#axes"]
+gives = ["stripped_acacia_log"]
+
+[[process]]
+id = "strip_acacia_wood"
+requires = ["acacia_wood", "#axes"]
+gives = ["stripped_acacia_wood"]
+
+[[process]]
+id = "strip_bamboo_block"
+requires = ["bamboo_block", "#axes"]
+gives = ["stripped_bamboo_block"]
+
+[[process]]
+id = "strip_birch_log"
+requires = ["birch_log", "#axes"]
+gives = ["stripped_birch_log"]
+
+[[process]]
+id = "strip_birch_wood"
+requires = ["birch_wood", "#axes"]
+gives = ["stripped_birch_wood"]
+
+[[process]]
+id = "strip_cherry_log"
+requires = ["cherry_log", "#axes"]
+gives = ["stripped_cherry_log"]
+
+[[process]]
+id = "strip_cherry_wood"
+requires = ["cherry_wood", "#axes"]
+gives = ["stripped_cherry_wood"]
+
+[[process]]
+id = "strip_crimson_hyphae"
+requires = ["crimson_hyphae", "#axes"]
+gives = ["stripped_crimson_hyphae"]
+
+[[process]]
+id = "strip_crimson_stem"
+requires = ["crimson_stem", "#axes"]
+gives = ["stripped_crimson_stem"]
+
+[[process]]
+id = "strip_dark_oak_log"
+requires = ["dark_oak_log", "#axes"]
+gives = ["stripped_dark_oak_log"]
+
+[[process]]
+id = "strip_dark_oak_wood"
+requires = ["dark_oak_wood", "#axes"]
+gives = ["stripped_dark_oak_wood"]
+
+[[process]]
+id = "strip_jungle_log"
+requires = ["jungle_log", "#axes"]
+gives = ["stripped_jungle_log"]
+
+[[process]]
+id = "strip_jungle_wood"
+requires = ["jungle_wood", "#axes"]
+gives = ["stripped_jungle_wood"]
+
+[[process]]
+id = "strip_mangrove_log"
+requires = ["mangrove_log", "#axes"]
+gives = ["stripped_mangrove_log"]
+
+[[process]]
+id = "strip_mangrove_wood"
+requires = ["mangrove_wood", "#axes"]
+gives = ["stripped_mangrove_wood"]
+
+[[process]]
+id = "strip_oak_log"
+requires = ["oak_log", "#axes"]
+gives = ["stripped_oak_log"]
+
+[[process]]
+id = "strip_oak_wood"
+requires = ["oak_wood", "#axes"]
+gives = ["stripped_oak_wood"]
+
+[[process]]
+id = "strip_pale_oak_log"
+requires = ["pale_oak_log", "#axes"]
+gives = ["stripped_pale_oak_log"]
+
+[[process]]
+id = "strip_pale_oak_wood"
+requires = ["pale_oak_wood", "#axes"]
+gives = ["stripped_pale_oak_wood"]
+
+[[process]]
+id = "strip_poplar_log"
+requires = ["poplar_log", "#axes"]
+gives = ["stripped_poplar_log"]
+
+[[process]]
+id = "strip_poplar_wood"
+requires = ["poplar_wood", "#axes"]
+gives = ["stripped_poplar_wood"]
+
+[[process]]
+id = "strip_spruce_log"
+requires = ["spruce_log", "#axes"]
+gives = ["stripped_spruce_log"]
+
+[[process]]
+id = "strip_spruce_wood"
+requires = ["spruce_wood", "#axes"]
+gives = ["stripped_spruce_wood"]
+
+[[process]]
+id = "strip_warped_hyphae"
+requires = ["warped_hyphae", "#axes"]
+gives = ["stripped_warped_hyphae"]
+
+[[process]]
+id = "strip_warped_stem"
+requires = ["warped_stem", "#axes"]
+gives = ["stripped_warped_stem"]
+
+# --- Copper oxidation (scraping and waxing are vanilla recipes or reverse steps) ---
+
+[[process]]
+id = "oxidize_chiseled_copper"
+requires = ["chiseled_copper"]
+gives = ["exposed_chiseled_copper", "weathered_chiseled_copper", "oxidized_chiseled_copper"]
+note = "Unwaxed copper oxidizes through all stages over time."
+
+[[process]]
+id = "oxidize_copper_block"
+requires = ["copper_block"]
+gives = ["exposed_copper", "weathered_copper", "oxidized_copper"]
+note = "Unwaxed copper oxidizes through all stages over time."
+
+[[process]]
+id = "oxidize_copper_bars"
+requires = ["copper_bars"]
+gives = ["exposed_copper_bars", "weathered_copper_bars", "oxidized_copper_bars"]
+note = "Unwaxed copper oxidizes through all stages over time."
+
+[[process]]
+id = "oxidize_copper_bulb"
+requires = ["copper_bulb"]
+gives = ["exposed_copper_bulb", "weathered_copper_bulb", "oxidized_copper_bulb"]
+note = "Unwaxed copper oxidizes through all stages over time."
+
+[[process]]
+id = "oxidize_copper_chain"
+requires = ["copper_chain"]
+gives = ["exposed_copper_chain", "weathered_copper_chain", "oxidized_copper_chain"]
+note = "Unwaxed copper oxidizes through all stages over time."
+
+[[process]]
+id = "oxidize_copper_chest"
+requires = ["copper_chest"]
+gives = ["exposed_copper_chest", "weathered_copper_chest", "oxidized_copper_chest"]
+note = "Unwaxed copper oxidizes through all stages over time."
+
+[[process]]
+id = "oxidize_copper_door"
+requires = ["copper_door"]
+gives = ["exposed_copper_door", "weathered_copper_door", "oxidized_copper_door"]
+note = "Unwaxed copper oxidizes through all stages over time."
+
+[[process]]
+id = "oxidize_copper_golem_statue"
+requires = ["copper_golem_statue"]
+gives = ["exposed_copper_golem_statue", "weathered_copper_golem_statue", "oxidized_copper_golem_statue"]
+note = "Unwaxed copper oxidizes through all stages over time."
+
+[[process]]
+id = "oxidize_copper_grate"
+requires = ["copper_grate"]
+gives = ["exposed_copper_grate", "weathered_copper_grate", "oxidized_copper_grate"]
+note = "Unwaxed copper oxidizes through all stages over time."
+
+[[process]]
+id = "oxidize_copper_lantern"
+requires = ["copper_lantern"]
+gives = ["exposed_copper_lantern", "weathered_copper_lantern", "oxidized_copper_lantern"]
+note = "Unwaxed copper oxidizes through all stages over time."
+
+[[process]]
+id = "oxidize_copper_trapdoor"
+requires = ["copper_trapdoor"]
+gives = ["exposed_copper_trapdoor", "weathered_copper_trapdoor", "oxidized_copper_trapdoor"]
+note = "Unwaxed copper oxidizes through all stages over time."
+
+[[process]]
+id = "oxidize_cut_copper"
+requires = ["cut_copper"]
+gives = ["exposed_cut_copper", "weathered_cut_copper", "oxidized_cut_copper"]
+note = "Unwaxed copper oxidizes through all stages over time."
+
+[[process]]
+id = "oxidize_cut_copper_slab"
+requires = ["cut_copper_slab"]
+gives = ["exposed_cut_copper_slab", "weathered_cut_copper_slab", "oxidized_cut_copper_slab"]
+note = "Unwaxed copper oxidizes through all stages over time."
+
+[[process]]
+id = "oxidize_cut_copper_stairs"
+requires = ["cut_copper_stairs"]
+gives = ["exposed_cut_copper_stairs", "weathered_cut_copper_stairs", "oxidized_cut_copper_stairs"]
+note = "Unwaxed copper oxidizes through all stages over time."
+
+[[process]]
+id = "oxidize_lightning_rod"
+requires = ["lightning_rod"]
+gives = ["exposed_lightning_rod", "weathered_lightning_rod", "oxidized_lightning_rod"]
+note = "Unwaxed copper oxidizes through all stages over time."
+
+# --- Concrete powder hardening in water ---
+
+[[process]]
+id = "harden_black_concrete"
+requires = ["black_concrete_powder", "water_bucket"]
+gives = ["black_concrete"]
+
+[[process]]
+id = "harden_blue_concrete"
+requires = ["blue_concrete_powder", "water_bucket"]
+gives = ["blue_concrete"]
+
+[[process]]
+id = "harden_brown_concrete"
+requires = ["brown_concrete_powder", "water_bucket"]
+gives = ["brown_concrete"]
+
+[[process]]
+id = "harden_cyan_concrete"
+requires = ["cyan_concrete_powder", "water_bucket"]
+gives = ["cyan_concrete"]
+
+[[process]]
+id = "harden_gray_concrete"
+requires = ["gray_concrete_powder", "water_bucket"]
+gives = ["gray_concrete"]
+
+[[process]]
+id = "harden_green_concrete"
+requires = ["green_concrete_powder", "water_bucket"]
+gives = ["green_concrete"]
+
+[[process]]
+id = "harden_light_blue_concrete"
+requires = ["light_blue_concrete_powder", "water_bucket"]
+gives = ["light_blue_concrete"]
+
+[[process]]
+id = "harden_light_gray_concrete"
+requires = ["light_gray_concrete_powder", "water_bucket"]
+gives = ["light_gray_concrete"]
+
+[[process]]
+id = "harden_lime_concrete"
+requires = ["lime_concrete_powder", "water_bucket"]
+gives = ["lime_concrete"]
+
+[[process]]
+id = "harden_magenta_concrete"
+requires = ["magenta_concrete_powder", "water_bucket"]
+gives = ["magenta_concrete"]
+
+[[process]]
+id = "harden_orange_concrete"
+requires = ["orange_concrete_powder", "water_bucket"]
+gives = ["orange_concrete"]
+
+[[process]]
+id = "harden_pink_concrete"
+requires = ["pink_concrete_powder", "water_bucket"]
+gives = ["pink_concrete"]
+
+[[process]]
+id = "harden_purple_concrete"
+requires = ["purple_concrete_powder", "water_bucket"]
+gives = ["purple_concrete"]
+
+[[process]]
+id = "harden_red_concrete"
+requires = ["red_concrete_powder", "water_bucket"]
+gives = ["red_concrete"]
+
+[[process]]
+id = "harden_white_concrete"
+requires = ["white_concrete_powder", "water_bucket"]
+gives = ["white_concrete"]
+
+[[process]]
+id = "harden_yellow_concrete"
+requires = ["yellow_concrete_powder", "water_bucket"]
+gives = ["yellow_concrete"]
+
+# --- Coral dying outside water (coral blocks already drop their dead block) ---
+
+[[process]]
+id = "dead_tube_coral"
+requires = ["tube_coral"]
+gives = ["dead_tube_coral"]
+
+[[process]]
+id = "dead_tube_coral_fan"
+requires = ["tube_coral_fan"]
+gives = ["dead_tube_coral_fan"]
+
+[[process]]
+id = "dead_brain_coral"
+requires = ["brain_coral"]
+gives = ["dead_brain_coral"]
+
+[[process]]
+id = "dead_brain_coral_fan"
+requires = ["brain_coral_fan"]
+gives = ["dead_brain_coral_fan"]
+
+[[process]]
+id = "dead_bubble_coral"
+requires = ["bubble_coral"]
+gives = ["dead_bubble_coral"]
+
+[[process]]
+id = "dead_bubble_coral_fan"
+requires = ["bubble_coral_fan"]
+gives = ["dead_bubble_coral_fan"]
+
+[[process]]
+id = "dead_fire_coral"
+requires = ["fire_coral"]
+gives = ["dead_fire_coral"]
+
+[[process]]
+id = "dead_fire_coral_fan"
+requires = ["fire_coral_fan"]
+gives = ["dead_fire_coral_fan"]
+
+[[process]]
+id = "dead_horn_coral"
+requires = ["horn_coral"]
+gives = ["dead_horn_coral"]
+
+[[process]]
+id = "dead_horn_coral_fan"
+requires = ["horn_coral_fan"]
+gives = ["dead_horn_coral_fan"]
+
