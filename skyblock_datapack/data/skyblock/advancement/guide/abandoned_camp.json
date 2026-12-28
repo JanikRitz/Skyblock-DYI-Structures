@@ -1,0 +1,18 @@
+{
+  "parent": "skyblock:guide/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:chest"
+    },
+    "title": "Restore the Abandoned Camp",
+    "description": "Restore the tent campsite: add a cobblestone cross under the campfire, a solid 5x5 floor, and place a chest, crafting table, furnace, and cushion in the 5x5 area.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "restored": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

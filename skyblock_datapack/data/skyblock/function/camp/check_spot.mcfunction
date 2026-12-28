@@ -1,0 +1,3 @@
+execute if block ~ ~ ~ minecraft:chest run scoreboard players add #camp_chest sb.camp 1
+execute if block ~ ~ ~ minecraft:crafting_table run scoreboard players add #camp_crafting sb.camp 1
+execute if block ~ ~ ~ minecraft:furnace run scoreboard players add #camp_furnace sb.camp 1

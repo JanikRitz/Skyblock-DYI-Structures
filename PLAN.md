@@ -73,7 +73,7 @@ The starting island should remain close to the original Skyblock experience:
 - Water supplied by an ice block
 - Lava supplied by a bucket
 - Basic stone generation
-- Abandoned Camp as part of the starting island, subject to deciding its exact role
+- Abandoned Camp is the starting island's first restoration milestone
 
 The starting island should not assume natural access to every hostile mob. The first
 controlled mob source and the point at which natural spawning becomes available remain
@@ -185,7 +185,9 @@ confirmed progression decisions in this plan and implementation work in `TASKS.m
 ## Open Questions
 
 1. What exact structure should be the first mandatory post-island milestone?
-   *Proposed:* restoring the Abandoned Camp (tier 0), then Pasture, Beach, and Mineshaft.
+   *Decided:* the Abandoned Camp at Tier 0 is the first mandatory milestone.
+   Restoring the camp teaches the shared structure loop: upgrade the campsite around the campfire,
+   activate once, and receive a slow starter supply loop.
 2. Which structures are mandatory for reaching the Nether, and which are optional?
    *Proposed:* Mineshaft and Dripstone Cave (renewable lava for obsidian), then the
    Ruined Portal; see `research/ItemProgression.md`.
@@ -196,8 +198,8 @@ confirmed progression decisions in this plan and implementation work in `TASKS.m
 6. Should the world keep the normal day/night cycle and difficulty settings?
 7. Should the datapack support multiplayer from the beginning?
 8. How should the starting Abandoned Camp contribute to early progression?
-   *Proposed:* completing the camp turns its barrel and chest into restocking vanilla
-   camp loot; see [[research/structures/abandoned-camp]].
+   *Decided:* restoring the camp unlocks it once and restocks the starter chest with small
+   amounts of sticks, apples and oak saplings; see [[research/structures/abandoned-camp]].
 9. Which Trial Key custom-data features are possible without resource-pack assets?
 10. Which resources should be renewable through structures, vaults, trades, mob drops,
     or a combination of sources?

@@ -4,8 +4,8 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
 
 ## Week 1: Foundation
 
-- [ ] Decide and record multiplayer scope, normal difficulty/day-night settings, and the first mandatory post-island structure in `PLAN.md`.
-  - Acceptance: the three decisions are written down with their rationale.
+- [ ] Decide and record multiplayer scope and normal difficulty/day-night settings in `PLAN.md`.
+  - Acceptance: both decisions are written down with their rationale.
 
 - [ ] Create the minimal datapack skeleton for Minecraft Java Edition 26.3.
   - Scope: `load`, `tick`, one namespace, scoreboards, command storage defaults, and one advancement tab.
@@ -57,7 +57,7 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
     any, is recorded in `research/progression/10-overworld-biomes.toml`.
 
 - [ ] Implement the Abandoned Camp restoration module (tier 0 main).
-  - Acceptance: a completed camp activates once; its barrel and chest restock from the
+  - Acceptance: a completed camp activates once; its chest restocks from the
     vanilla camp loot on a cooldown; an incomplete camp gives clear feedback.
 
 - [ ] Implement the Beach module: shore dirt to sand, pond floor to gravel and clay.
