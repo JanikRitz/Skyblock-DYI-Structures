@@ -4,6 +4,10 @@
 
 This repository develops a vanilla Minecraft Java Edition 26.3 Skyblock datapack. The target experience is a vanilla-like progression from an Overworld starter island through the Nether and End, with renewable exploration resources unlocked through player-built structures.
 
+When unsure about an item, block, recipe, loot table, command syntax, or other Minecraft
+mechanic, verify it against the Minecraft 26.3 information on https://minecraft.wiki/
+before implementing or documenting it.
+
 ## Working Principles
 
 - Keep the datapack vanilla-like and prefer existing blocks, items, mobs, structures, trial spawners, vaults, loot tables, advancements, and commands.

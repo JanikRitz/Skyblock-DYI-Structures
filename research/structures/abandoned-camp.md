@@ -1,6 +1,6 @@
 # Abandoned Camp
 
-**Status:** Proposed design (progression definitions in `research/progression/00-mechanics.toml`)
+**Status:** Implemented as a small first activation prototype (progression definitions in `research/progression/00-mechanics.toml`)
 
 ## Progression Role
 
@@ -17,6 +17,26 @@ later biome, structure or End unlocks such as `pasture`.
 
 ## Build and Activation
 
+The current in-game prototype uses the campfire itself as the exact-position anchor:
+
+- Breaking and relighting the pre-place campfire at the tent campsite starts validation.
+- The campfire must be lit and stand on a 5-block cobblestone cross one level below:
+  the block directly under it plus cobblestone in all four cardinal directions.
+- The 5x5 area one level below the campfire must be full solid blocks. Dirt, grass,
+  cobblestone, and mossy cobblestone are valid.
+- Within the 5x5 area centered on the campfire, the player must place one single chest,
+  a crafting table, a furnace, and a cushion of any color.
+- A completed camp activates once; placing the campfire elsewhere does not activate it.
+- Each restock independently has a 90% chance of one to three sticks, a 35% chance of
+  one or two apples, and a 10% chance of one oak sapling. Restocks run every 6000 game
+  ticks (five minutes at 20 ticks per second) while the camp is loaded and restored.
+- Only the chest position verified at activation restocks; extra chests never receive supplies.
+  If that chest is removed, supplies pause until a single chest is placed back at the same
+  position. A double chest cannot restock.
+- For camps activated before chest binding was introduced, the first restock binds the chest
+  only if exactly one single chest is in the 5x5 area. Otherwise, a nearby player is told to
+  leave exactly one single chest there.
+
 The vanilla camp has a tent piece and a campsite piece. The `campsite_default_*` pieces use a
 campfire, a chest or barrel, cobblestone and mossy cobblestone walls, cushions, dirt paths,
 gravel, and sometimes a small farmland patch with carrots, potatoes or pumpkins. The tent pieces
@@ -26,24 +46,22 @@ sometimes a cauldron.
 Restoration requirements, close to that palette:
 
 - Keep the tent intact: white wool stairs on oak fences.
-- Relight the campfire and ring it with cobblestone walls.
-- Put a straw bed and a crafting table in the tent.
-- Place a barrel and a chest at the campsite.
-- Place the island's red cushion by the fire.
+- Relight the campfire.
+- Place the cobblestone cross below and under the campfire.
+- Upgrade the 5x5 floor and place the chest, crafting table, furnace, and a cushion.
 - Lay a dirt path with a shovel.
 - Hoe a small farmland patch and plant wheat seeds.
 
-Validation checks these key blocks around the tent. The camp's barrel and chest then restock
-slowly. The barrel could refill about once per in-game day, and the chest every few days.
+Validation checks the footprint around the campfire anchor. The restored camp chest restocks
+small starter supplies every five real-time minutes. This prototype does not yet restock the
+full vanilla camp barrel and common-chest tables.
 
 ## Rewards and Unlocks
 
-- **Restored camp (tier 0, main):** the barrel restocks from `barrels/abandoned_camp_barrel`:
-  bread, wheat, coal, string, leather, rabbit hide, bones, bowls, glass bottles, cobweb, white
-  candles and cushions, straw beds, bundle, wooden axe and fishing rod. The chest restocks from
-  `chests/abandoned_camp_common_chest`: bucket, shears, bow, copper tools and armor, spyglass,
-  compass, map, saddle, lead, gunpowder, arrows and an abandoned camp map. The overgrown crop
-  patch also yields pumpkin seeds, carrots and potatoes, which are the island's basic crops.
+- **Restored camp (tier 0, main):** the chest restocks small amounts of sticks, apples and oak
+  saplings on a cooldown. The eventual full implementation will also use the vanilla
+  `barrels/abandoned_camp_barrel` and `chests/abandoned_camp_common_chest` tables. The overgrown
+  crop patch also yields pumpkin seeds, carrots and potatoes, which are the island's basic crops.
 - **Hidden cache (`abandoned_camp_cache`, tier 2, optional):** bury an oxidized copper chest and
   an oxidized copper lantern under the camp, next to cobblestone or mossy cobblestone walls. It
   then restocks slowly from `chests/abandoned_camp_secret_chest`: a diamond or potions, iron, gold

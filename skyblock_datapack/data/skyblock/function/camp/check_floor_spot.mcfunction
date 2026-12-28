@@ -1,0 +1,1 @@
+execute unless block ~ ~ ~ minecraft:dirt run execute unless block ~ ~ ~ minecraft:grass_block run execute unless block ~ ~ ~ minecraft:cobblestone run execute unless block ~ ~ ~ minecraft:mossy_cobblestone run scoreboard players set #ok sb.camp 0

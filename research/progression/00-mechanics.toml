@@ -28,11 +28,10 @@ mobs = ["zombie", "skeleton", "spider", "creeper"]
 
 # First mandatory milestone. The island tent is a broken vanilla 26.3 abandoned camp; the player
 # completes the campsite in front of it as in the vanilla `campsite_default_*` pieces: relit
-# campfire ringed by cobblestone walls, straw beds and a crafting table in the tent, a barrel and
-# chest, dirt-path floor and a small farmland crop patch. Validation checks the key blocks; the
-# transformation turns the barrel and chest into slowly restocking camp supplies (vanilla
-# abandoned-camp barrel and common-chest loot, e.g. once per in-game day / every few days) and the
-# overgrown crop patch yields the camp's pumpkin, carrot and potato starts.
+# campfire standing on the center of a 5x5 upgraded campsite: a cobblestone cross directly below,
+# a solid dirt/grass/cobblestone/mossy-cobblestone 5x5 floor, and chest, crafting table, furnace
+# and red cushion within the upper 5x5 area. Validation activates the camp once and restocks the
+# chest on a cooldown. The overgrown crop patch yields pumpkin, carrot and potato starts.
 [[unlock]]
 id = "abandoned_camp"
 name = "Abandoned Camp restoration"
@@ -41,8 +40,8 @@ route = "main"
 note = "research/structures/abandoned-camp"
 after = ["starter_island"]
 method = "structure"
-summary = "Complete the campsite in front of the island tent (campfire with cobblestone walls, straw bed, crafting table, barrel, crop patch, dirt path); its barrel and chest then restock from the vanilla abandoned-camp loot."
-build = ["white_wool_stairs", "oak_fence", "campfire", "cobblestone_wall", "straw_bed", "crafting_table", "barrel", "chest", "wheat_seeds", "#hoes", "#shovels", "red_cushion"]
+summary = "Upgrade the campsite around the island campfire with a cobblestone-cross base, solid 5x5 floor, chest, crafting table, furnace and red cushion; the chest then restocks slowly."
+build = ["white_wool_stairs", "oak_fence", "campfire", "dirt|grass_block|cobblestone|mossy_cobblestone", "crafting_table", "furnace", "chest", "#cushions"]
 gives = ["pumpkin_seeds", "carrot", "potato"]
 loot = ["barrels/abandoned_camp_barrel", "chests/abandoned_camp_common_chest"]
 

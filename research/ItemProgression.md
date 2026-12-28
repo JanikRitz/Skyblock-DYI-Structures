@@ -92,7 +92,7 @@ flowchart LR
 | Unlock | Build | Gives |
 | --- | --- | --- |
 | [[research/structures/abandoned-camp]] Starter Island | Pre-placed: dirt, grass, oak tree, wool-stair tent, campfire, chest with one lava bucket and one ice block | Oak, dirt; zombies, skeletons, spiders and creepers at night |
-| [[research/structures/abandoned-camp]] Abandoned Camp | Complete the campsite: cobblestone walls, straw bed, crafting table, barrel, chest, crop patch | Restocking camp barrel and chest loot; pumpkin, carrot and potato starts |
+| [[research/structures/abandoned-camp]] Abandoned Camp | Upgrade the 5x5 campsite: cobblestone cross below the fire, solid floor, chest, crafting table, furnace and red cushion | Restocking camp chest supplies; pumpkin, carrot and potato starts |
 
 Classic Skyblock loops come first: a cobblestone generator from the single lava bucket, an
 infinite water pool from the single ice block, oak farming, iron nuggets from zombies, and
