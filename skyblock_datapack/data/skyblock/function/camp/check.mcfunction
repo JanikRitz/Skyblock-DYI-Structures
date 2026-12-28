@@ -24,6 +24,6 @@ execute unless score #camp_crafting sb.camp matches 1.. run scoreboard players s
 execute unless score #camp_furnace sb.camp matches 1.. run scoreboard players set #ok sb.camp 0
 execute unless score #camp_cushion sb.camp matches 1.. run scoreboard players set #ok sb.camp 0
 
-execute if score #ok sb.camp matches 0 run return run title @a[distance=..24] actionbar {"text":"Camp incomplete: add cobblestone below the fire, a solid 5x5 floor, and chest, crafting table, furnace, and cushion","color":"yellow"}
+execute if score #ok sb.camp matches 0 run return run title @a[distance=..24] actionbar {"text":"Camp incomplete: check the 5x5 floor, cobblestone cross, one single chest, crafting table, furnace, and cushion","color":"yellow"}
 
 execute if score #ok sb.camp matches 1 run function skyblock:camp/activate

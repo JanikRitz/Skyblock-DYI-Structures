@@ -24,12 +24,18 @@ The current in-game prototype uses the campfire itself as the exact-position anc
   the block directly under it plus cobblestone in all four cardinal directions.
 - The 5x5 area one level below the campfire must be full solid blocks. Dirt, grass,
   cobblestone, and mossy cobblestone are valid.
-- Within the 5x5 area centered on the campfire, the player must place one chest,
+- Within the 5x5 area centered on the campfire, the player must place one single chest,
   a crafting table, a furnace, and a cushion of any color.
 - A completed camp activates once; placing the campfire elsewhere does not activate it.
 - Each restock independently has a 90% chance of one to three sticks, a 35% chance of
   one or two apples, and a 10% chance of one oak sapling. Restocks run every 6000 game
   ticks (five minutes at 20 ticks per second) while the camp is loaded and restored.
+- Only the chest position verified at activation restocks; extra chests never receive supplies.
+  If that chest is removed, supplies pause until a single chest is placed back at the same
+  position. A double chest cannot restock.
+- For camps activated before chest binding was introduced, the first restock binds the chest
+  only if exactly one single chest is in the 5x5 area. Otherwise, a nearby player is told to
+  leave exactly one single chest there.
 
 The vanilla camp has a tent piece and a campsite piece. The `campsite_default_*` pieces use a
 campfire, a chest or barrel, cobblestone and mossy cobblestone walls, cushions, dirt paths,
