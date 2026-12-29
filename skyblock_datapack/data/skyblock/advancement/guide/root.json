@@ -4,7 +4,7 @@
       "id": "minecraft:campfire"
     },
     "title": "Skyblock Guide",
-    "description": "Restore structures to unlock renewable resources.",
+    "description": "Look here for hints on restoring structures and unlocking renewable resources.",
     "background": "minecraft:gui/advancements/backgrounds/stone",
     "frame": "task",
     "show_toast": true,

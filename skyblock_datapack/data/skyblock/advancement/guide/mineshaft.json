@@ -1,0 +1,18 @@
+{
+  "parent": "skyblock:guide/prepare_for_mining",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_ore"
+    },
+    "title": "Your First Mineshaft",
+    "description": "Build a 3-long stone tunnel with a 5x5 shell and 3x3 interior. To the middle add two 2-high oak fence posts, a 3-log beam, and a lodestone in the floor between the posts.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "activated": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

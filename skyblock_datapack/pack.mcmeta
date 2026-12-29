@@ -4,5 +4,13 @@
                     {"text": "By: Janoshie","color": "#f4c60e", "bold": false}],
       "min_format": [121, 0],
       "max_format": [121, 99]
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "minecraft",
+        "path": "advancement/(?!recipes/).*"
+      }
+    ]
   }
 }

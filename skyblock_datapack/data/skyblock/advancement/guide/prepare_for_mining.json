@@ -1,0 +1,61 @@
+{
+  "parent": "skyblock:guide/abandoned_camp",
+  "display": {
+    "icon": {
+      "id": "minecraft:stone_pickaxe"
+    },
+    "title": "Prepare for Mining",
+    "description": "Smelt cobblestone into stone, collect 4 oak fences, and collect enough iron nuggets from zombies for an ingot. Use the ingot and 8 chiseled stone bricks to make a lodestone.",
+    "frame": "task"
+  },
+  "criteria": {
+    "stone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:stone"
+          }
+        ]
+      }
+    },
+    "fences": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:oak_fence",
+            "count": {
+              "min": 4
+            }
+          }
+        ]
+      }
+    },
+    "iron_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:iron_ingot"
+          }
+        ]
+      }
+    },
+    "lodestone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:lodestone"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    ["stone"],
+    ["fences"],
+    ["iron_ingot", "lodestone"]
+  ]
+}

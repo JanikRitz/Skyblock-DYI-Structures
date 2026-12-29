@@ -17,16 +17,17 @@ later biome, structure or End unlocks such as `pasture`.
 
 ## Build and Activation
 
-The current in-game prototype uses the campfire itself as the exact-position anchor:
+The current in-game prototype uses the campfire itself as the anchor:
 
-- Breaking and relighting the pre-place campfire at the tent campsite starts validation.
+- Place a lit campfire last, at the same height and within one block on each horizontal
+  axis of the original campsite position, to start validation.
 - The campfire must be lit and stand on a 5-block cobblestone cross one level below:
   the block directly under it plus cobblestone in all four cardinal directions.
 - The 5x5 area one level below the campfire must be full solid blocks. Dirt, grass,
   cobblestone, and mossy cobblestone are valid.
-- Within the 5x5 area centered on the campfire, the player must place one single chest,
-  a crafting table, a furnace, and a cushion of any color.
-- A completed camp activates once; placing the campfire elsewhere does not activate it.
+- Within the 5x5 area centered on the campfire, the player must place a crafting table
+  and a furnace. A single chest is optional for activation but needed for supplies.
+- A completed camp activates once; a campfire outside the allowed area does not activate it.
 - Each restock independently has a 90% chance of one to three sticks, a 35% chance of
   one or two apples, and a 10% chance of one oak sapling. Restocks run every 6000 game
   ticks (five minutes at 20 ticks per second) while the camp is loaded and restored.
@@ -46,9 +47,9 @@ sometimes a cauldron.
 Restoration requirements, close to that palette:
 
 - Keep the tent intact: white wool stairs on oak fences.
-- Relight the campfire.
+- Save three logs to craft a replacement campfire and place it lit, after the other work.
 - Place the cobblestone cross below and under the campfire.
-- Upgrade the 5x5 floor and place the chest, crafting table, furnace, and a cushion.
+- Upgrade the 5x5 floor and place the crafting table and furnace; add a single chest for supplies.
 - Lay a dirt path with a shovel.
 - Hoe a small farmland patch and plant wheat seeds.
 
