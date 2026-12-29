@@ -50,11 +50,12 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
   - Keep it green: run `python tools/progression.py` after changing any definition and
     commit the regenerated `Coverage.md` and `coverage.csv`.
 
-- [ ] Restrict starter plains spawns to zombie, skeleton, spider, and creeper.
-  - Scope: remove passive mobs, slimes, witches, endermen, zombie villagers, and zombie-horse
-    riders from `plains.json`; keep the plains bone-meal flower feature.
-  - Acceptance: a night on the island spawns only the four hostiles; bone meal still grows
-    plains flowers.
+- [x] Restrict starter plains spawns to zombie, skeleton, spider, and creeper.
+  - Done in `plains.json`: ambient (bat), creature (all six animals), slime, witch,
+    enderman, zombie villager, zombie horse and glow squid removed; the four hostiles
+    keep their weights. `flower_plains` vegetal feature untouched.
+  - Open: verify in-game that one night on the island spawns only the four hostiles and
+    that bone meal still grows plains flowers.
 
 - [ ] Remove the master mason quartz block and quartz pillar trades.
   - Acceptance: a master mason offers no quartz before the Nether; a replacement trade, if
