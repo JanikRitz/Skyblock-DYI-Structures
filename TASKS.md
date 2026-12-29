@@ -26,7 +26,9 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
 
 - [x] Zombie iron nugget drop (10%, any death) replacing the vanilla 0.83% iron ingot.
 
-- [ ] Prototype an anchor-based Abandoned Camp or Trail Ruins module.
+- [x] Prototype an anchor-based Abandoned Camp or Trail Ruins module.
+  - Implemented as the Abandoned Camp module (e0e1ecb); campfire-anchor check refined
+    in a9c85c5 (1-block horizontal tolerance, chest optional for activation).
   - Scope: detect an anchor, check required dimensions/features/materials, reject incomplete builds, and record completion once.
   - Acceptance: incomplete builds fail clearly; a valid build activates once; moving or reusing the completed anchor cannot duplicate the reward.
 
@@ -34,7 +36,9 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
   - Scope: transform a small set of blocks, such as gravel into suspicious gravel, and grant a structure-specific unlock.
   - Acceptance: only intended blocks change; the transformation survives `/reload`; repeated detection does not duplicate rewards.
 
-- [ ] Add the first advancement and player feedback for structure progress.
+- [x] Add the first advancement and player feedback for structure progress.
+  - Added in a9c85c5: guide advancements for welcome, mineshaft, prepare_for_mining;
+    camp/check feedback refined for the campfire-anchor check.
   - Scope: incomplete, successful, and already-completed messages or actionbar feedback.
   - Acceptance: each state is distinguishable during normal play and does not spam every tick.
 
@@ -56,7 +60,9 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
   - Acceptance: a master mason offers no quartz before the Nether; a replacement trade, if
     any, is recorded in `research/progression/10-overworld-biomes.toml`.
 
-- [ ] Implement the Abandoned Camp restoration module (tier 0 main).
+- [x] Implement the Abandoned Camp restoration module (tier 0 main).
+  - Implemented in e0e1ecb (#1): camp activates once, chest restocks from vanilla camp
+    loot on a cooldown, incomplete camp gives clear feedback.
   - Acceptance: a completed camp activates once; its chest restocks from the
     vanilla camp loot on a cooldown; an incomplete camp gives clear feedback.
 
