@@ -15,15 +15,15 @@ first provides it.
 | Vanilla 26.3 items | 1657 |
 | Out of scope: creative-only, technical, unobtainable in survival, spawn eggs | 123 |
 | In scope | 1534 |
-| Obtainable on the main line | 1126 (73%) |
-| Obtainable only through optional routes | 408 |
+| Obtainable on the main line | 1125 (73%) |
+| Obtainable only through optional routes | 409 |
 | Not yet obtainable | 0 |
 
 | Tier | Name | New items, main line | New items, with optional routes |
 | --- | --- | --- | --- |
-| 0 | Starter island | 477 | 477 |
-| 1 | Early Overworld | 253 | 363 |
-| 2 | Developed Overworld | 155 | 344 |
+| 0 | Starter island | 383 | 383 |
+| 1 | Early Overworld | 343 | 454 |
+| 2 | Developed Overworld | 158 | 347 |
 | 3 | Advanced Overworld | 87 | 166 |
 | 4 | Nether | 122 | 147 |
 | 5 | End | 32 | 37 |
@@ -44,7 +44,8 @@ flowchart LR
     starter["Starter Island"] --> camp["Abandoned Camp"]
   end
   subgraph T1["Tier 1: Early Overworld"]
-    pasture["Pasture"]
+    pens["Separate animal pens"]
+    pasture["First pasture"]
     beach["Beach"]
     village["Village"]
     mineshaft["Mineshaft"]
@@ -72,7 +73,8 @@ flowchart LR
     theend["The End"]
     endcity["End City"]
   end
-  camp --> pasture & beach & mineshaft
+  camp --> pens & beach & mineshaft
+  pens -->|"any one pen"| pasture
   pasture & beach --> village
   mineshaft --> trail & depths
   village & mineshaft --> professions
@@ -93,28 +95,44 @@ flowchart LR
 | Unlock | Build | Gives |
 | --- | --- | --- |
 | [[research/structures/abandoned-camp]] Starter Island | Pre-placed: dirt, grass, oak tree, wool-stair tent, extinguished campfire, empty chest | Oak, dirt; zombies, skeletons, spiders and creepers at night |
-| [[research/structures/abandoned-camp]] Abandoned Camp | Replace the extinguished campfire and place a crafting table; no cobblestone needed | One lava bucket and one ice block in the chest; restocking camp supplies; planned pumpkin, carrot and potato starts |
+| [[research/structures/abandoned-camp]] Abandoned Camp | Replace the extinguished campfire and place a crafting table; no cobblestone needed | One lava bucket, one ice block and one oak sapling in the chest; small restocking starter supplies |
 
 Breaking the original campfire normally yields charcoal for its replacement; the island
 also needs enough wood for that replacement and the crafting table. After restoration,
 classic Skyblock loops include a cobblestone generator, oak farming, iron nuggets from
-zombies, and fishing. Copper arrives through vanilla drowned conversion. An infinite
-water pool needs a second water source in addition to the one ice block; rain-filled
-cauldrons are a proposed route that needs in-game validation.
+zombies, and fishing. Copper arrives through vanilla drowned conversion. Wheat seeds
+come from bone-mealed grass, and carrots and potatoes from zombies; the camp does not
+provide crop starts or full vanilla camp loot.
+
+To obtain a second water source from the one ice, grow seagrass with bone meal in a
+full-height falling-water block over a suitable floor. The seagrass contains a source
+block; use both sources to make an infinite pool. The 26.3 game code supports this
+technique; its clean-world setup still needs an in-game check. The starter lava bucket
+becomes an empty bucket when the lava is placed.
 
 The current camp prototype still uses the older build requirements and provides ice and
 lava before restoration. The revised opening and safe one-time reward delivery are not
-implemented yet.
+implemented yet. The [camp preview](structures/camp-preview.html) shows both the
+current island geometry and an example of the proposed restoration.
 
 ### Tier 1 - Early Overworld
 
 | Unlock | Build | Gives |
 | --- | --- | --- |
-| [[research/structures/pasture]] Pasture | Fenced meadow, water trough, hay | Cows, pigs, sheep, chickens, horses, donkeys; plains flowers |
+| [[research/structures/pasture]] Animal pastures | One pen per species, each with eight dirt/grass floor blocks, an elevated waterlogged-stair and trapdoor trough, two gates and a mandatory animal-specific feature | The first pen of each species supplies its pair: cow, pig, sheep, chicken, horse or donkey; the first pen overall also enables the shared pasture milestone |
 | [[research/structures/beach]] Beach | Pond at least 3 deep with a dirt shore and dock | Renewable sand, gravel and clay; sugar cane, kelp, turtles, fish |
 | [[research/structures/village-variants]] Village | Plains house, beds, composter, farm plot | Two villagers, bell; farmer, fisherman, shepherd and fletcher trades |
 | [[research/structures/mineshaft]] Mineshaft (implemented) | 5x5 stone tunnel, oak arch, lodestone | Stone slowly converts to coal and iron ore |
 | [[research/structures/trail-ruins]] Trail Ruins | Mud bricks, bricks, terracotta, gravel floor | Suspicious gravel with trail ruins archaeology loot (sherds, trims) |
+
+Pens are independent and can be completed in any order; six active pens use 48
+separate floor blocks from the island's initial 78 dirt and grass blocks. The Village
+and pasture-related biome routes need one pen, not all six. Existing optional biome
+routes remain alternative sources of some animals. The proposed gate-triggered layouts,
+materials and mandatory features are in [[research/structures/pasture]]; the
+[generated blueprints](structures/pasture-previews.html) are not in-game screenshots.
+The [mineshaft preview](structures/mineshaft-preview.html) shows the implemented
+module's cutaway and checked cross-sections.
 
 ### Tier 2 - Developed Overworld
 
@@ -187,7 +205,7 @@ types, building blocks, and alternative or exclusive sources.
 | 2 | [[research/structures/shipwreck]] Shipwreck | Beach | Shipwreck loot, experience bottles, treasure maps |
 | 2 | [[research/structures/buried-treasure]] Buried Treasure | Shipwreck map | **Heart of the sea**, so the conduit |
 | 2 | [[research/structures/igloo]] Igloo | Snowy Tundra | Zombie villager to cure, igloo chest |
-| 2 | [[research/structures/abandoned-camp]] Camp Hidden Cache | Abandoned Camp | Secret camp chest loot |
+| 2 | [[research/structures/abandoned-camp]] Camp Hidden Cache | Abandoned Camp | Secret camp chest loot and abandoned camp map |
 | 3 | [[research/structures/lush-caves]] Lush Caves | Dripstone Cave | Moss, azalea, dripleaf, glow berries, axolotls |
 | 3 | [[research/structures/amethyst-geode]] Amethyst Geode | Dripstone Cave | **Calcite**, amethyst, smooth basalt |
 | 3 | [[research/structures/sulfur-caves]] Sulfur Caves | Dripstone Cave | **Sulfur and cinnabar** families, sulfur cubes |
@@ -223,7 +241,7 @@ Two optional unlocks act as hubs for other optional routes:
 | Iron | Zombie nuggets (0), mineshaft ore (1) | Most structure vaults |
 | Copper | Drowned conversion (0), dripstone cave ore (3) | Oceans, shipwreck |
 | Gold | Smelted golden armour from zombies and skeletons (0), mineshaft depths ore (2) | Village chests, Nether gold ore, bastion |
-| Coal | Camp loot (0), mineshaft ore (1) | Many chests |
+| Coal | Mineshaft ore (1) | Many chests; charcoal from wood or the original campfire |
 | Redstone, glowstone dust | Witch from villager lightning conversion (1), depths ore (2) | Swamp hut, Nether wastes |
 | Lapis | Mineshaft depths (2) | Shipwreck, cleric |
 | Diamond | Mineshaft depths vault and ore (2) | Trial chambers, deep dark ore, many chests |
@@ -251,9 +269,15 @@ These follow from the definitions and need implementation tasks:
 - **Trades:** remove the master mason quartz block and pillar trades
   (`remove_trades` in `10-overworld-biomes.toml`); keep cleric locked until the village
   temple; restrict the first village to four professions.
-- **Starter one-offs:** an initially empty camp chest awards one lava bucket and one ice
-  block after restoration, without duplication or loss. Lava becomes renewable at the
-  dripstone cave and ice at the snowy tundra.
+- **Starter one-offs:** an initially empty camp chest awards one lava bucket, one ice
+  block and one oak sapling after restoration, without duplication or loss. It does
+  not award camp loot tables or crop starts. Lava becomes renewable at the dripstone
+  cave and ice at the snowy tundra.
+- **Animal pastures:** validate the gate-triggered, species-specific blueprints and
+  mandatory features, each using eight separate dirt or grass blocks; activate only
+  the chosen pair. The first pen grants the shared pasture milestone.
+- **Camp map:** provide the abandoned camp map in the optional hidden cache, since it
+  is no longer available from the starter camp's removed loot tables.
 - **Dimension gates:** prevent Nether travel before Dripstone Cave completion, including
   ordinary portals made with alternative obsidian; require a Bastion-sourced anchor for
   Stronghold activation and End frame creation. Neither gate is implemented yet.
@@ -270,7 +294,8 @@ The tool answers "can this item be obtained by tier N", not "is it practical":
 
 - Natural mob equipment is modelled without the 0.04% diamond armour roll.
 - Quantities and rates are not modelled; any obtained item is treated as unlimited, except
-  `once:` items such as the starter lava bucket and ice.
+  `once:` items such as the starter lava bucket, ice and sapling. The solver does not
+  check the eight-block pen floors, their non-overlap, or the shared dirt budget.
 - Tool requirements (Silk Touch, shears, brushes, pickaxe tier) and loot conditions are
   ignored unless removed with `ignore_loot`.
 - Unlocks marked as vaults or restocking chests assume that vault and refill mechanics work;

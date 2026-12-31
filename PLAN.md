@@ -69,12 +69,17 @@ The starting island should remain close to the original Skyblock experience:
 
 - Small dirt island
 - Oak tree and renewable early-game wood path
-- Grass and basic crops
+- Grass for seeds and an early farming path
 - An extinguished campfire and an initially empty camp chest
 - Abandoned Camp restoration as the first mandatory milestone: replace the campfire
   and place a crafting table
-- One ice block and one lava bucket awarded in the camp chest after restoration,
-  enabling water and basic stone generation
+- One ice block, one lava bucket and one oak sapling awarded in the camp chest
+  after restoration, enabling water, basic stone generation and a tree safety net
+
+The camp starts empty and does not provide vanilla camp loot or crop starts.
+Wheat seeds come from grass; carrots and potatoes come from zombie drops. A full-height
+falling-water block and bone meal can create seagrass containing a second water source.
+The existing slow stick, apple and sapling restock remains planned separately.
 
 The existing camp prototype still has the older cobblestone-floor requirements and
 starts with the ice and lava. Updating it to this design is pending.
@@ -89,13 +94,17 @@ The full tiered progression, with build requirements, rewards, optional routes, 
 coverage, is in `research/ItemProgression.md`. It is backed by checked definitions in
 `research/progression/` and the solver `tools/progression.py`, which expands them through
 the vanilla 26.3 recipes, loot tables, and trades. The current proposal makes all 1534
-in-scope items obtainable, 1126 of them on the main line. Every main unlock can be built
+in-scope items obtainable, 1125 of them on the main line. Every main unlock can be built
 from earlier main-line content. Rates and runtime behaviour still need in-game validation.
+Generated schematics cover the [camp](research/structures/camp-preview.html),
+[mineshaft](research/structures/mineshaft-preview.html), and
+[pastures](research/structures/pasture-previews.html); the camp restoration and
+pastures are proposals rather than implemented gameplay.
 
 | Tier | Main line | Optional routes |
 | --- | --- | --- |
 | 0 - Starter island | Starter Island, Abandoned Camp restoration | - |
-| 1 - Early Overworld | Pasture, Beach, Village (4 professions), Mineshaft, Trail Ruins | Birch, Spruce, Savanna, Dappled Forest, Flower Meadow, Mushroom Island |
+| 1 - Early Overworld | Separate animal pastures, Beach, Village (4 professions), Mineshaft, Trail Ruins | Birch, Spruce, Savanna, Dappled Forest, Flower Meadow, Mushroom Island |
 | 2 - Developed Overworld | Mineshaft Depths (tuff and first diamonds), Trial Chambers, Village Professions | Dark Forest, Jungle, Bamboo, Cherry, Mangrove, Desert, Badlands, Snowy Tundra, Warm and Deep Ocean, Monster Room, Jungle Temple, Swamp Hut, Desert Well, Ocean Ruins, Shipwreck, Buried Treasure, Igloo, Camp Cache |
 | 3 - Advanced Overworld | Deep Dark, Pale Garden, Dripstone Cave (renewable lava; final Overworld resource milestone), Ruined Portal (Nether access) | Lush Caves, Geode, Sulfur Caves, Ominous Trials, Ancient City, Desert Pyramid, Pillager Outpost, Woodland Mansion, Ocean Monument |
 | 4 - Nether | Nether Wastes, Blaze Spawner, Fortress Crossroads, Bastion | Crimson, Warped, Soul Sand Valley, Basalt Deltas, Bastion Treasure, Village Temple |
@@ -111,6 +120,18 @@ mechanisms still need design and testing.
 comes before Dripstone Cave without requiring pointed dripstone. Deep Dark remains
 in tier 3. These changes are recorded in the progression model but are not yet
 implemented in the datapack.
+
+Each cow, pig, sheep, chicken, horse and donkey pasture is a separate enclosure using
+eight dirt or grass floor blocks. Each has an elevated waterlogged-stair trough,
+mandatory species-specific feature and two-gate entrance; placing either gate last
+requests activation. The first completed
+pen provides the shared pasture milestone; it does not unlock the other five animals.
+The island's starting 78 dirt and grass blocks remain a meaningful building constraint.
+Exact proposed blueprints and materials are in `research/structures/pasture.md` and
+its generated preview. Gate detection, animal fit and spawning are not implemented or
+tested in-game.
+Keep the current 10% zombie iron-nugget drop for now: its incremental rewards encourage
+building a mob platform. The rate can be tuned after playtesting.
 
 Change the progression by editing the definitions and re-running the tool, then update
 `research/ItemProgression.md` and the affected structure notes.
@@ -201,7 +222,7 @@ confirmed progression decisions in this plan and implementation work in `TASKS.m
 
 1. What exact structure should be the first mandatory post-island milestone?
    *Decided:* replace the extinguished campfire and place a crafting table to restore
-   the Abandoned Camp. The chest awards the one-off lava bucket and ice block.
+   the Abandoned Camp. The chest awards the one-off lava bucket, ice block and sapling.
 2. Which structures are mandatory for reaching the Nether, and which are optional?
    *Decided:* the Dripstone Cave is the final main Overworld resource milestone and
    gates Nether access; its prerequisites include the other main Overworld branches.
@@ -213,7 +234,7 @@ confirmed progression decisions in this plan and implementation work in `TASKS.m
 6. Should the world keep the normal day/night cycle and difficulty settings?
 7. Should the datapack support multiplayer from the beginning?
 8. How should the starting Abandoned Camp contribute to early progression?
-   *Decided:* restoration unlocks the one-off ice and lava, then restocks the starter
+   *Decided:* restoration unlocks the one-off ice, lava and sapling, then restocks the starter
    chest with small amounts of sticks, apples and oak saplings; see
    [[research/structures/abandoned-camp]].
 9. Which Trial Key custom-data features are possible without resource-pack assets?

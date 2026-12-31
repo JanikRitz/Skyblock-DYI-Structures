@@ -71,10 +71,33 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
   - Start with an extinguished campfire and an empty chest; require a replacement lit
     campfire and a crafting table, without cobblestone, a furnace, or a rebuilt floor.
   - Acceptance: breaking the original campfire yields charcoal for its replacement;
-    activation awards exactly one lava bucket and one ice block in the chest without
-    deleting existing contents, even if the chest is missing or full initially.
+    activation awards exactly one lava bucket, one ice block and one oak sapling in
+    the chest without deleting existing contents, even if it is missing or full initially.
     Repeated activation and `/reload` cannot duplicate the reward. A clean-world
-    player can then make a cobblestone generator and continue the existing supply loop.
+    player can then make a cobblestone generator and continue the existing supply loop;
+    no vanilla camp loot or crop starts are added.
+
+- [ ] Implement separate animal pastures.
+  - Acceptance: cow, pig, sheep, chicken, horse and donkey pens can be completed in
+    any order. Validate the exact eight-block floor, elevated waterlogged-stair and
+    trapdoor trough, mandatory species feature and either gate placed last in all four
+    rotations, as specified in `research/structures/pasture.md`. Test that the trough
+    stays contained and both gates admit horses/donkeys
+    and that each pair can spawn safely. Simultaneous pens do not share their floors.
+    The first pen unlocks the shared pasture milestone without requiring all six or
+    enabling all six species in that region. Incomplete and ambiguous builds fail
+    clearly; dismantling, reactivation, overlapping pens, missing chunks, multiplayer,
+    repeated placement and `/reload` cannot duplicate world-wide species rewards.
+    Failed spawning must leave a safely retryable reward rather than losing it.
+
+- [ ] Provide the abandoned camp map from the optional hidden cache.
+  - Acceptance: a valid map is obtainable there without restoring vanilla camp loot
+    to the initial camp, and the cache is not required by the main line. Verify how
+    its map data and destination work with vanilla camp generation disabled.
+
+- [ ] Verify the one-source water technique in a clean world.
+  - Acceptance: bone meal grows seagrass in full-height falling water from the single
+    ice source, leaving another collectible source that can start an infinite pool.
 
 - [ ] Implement the Beach module: shore dirt to sand, pond floor to gravel and clay.
   - Acceptance: conversions follow the mineshaft pattern and never touch blocks outside the

@@ -18,22 +18,129 @@ remove_trades = ["mason/5/emerald_quartz_block", "mason/5/emerald_quartz_pillar"
 # Tier 1 - main
 # ---------------------------------------------------------------------------------------------
 
-# The first passive mobs. Vanilla passive mobs mostly appear at chunk generation, so activation
-# also summons one breeding pair of each plains animal; afterwards the plains region keeps
-# slow natural creature spawning. Pumpkin patches generate in nearly every vanilla biome, so
-# the seeded meadow gets one pumpkin.
+# Each species has its own independently activated pen with eight dirt/grass floor
+# blocks. The shared pasture milestone fires after any one pen, rather than costing a seventh
+# pen or forcing a particular animal first. Pumpkin remains the shared meadow seed.
+# The decoration fields specify the mandatory feature layouts for pasture_previews.py.
+# The progression solver ignores coordinates and states; see research/structures/pasture.md.
 [[unlock]]
 id = "pasture"
-name = "Pasture (plains animals)"
+name = "First animal pasture"
 tier = 1
 route = "main"
 note = "research/structures/pasture"
 after = ["abandoned_camp"]
 method = "biome"
-summary = "Fenced grass meadow with a water trough and hay; becomes a plains region, summons breeding pairs of plains animals and enables plains flowers."
-build = ["grass_block", "oak_fence", "oak_fence_gate", "water_bucket", "hay_block"]
+summary = "The first completed animal pen establishes a plains pasture and enables plains flowers."
+build = ["unlock:pasture_cow|unlock:pasture_pig|unlock:pasture_sheep|unlock:pasture_chicken|unlock:pasture_horse|unlock:pasture_donkey"]
 gives = ["pumpkin"]
-mobs = ["cow", "pig", "sheep", "chicken", "horse", "donkey"]
+
+[[unlock]]
+id = "pasture_cow"
+name = "Cow pasture"
+tier = 1
+route = "main"
+note = "research/structures/pasture"
+after = ["abandoned_camp"]
+method = "biome"
+summary = "Fenced eight-block pen with a water trough and a covered hay feeder; the first cow pen awards a breeding pair."
+build = ["dirt|grass_block", "oak_planks|cobblestone", "oak_fence", "oak_fence_gate", "water_bucket", "oak_stairs", "oak_trapdoor", "hay_block", "oak_slab"]
+decoration = [
+  { pos = [0, 1, -2], block = "hay_block", state = "axis=y" },
+  { pos = [1, 1, -2], block = "oak_fence" },
+  { pos = [0, 2, -2], block = "oak_slab", state = "type=bottom" },
+  { pos = [1, 2, -2], block = "oak_slab", state = "type=bottom" },
+]
+mobs = ["cow"]
+
+[[unlock]]
+id = "pasture_pig"
+name = "Pig pasture"
+tier = 1
+route = "main"
+note = "research/structures/pasture"
+after = ["abandoned_camp"]
+method = "biome"
+summary = "Fenced eight-block pen with a water trough and a composter feeding station; the first pig pen awards a breeding pair."
+build = ["dirt|grass_block", "oak_planks|cobblestone", "oak_fence", "oak_fence_gate", "water_bucket", "oak_stairs", "oak_trapdoor", "composter"]
+decoration = [
+  { pos = [0, 1, -2], block = "composter" },
+  { pos = [1, 1, -2], block = "oak_trapdoor", state = "half=bottom,open=false" },
+]
+mobs = ["pig"]
+
+[[unlock]]
+id = "pasture_sheep"
+name = "Sheep pasture"
+tier = 1
+route = "main"
+note = "research/structures/pasture"
+after = ["abandoned_camp"]
+method = "biome"
+summary = "Fenced eight-block pen with a water trough and a white wool-stair canopy; the first sheep pen awards a breeding pair."
+build = ["dirt|grass_block", "oak_planks|cobblestone", "oak_fence", "oak_fence_gate", "water_bucket", "oak_stairs", "oak_trapdoor", "white_wool_stairs"]
+decoration = [
+  { pos = [0, 1, -2], block = "oak_fence" },
+  { pos = [1, 1, -2], block = "oak_fence" },
+  { pos = [0, 2, -2], block = "white_wool_stairs", state = "facing=south,half=bottom,shape=straight" },
+  { pos = [1, 2, -2], block = "white_wool_stairs", state = "facing=south,half=bottom,shape=straight" },
+]
+mobs = ["sheep"]
+
+[[unlock]]
+id = "pasture_chicken"
+name = "Chicken pasture"
+tier = 1
+route = "main"
+note = "research/structures/pasture"
+after = ["abandoned_camp"]
+method = "biome"
+summary = "Fenced eight-block pen with a water trough and a roofed trapdoor coop; the first chicken pen awards a breeding pair."
+build = ["dirt|grass_block", "oak_planks|cobblestone", "oak_fence", "oak_fence_gate", "water_bucket", "oak_stairs", "oak_trapdoor", "oak_slab"]
+decoration = [
+  { pos = [0, 1, -2], block = "oak_trapdoor", state = "half=bottom,open=false" },
+  { pos = [1, 1, -2], block = "oak_fence" },
+  { pos = [0, 2, -2], block = "oak_slab", state = "type=bottom" },
+  { pos = [1, 2, -2], block = "oak_slab", state = "type=bottom" },
+]
+mobs = ["chicken"]
+
+[[unlock]]
+id = "pasture_horse"
+name = "Horse pasture"
+tier = 1
+route = "main"
+note = "research/structures/pasture"
+after = ["abandoned_camp"]
+method = "biome"
+summary = "Fenced eight-block pen with a water trough and a tall log hitching arch; the first horse pen awards a breeding pair."
+build = ["dirt|grass_block", "oak_planks|cobblestone", "oak_fence", "oak_fence_gate", "water_bucket", "oak_stairs", "oak_trapdoor", "oak_log"]
+decoration = [
+  { pos = [-1, 1, -2], block = "oak_log", state = "axis=y" },
+  { pos = [2, 1, -2], block = "oak_log", state = "axis=y" },
+  { pos = [-1, 2, -2], block = "oak_log", state = "axis=y" },
+  { pos = [0, 2, -2], block = "oak_fence" },
+  { pos = [1, 2, -2], block = "oak_fence" },
+  { pos = [2, 2, -2], block = "oak_log", state = "axis=y" },
+]
+mobs = ["horse"]
+
+[[unlock]]
+id = "pasture_donkey"
+name = "Donkey pasture"
+tier = 1
+route = "main"
+note = "research/structures/pasture"
+after = ["abandoned_camp"]
+method = "biome"
+summary = "Fenced eight-block pen with a water trough and a chest beside a hitching post; the first donkey pen awards a breeding pair."
+build = ["dirt|grass_block", "oak_planks|cobblestone", "oak_fence", "oak_fence_gate", "water_bucket", "oak_stairs", "oak_trapdoor", "chest", "oak_log"]
+decoration = [
+  { pos = [0, 1, -2], block = "chest" },
+  { pos = [1, 1, -2], block = "oak_log", state = "axis=y" },
+  { pos = [1, 2, -2], block = "oak_fence" },
+]
+mobs = ["donkey"]
 
 [[process]]
 id = "plains_bone_meal_flowers"

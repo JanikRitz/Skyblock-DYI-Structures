@@ -1,6 +1,8 @@
 # Mineshaft
 
 **Status:** Tier 1 module implemented; tier 2 Depths module proposed
+The [mineshaft preview](mineshaft-preview.html) shows a tier-1 cutaway and all three
+required cross-sections, derived from the datapack's structure checks.
 
 ## Progression Role
 

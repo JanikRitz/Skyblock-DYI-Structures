@@ -39,7 +39,13 @@ flowchart LR
   subgraph T1["Tier 1: Early Overworld"]
     u_beach["Beach and shallow ocean"]
     u_mineshaft["Mineshaft"]
-    u_pasture["Pasture (plains animals)"]
+    u_pasture["First animal pasture"]
+    u_pasture_chicken["Chicken pasture"]
+    u_pasture_cow["Cow pasture"]
+    u_pasture_donkey["Donkey pasture"]
+    u_pasture_horse["Horse pasture"]
+    u_pasture_pig["Pig pasture"]
+    u_pasture_sheep["Sheep pasture"]
     u_trail_ruins["Trail Ruins"]
     u_village["Village (first villagers)"]
     u_birch_forest("Birch Forest")
@@ -139,7 +145,7 @@ flowchart LR
   u_beach -.-> u_desert
   u_desert_well -.-> u_desert_pyramid
   u_desert -.-> u_desert_well
-  u_village -.-> u_desert_well
+  u_pasture_chicken -.-> u_desert_well
   u_deep_dark --> u_dripstone_cave
   u_pale_garden --> u_dripstone_cave
   u_trail_ruins --> u_dripstone_cave
@@ -163,11 +169,17 @@ flowchart LR
   u_spruce_taiga -.-> u_mushroom_island
   u_ruined_portal --> u_nether_wastes
   u_deep_ocean -.-> u_ocean_monument
+  u_beach -.-> u_ocean_ruins
   u_jungle -.-> u_ocean_ruins
-  u_village -.-> u_ocean_ruins
   u_deep_dark -.-> u_ominous_trials
   u_village_professions --> u_pale_garden
-  u_abandoned_camp --> u_pasture
+  u_pasture_chicken --> u_pasture
+  u_abandoned_camp --> u_pasture_chicken
+  u_abandoned_camp --> u_pasture_cow
+  u_abandoned_camp --> u_pasture_donkey
+  u_abandoned_camp --> u_pasture_horse
+  u_abandoned_camp --> u_pasture_pig
+  u_abandoned_camp --> u_pasture_sheep
   u_birch_forest -.-> u_pillager_outpost
   u_dark_forest -.-> u_pillager_outpost
   u_jungle -.-> u_pillager_outpost
@@ -188,8 +200,9 @@ flowchart LR
   u_spruce_taiga -.-> u_swamp_hut
   u_village -.-> u_swamp_hut
   u_stronghold --> u_the_end
+  u_beach --> u_trail_ruins
   u_mineshaft --> u_trail_ruins
-  u_village --> u_trail_ruins
+  u_pasture_chicken --> u_trail_ruins
   u_mineshaft_depths --> u_trial_chambers
   u_beach --> u_village
   u_pasture --> u_village
@@ -213,11 +226,17 @@ that become unobtainable when the unlock is removed.
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | main | Abandoned Camp restoration (`abandoned_camp`) | yes | 235 | 1198 | [[research/structures/abandoned-camp]] |
 | 0 | main | Starter Island (`starter_island`) | yes | 148 | 1535 | [[research/structures/abandoned-camp]] |
-| 1 | main | Beach and shallow ocean (`beach`) | yes | 222 | 663 | [[research/structures/beach]] |
+| 1 | main | Beach and shallow ocean (`beach`) | yes | 226 | 663 | [[research/structures/beach]] |
 | 1 | main | Mineshaft (`mineshaft`) | yes | 6 | 396 | [[research/structures/mineshaft]] |
-| 1 | main | Pasture (plains animals) (`pasture`) | yes | 23 | 439 | [[research/structures/pasture]] |
+| 1 | main | First animal pasture (`pasture`) | yes | 12 | 439 | [[research/structures/pasture]] |
+| 1 | main | Chicken pasture (`pasture_chicken`) | yes | 6 | 0 | [[research/structures/pasture]] |
+| 1 | main | Cow pasture (`pasture_cow`) | yes | 3 | 0 | [[research/structures/pasture]] |
+| 1 | main | Donkey pasture (`pasture_donkey`) | yes | 0 | 0 | [[research/structures/pasture]] |
+| 1 | main | Horse pasture (`pasture_horse`) | yes | 0 | 0 | [[research/structures/pasture]] |
+| 1 | main | Pig pasture (`pasture_pig`) | yes | 2 | 0 | [[research/structures/pasture]] |
+| 1 | main | Sheep pasture (`pasture_sheep`) | yes | 18 | 0 | [[research/structures/pasture]] |
 | 1 | main | Trail Ruins (`trail_ruins`) | yes | 19 | 253 | [[research/structures/trail-ruins]] |
-| 1 | main | Village (first villagers) (`village`) | yes | 64 | 299 | [[research/structures/village-variants]] |
+| 1 | main | Village (first villagers) (`village`) | yes | 42 | 299 | [[research/structures/village-variants]] |
 | 1 | optional | Birch Forest (`birch_forest`) | yes | 22 | 23 | [[research/structures/birch-forest]] |
 | 1 | optional | Dappled Forest (poplar) (`dappled_forest`) | yes | 24 | 24 | [[research/structures/dappled-forest]] |
 | 1 | optional | Flower Forest and Meadow (`flower_meadow`) | yes | 6 | 27 | [[research/structures/flower-meadow]] |

@@ -9,8 +9,10 @@ carrot and potato keep their vanilla rates and conditions.
 ## Early progression guide
 
 This describes the current prototype. The planned revision in `PLAN.md` makes camp
-restoration require only a replacement campfire and crafting table, with lava and ice
-awarded afterward; that revision is not implemented yet.
+restoration require only a replacement campfire and crafting table, with lava, ice
+and an oak sapling awarded afterward; that revision is not implemented yet.
+See the [camp preview](../research/structures/camp-preview.html) for the island
+and proposed restoration.
 
 New players receive a chat message pointing them to the Skyblock Guide advancement
 tab. Vanilla advancement tabs are disabled; vanilla recipe-book unlocks remain.
@@ -27,6 +29,9 @@ chiseled stone bricks to craft the lodestone. The mineshaft advancement is award
 to nearby players when a valid module activates, not merely when its anchor is placed.
 
 ## Mineshaft module
+
+The [mineshaft preview](../research/structures/mineshaft-preview.html) shows the
+checked cross-sections and a cutaway.
 
 Anchor: `minecraft:lodestone`, placed in the tunnel floor between the two fence posts.
 

@@ -20,6 +20,11 @@ python tools/progression.py --unlock mineshaft      # items an unlock adds or is
 python tools/progression.py --missing        # list items that are not yet obtainable
 python tools/progression.py --graph          # print the unlock dependency graph (Mermaid)
 python tools/progression.py --fetch          # redownload the vanilla data
+python tools/test_progression.py -v          # regression tests; requires the local data cache
+python tools/pasture_previews.py             # regenerate the six pasture blueprints
+python tools/test_pasture_previews.py -v     # check the pasture layouts and requirements
+python tools/structure_previews.py           # regenerate camp and mineshaft blueprints
+python tools/test_structure_previews.py -v   # check those previews against the datapack
 ```
 
 Vanilla data is downloaded from `misode/mcmeta` (tag `26.3-summary`) into
@@ -39,6 +44,13 @@ Vanilla data is downloaded from `misode/mcmeta` (tag `26.3-summary`) into
 Every unlock is either `main` or `optional`. The tool solves the main line on its own,
 so a main unlock may only depend on main-line content of the same or an earlier tier.
 Optional unlocks may depend on anything up to their tier.
+The first pasture is a shared milestone after any one of the six species-specific pens;
+its `build` alternatives do not require a separate seventh pen. Item reachability
+does not validate floor-block quantities, pen overlap, or finite dirt budgets.
+The pasture species' `decoration` fields provide mandatory block coordinates and
+selected states to the preview generator; they are not interpreted by the solver or
+implemented in the datapack. Preview tests check that their item types agree with
+the corresponding `build` requirements.
 
 ## What the Tool Derives Automatically
 
