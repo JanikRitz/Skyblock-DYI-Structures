@@ -144,3 +144,11 @@ python tools/readme_previews.py   # update the images above after changing a blu
 
 Do not edit files in `generated` folders by hand; change and rerun their generator instead. All
 commands are listed in the [progression notes](research/progression/README.md#running-the-tool).
+
+## License
+
+[MIT](LICENSE): use, change and share it freely, as long as you keep the license notice.
+
+The biome files in [`data/minecraft/worldgen/biome/`](skyblock_datapack/data/minecraft/worldgen/biome)
+are based on another Skyblock datapack and on vanilla Minecraft data, so this license does not cover
+them. This project is not affiliated with Mojang or Microsoft.
