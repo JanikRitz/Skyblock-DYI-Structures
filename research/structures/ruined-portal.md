@@ -15,7 +15,9 @@ seeds the first Nether-flavoured blocks in the Overworld.
 - A partial ring of Stone Bricks with Mossy or Cracked Stone Bricks and Iron Bars around
   the frame, close to the vanilla ruined-portal palette.
 - Lighting the portal is the activation; the module is validated around the frame.
-- Requires the Mineshaft (iron for Flint and Steel) to be completed first.
+- Requires the Dripstone Cave, the final main Overworld resource milestone.
+- Nether travel must remain blocked before this unlock even if a player obtains
+  obsidian elsewhere or lights an ordinary portal. The enforcement method needs testing.
 
 ## Rewards and Unlocks
 

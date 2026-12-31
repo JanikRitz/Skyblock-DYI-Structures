@@ -4,7 +4,7 @@
 
 ## Progression Role
 
-Player-built gateway to the End (tier 5 main, after the Fortress blaze spawner). Generated
+Player-built gateway to the End (tier 5 main, after the Bastion). Generated
 Strongholds are disabled (`structure_set/strongholds.json` is empty), so the portal room is
 the only way into the End.
 
@@ -14,7 +14,8 @@ The player builds a portal room close to the vanilla palette: stone bricks with 
 (and optionally mossy) variants, stone brick stairs and slabs, iron bars on the windows,
 torches, a lava pool under the portal and a raised staircase. End Portal Frames cannot be
 obtained in survival, so the player places 12 Gold Blocks in the 5x5 frame ring (corners
-empty). Validation converts the gold blocks into empty, inward-facing End Portal Frames and
+empty). Activation requires an anchor the player can build using a Bastion-sourced
+resource; its exact materials and placement are not decided. Validation converts the gold blocks into empty, inward-facing End Portal Frames and
 places the vanilla silverfish spawner on the stairs. The player then inserts 12 Eyes of
 Ender (ender pearl + blaze powder) to open the portal.
 
@@ -43,3 +44,4 @@ Wastes spawns endermen). The Cleric's master trade (5 emeralds -> ender pearl) i
   gold-block ring, and does the vanilla portal activation then work normally?
 - Should gold blocks be the cost, or something cheaper or more thematic?
 - How strict should validation be (frame ring, lava and stairs only, or the full room)?
+- What Bastion-sourced material should form the activation anchor?

@@ -5,7 +5,8 @@
 ## Progression Role
 
 Final Nether milestone: Piglin Brutes, Hoglins, Gilded Blackstone, and the gated
-renewable route to Netherite.
+renewable route to Netherite. It also supplies the means to build the Stronghold
+activation anchor, gating creation of End portal frames.
 
 ## Build and Activation
 
@@ -42,3 +43,4 @@ Two tiers:
 - Which key opens the bastion vaults (Piglin Brute trial spawner reward vs. custom key)?
 - How slow must the Ancient Debris conversion be to keep Netherite precious?
 - Should the Piglin Brute spawner be ominous-only for the treasure vault?
+- Which Bastion-sourced block or combination should form the Stronghold anchor?

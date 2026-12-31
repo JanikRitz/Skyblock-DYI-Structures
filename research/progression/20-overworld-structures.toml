@@ -3,10 +3,10 @@
 #
 # Ore plan (keeps the main line from flattening):
 #   tier 1  mineshaft          coal_ore, iron_ore (implemented module)
-#   tier 2  dripstone_cave     copper_ore (vanilla's larger copper blobs), tuff
-#   tier 2  mineshaft_depths   gold_ore, redstone_ore, lapis_ore, cobweb; first diamonds via its vault
+#   tier 2  mineshaft_depths   gold_ore, redstone_ore, lapis_ore, tuff, cobweb; first diamonds via its vault
 #   tier 2  trial_chambers     diamonds/emeralds as vault and chest loot only
 #   tier 3  deep_dark          deepslate and every deepslate ore, including diamond and emerald ore
+#   tier 3  dripstone_cave     copper_ore and renewable lava, the final Overworld resource gate
 # Stone-variant emerald_ore is left to the mountain/snowy biome pass.
 
 # Implemented module (skyblock_datapack/README.md). Its loot is deliberately NOT the
@@ -18,7 +18,7 @@ name = "Mineshaft"
 tier = 1
 route = "main"
 note = "research/structures/mineshaft"
-after = ["starter_island"]
+after = ["abandoned_camp"]
 method = "structure"
 summary = "5x5 stone tunnel with an oak fence and log support arch over a lodestone anchor; shell stone slowly converts to coal ore (70%) and iron ore (30%)."
 build = ["stone", "oak_fence", "oak_log", "lodestone"]
@@ -39,16 +39,15 @@ summary = "Half-buried ruin of mud bricks, bricks and terracotta around a gravel
 build = ["mud_bricks", "bricks", "terracotta", "gravel", "brush"]
 loot = ["archaeology/trail_ruins_common", "archaeology/trail_ruins_rare"]
 
-# Coal block anchor (note proposal) gates the cave behind the mineshaft. Vanilla dripstone
-# caves have larger copper blobs and drowned in their aquifers; tuff is added because the
-# cave floor reaches the tuff blob layer and trial chambers need it next.
+# The final Overworld resource milestone follows the other main branches. Vanilla dripstone
+# caves have larger copper blobs and drowned in their aquifers.
 [[unlock]]
 id = "dripstone_cave"
 name = "Dripstone Cave"
-tier = 2
+tier = 3
 route = "main"
 note = "research/structures/dripstone-cave"
-after = ["mineshaft"]
+after = ["deep_dark", "pale_garden", "trail_ruins"]
 method = "structure"
 summary = "Tall stone cave with small water pools around a coal block anchor; ceiling stone becomes dripstone blocks with pointed dripstone, some wall stone becomes copper ore and the floor becomes tuff."
 build = ["stone", "cobblestone", "water_bucket", "lava_bucket|once:lava_bucket", "coal_block"]
@@ -66,9 +65,9 @@ route = "main"
 note = "research/structures/mineshaft"
 after = ["mineshaft"]
 method = "vault"
-summary = "Lower mineshaft corridor with oak plank supports, rails and a chest minecart; deep shell stone converts to gold, redstone and lapis ore, a cave spider trial spawner drops trial keys for a vault with mineshaft chest loot, and cobwebs regrow around the spawner."
+summary = "Lower mineshaft corridor with oak plank supports, rails and a chest minecart; deep shell stone converts to tuff and gold, redstone and lapis ore, a cave spider trial spawner drops trial keys for a vault with mineshaft chest loot, and cobwebs regrow around the spawner."
 build = ["unlock:mineshaft", "stone", "oak_planks", "oak_fence", "rail", "chest_minecart", "torch", "lodestone"]
-gives = ["gold_ore", "redstone_ore", "lapis_ore", "cobweb"]
+gives = ["gold_ore", "redstone_ore", "lapis_ore", "tuff", "cobweb"]
 loot = ["chests/abandoned_mineshaft", "spawners/trial_chamber/key", "spawners/trial_chamber/consumables"]
 mobs = ["cave_spider"]
 
@@ -82,7 +81,7 @@ name = "Trial Chambers"
 tier = 2
 route = "main"
 note = "research/structures/trial-chambers"
-after = ["dripstone_cave", "mineshaft_depths"]
+after = ["mineshaft_depths"]
 method = "vault"
 summary = "Tuff brick and copper chamber with chiseled tuff pedestals and a copper block reward alcove; pedestals become trial spawners and the copper block a vault that takes trial keys, plus decorated pots with the trial chamber sherds."
 build = ["tuff_bricks", "polished_tuff", "chiseled_tuff", "chiseled_tuff_bricks", "cut_copper", "copper_grate", "copper_block", "copper_door", "trial_key"]
@@ -141,7 +140,7 @@ mobs = ["zombie", "skeleton", "spider"]
 [[unlock]]
 id = "amethyst_geode"
 name = "Amethyst Geode"
-tier = 2
+tier = 3
 route = "optional"
 note = "research/structures/amethyst-geode"
 after = ["dripstone_cave"]
@@ -251,7 +250,7 @@ mobs = ["zombie_villager"]
 [[unlock]]
 id = "sulfur_caves"
 name = "Sulfur Caves"
-tier = 2
+tier = 3
 route = "optional"
 note = "research/structures/sulfur-caves"
 after = ["dripstone_cave"]
@@ -273,7 +272,7 @@ note = "research/structures/deep-dark"
 after = ["trial_chambers"]
 method = "biome"
 summary = "Large dark cave of stone and tuff built at the bottom of the island with a lodestone anchor; the floor becomes deepslate with deepslate ores, a sculk catalyst forms and sculk, sensors and shriekers spread."
-build = ["stone", "tuff", "cobblestone", "pointed_dripstone", "lodestone", "diamond"]
+build = ["stone", "tuff", "cobblestone", "lodestone", "diamond"]
 gives = [
   "deepslate", "cobbled_deepslate",
   "deepslate_coal_ore", "deepslate_iron_ore", "deepslate_copper_ore", "deepslate_gold_ore",

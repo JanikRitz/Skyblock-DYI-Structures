@@ -19,8 +19,8 @@ and the vanilla Minecraft 26.3 data. Do not edit by hand.
 | --- | --- | --- | --- |
 | 0 | Starter island | 477 | 477 |
 | 1 | Early Overworld | 253 | 363 |
-| 2 | Developed Overworld | 160 | 391 |
-| 3 | Advanced Overworld | 82 | 119 |
+| 2 | Developed Overworld | 155 | 344 |
+| 3 | Advanced Overworld | 87 | 166 |
 | 4 | Nether | 122 | 147 |
 | 5 | End | 32 | 37 |
 
@@ -50,12 +50,10 @@ flowchart LR
     u_spruce_taiga("Spruce Taiga")
   end
   subgraph T2["Tier 2: Developed Overworld"]
-    u_dripstone_cave["Dripstone Cave"]
     u_mineshaft_depths["Mineshaft Depths (spider corridor)"]
     u_trial_chambers["Trial Chambers"]
     u_village_professions["Village professions and breeding"]
     u_abandoned_camp_cache("Abandoned Camp hidden cache")
-    u_amethyst_geode("Amethyst Geode")
     u_badlands("Badlands")
     u_bamboo_jungle("Bamboo Jungle")
     u_buried_treasure("Buried Treasure")
@@ -67,25 +65,27 @@ flowchart LR
     u_igloo("Igloo")
     u_jungle("Jungle tree")
     u_jungle_temple("Jungle Temple")
-    u_lush_caves("Lush Caves (moss and azalea)")
     u_mangrove_swamp("Mangrove Swamp")
     u_monster_room("Monster Room")
     u_ocean_ruins("Ocean Ruins")
     u_shipwreck("Shipwreck")
     u_snowy_tundra("Snowy plains and frozen peaks")
-    u_sulfur_caves("Sulfur Caves")
     u_swamp_hut("Swamp Hut")
     u_warm_ocean("Warm ocean and coral reef")
   end
   subgraph T3["Tier 3: Advanced Overworld"]
     u_deep_dark["Deep Dark"]
+    u_dripstone_cave["Dripstone Cave"]
     u_pale_garden["Pale Garden"]
     u_ruined_portal["Ruined Portal (Nether access)"]
+    u_amethyst_geode("Amethyst Geode")
     u_ancient_city("Ancient City")
     u_desert_pyramid("Desert Pyramid")
+    u_lush_caves("Lush Caves (moss and azalea)")
     u_ocean_monument("Ocean Monument")
     u_ominous_trials("Ominous Trial Chambers")
     u_pillager_outpost("Pillager Outpost and raids")
+    u_sulfur_caves("Sulfur Caves")
     u_woodland_mansion("Woodland Mansion")
   end
   subgraph T4["Tier 4: Nether"]
@@ -110,7 +110,6 @@ flowchart LR
   end
   u_starter_island --> u_abandoned_camp
   u_abandoned_camp -.-> u_abandoned_camp_cache
-  u_beach -.-> u_amethyst_geode
   u_dripstone_cave -.-> u_amethyst_geode
   u_deep_dark -.-> u_ancient_city
   u_snowy_tundra -.-> u_ancient_city
@@ -124,7 +123,7 @@ flowchart LR
   u_blaze_spawner --> u_bastion
   u_fortress_crossroads --> u_bastion
   u_bastion -.-> u_bastion_treasure
-  u_starter_island --> u_beach
+  u_abandoned_camp --> u_beach
   u_pasture -.-> u_birch_forest
   u_nether_wastes --> u_blaze_spawner
   u_shipwreck -.-> u_buried_treasure
@@ -140,8 +139,9 @@ flowchart LR
   u_desert_well -.-> u_desert_pyramid
   u_desert -.-> u_desert_well
   u_pasture -.-> u_desert_well
-  u_abandoned_camp --> u_dripstone_cave
-  u_mineshaft --> u_dripstone_cave
+  u_deep_dark --> u_dripstone_cave
+  u_pale_garden --> u_dripstone_cave
+  u_trail_ruins --> u_dripstone_cave
   u_the_end --> u_end_city
   u_end_city -.-> u_end_highlands
   u_pasture -.-> u_flower_meadow
@@ -153,37 +153,33 @@ flowchart LR
   u_mineshaft_depths -.-> u_jungle_temple
   u_savanna -.-> u_jungle_temple
   u_village -.-> u_jungle_temple
-  u_beach -.-> u_lush_caves
   u_dripstone_cave -.-> u_lush_caves
   u_beach -.-> u_mangrove_swamp
-  u_starter_island --> u_mineshaft
+  u_abandoned_camp --> u_mineshaft
   u_mineshaft --> u_mineshaft_depths
   u_jungle -.-> u_monster_room
   u_mineshaft -.-> u_monster_room
   u_spruce_taiga -.-> u_mushroom_island
-  u_dripstone_cave --> u_nether_wastes
   u_ruined_portal --> u_nether_wastes
   u_deep_ocean -.-> u_ocean_monument
   u_beach -.-> u_ocean_ruins
   u_jungle -.-> u_ocean_ruins
   u_deep_dark -.-> u_ominous_trials
   u_village_professions --> u_pale_garden
-  u_starter_island --> u_pasture
+  u_abandoned_camp --> u_pasture
   u_birch_forest -.-> u_pillager_outpost
   u_dark_forest -.-> u_pillager_outpost
   u_jungle -.-> u_pillager_outpost
   u_village -.-> u_pillager_outpost
-  u_abandoned_camp --> u_ruined_portal
-  u_village_professions --> u_ruined_portal
+  u_dripstone_cave --> u_ruined_portal
   u_beach -.-> u_savanna
   u_pasture -.-> u_savanna
   u_beach -.-> u_shipwreck
   u_spruce_taiga -.-> u_shipwreck
-  u_starter_island -.-> u_snowy_tundra
+  u_abandoned_camp -.-> u_snowy_tundra
   u_nether_wastes -.-> u_soul_sand_valley
   u_pasture -.-> u_spruce_taiga
-  u_blaze_spawner --> u_stronghold
-  u_trial_chambers --> u_stronghold
+  u_bastion --> u_stronghold
   u_savanna -.-> u_stronghold_library
   u_stronghold -.-> u_stronghold_library
   u_stronghold -.-> u_stronghold_prison
@@ -194,7 +190,6 @@ flowchart LR
   u_beach --> u_trail_ruins
   u_mineshaft --> u_trail_ruins
   u_pasture --> u_trail_ruins
-  u_dripstone_cave --> u_trial_chambers
   u_mineshaft_depths --> u_trial_chambers
   u_beach --> u_village
   u_pasture --> u_village
@@ -203,7 +198,6 @@ flowchart LR
   u_blaze_spawner -.-> u_village_temple
   u_beach -.-> u_warm_ocean
   u_bastion -.-> u_warped_forest
-  u_trial_chambers -.-> u_warped_forest
   u_pillager_outpost -.-> u_woodland_mansion
   u_savanna -.-> u_woodland_mansion
   classDef optional fill:#eee,stroke:#999,color:#333
@@ -217,25 +211,23 @@ that become unobtainable when the unlock is removed.
 
 | Tier | Route | Unlock | Fires | First | Exclusive | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | main | Abandoned Camp restoration (`abandoned_camp`) | yes | 100 | 5 | [[research/structures/abandoned-camp]] |
-| 0 | main | Starter Island (`starter_island`) | yes | 377 | 1535 | [[research/structures/abandoned-camp]] |
-| 1 | main | Beach and shallow ocean (`beach`) | yes | 154 | 320 | [[research/structures/beach]] |
+| 0 | main | Abandoned Camp restoration (`abandoned_camp`) | yes | 337 | 1198 | [[research/structures/abandoned-camp]] |
+| 0 | main | Starter Island (`starter_island`) | yes | 140 | 1535 | [[research/structures/abandoned-camp]] |
+| 1 | main | Beach and shallow ocean (`beach`) | yes | 145 | 662 | [[research/structures/beach]] |
 | 1 | main | Mineshaft (`mineshaft`) | yes | 4 | 394 | [[research/structures/mineshaft]] |
-| 1 | main | Pasture (plains animals) (`pasture`) | yes | 29 | 186 | [[research/structures/pasture]] |
-| 1 | main | Trail Ruins (`trail_ruins`) | yes | 18 | 12 | [[research/structures/trail-ruins]] |
-| 1 | main | Village (first villagers) (`village`) | yes | 39 | 45 | [[research/structures/village-variants]] |
+| 1 | main | Pasture (plains animals) (`pasture`) | yes | 29 | 439 | [[research/structures/pasture]] |
+| 1 | main | Trail Ruins (`trail_ruins`) | yes | 18 | 253 | [[research/structures/trail-ruins]] |
+| 1 | main | Village (first villagers) (`village`) | yes | 39 | 299 | [[research/structures/village-variants]] |
 | 1 | optional | Birch Forest (`birch_forest`) | yes | 22 | 23 | [[research/structures/birch-forest]] |
 | 1 | optional | Dappled Forest (poplar) (`dappled_forest`) | yes | 24 | 24 | [[research/structures/dappled-forest]] |
-| 1 | optional | Flower Forest and Meadow (`flower_meadow`) | yes | 6 | 27 | [[research/structures/flower-meadow]] |
+| 1 | optional | Flower Forest and Meadow (`flower_meadow`) | yes | 15 | 27 | [[research/structures/flower-meadow]] |
 | 1 | optional | Mushroom Island (`mushroom_island`) | yes | 3 | 1 | [[research/structures/mushroom-island]] |
 | 1 | optional | Savanna (acacia) (`savanna`) | yes | 29 | 8 | [[research/structures/savanna]] |
 | 1 | optional | Spruce Taiga (`spruce_taiga`) | yes | 35 | 24 | [[research/structures/spruce-taiga]] |
-| 2 | main | Dripstone Cave (`dripstone_cave`) | yes | 20 | 311 | [[research/structures/dripstone-cave]] |
-| 2 | main | Mineshaft Depths (spider corridor) (`mineshaft_depths`) | yes | 27 | 64 | [[research/structures/mineshaft]] |
-| 2 | main | Trial Chambers (`trial_chambers`) | yes | 16 | 58 | [[research/structures/trial-chambers]] |
-| 2 | main | Village professions and breeding (`village_professions`) | yes | 26 | 34 | [[research/structures/village-variants]] |
+| 2 | main | Mineshaft Depths (spider corridor) (`mineshaft_depths`) | yes | 41 | 331 | [[research/structures/mineshaft]] |
+| 2 | main | Trial Chambers (`trial_chambers`) | yes | 19 | 310 | [[research/structures/trial-chambers]] |
+| 2 | main | Village professions and breeding (`village_professions`) | yes | 27 | 287 | [[research/structures/village-variants]] |
 | 2 | optional | Abandoned Camp hidden cache (`abandoned_camp_cache`) | yes | 4 | 4 | [[research/structures/abandoned-camp]] |
-| 2 | optional | Amethyst Geode (`amethyst_geode`) | yes | 9 | 5 | [[research/structures/amethyst-geode]] |
 | 2 | optional | Badlands (`badlands`) | yes | 14 | 11 | [[research/structures/badlands]] |
 | 2 | optional | Bamboo Jungle (`bamboo_jungle`) | yes | 0 | 0 | [[research/structures/bamboo-jungle]] |
 | 2 | optional | Buried Treasure (`buried_treasure`) | yes | 3 | 2 | [[research/structures/buried-treasure]] |
@@ -247,27 +239,29 @@ that become unobtainable when the unlock is removed.
 | 2 | optional | Igloo (`igloo`) | yes | 0 | 0 | [[research/structures/igloo]] |
 | 2 | optional | Jungle tree (`jungle`) | yes | 63 | 31 | [[research/structures/jungle-tree]] |
 | 2 | optional | Jungle Temple (`jungle_temple`) | yes | 1 | 1 | [[research/structures/jungle-temple]] |
-| 2 | optional | Lush Caves (moss and azalea) (`lush_caves`) | yes | 15 | 7 | [[research/structures/lush-caves]] |
-| 2 | optional | Mangrove Swamp (`mangrove_swamp`) | yes | 26 | 28 | [[research/structures/mangrove-swamp]] |
+| 2 | optional | Mangrove Swamp (`mangrove_swamp`) | yes | 27 | 28 | [[research/structures/mangrove-swamp]] |
 | 2 | optional | Monster Room (`monster_room`) | yes | 5 | 0 | [[research/structures/monster-room]] |
 | 2 | optional | Ocean Ruins (`ocean_ruins`) | yes | 12 | 12 | [[research/structures/ocean-ruins]] |
-| 2 | optional | Shipwreck (`shipwreck`) | yes | 7 | 1 | [[research/structures/shipwreck]] |
+| 2 | optional | Shipwreck (`shipwreck`) | yes | 15 | 1 | [[research/structures/shipwreck]] |
 | 2 | optional | Snowy plains and frozen peaks (`snowy_tundra`) | yes | 7 | 27 | [[research/structures/snowy-tundra]] |
-| 2 | optional | Sulfur Caves (`sulfur_caves`) | yes | 29 | 29 | [[research/structures/sulfur-caves]] |
 | 2 | optional | Swamp Hut (`swamp_hut`) | yes | 0 | 0 | [[research/structures/swamp-hut]] |
-| 2 | optional | Warm ocean and coral reef (`warm_ocean`) | yes | 43 | 32 | [[research/structures/warm-ocean]] |
-| 3 | main | Deep Dark (`deep_dark`) | yes | 36 | 48 | [[research/structures/deep-dark]] |
-| 3 | main | Pale Garden (`pale_garden`) | yes | 34 | 26 | [[research/structures/pale-garden]] |
+| 2 | optional | Warm ocean and coral reef (`warm_ocean`) | yes | 42 | 32 | [[research/structures/warm-ocean]] |
+| 3 | main | Deep Dark (`deep_dark`) | yes | 38 | 293 | [[research/structures/deep-dark]] |
+| 3 | main | Dripstone Cave (`dripstone_cave`) | yes | 3 | 241 | [[research/structures/dripstone-cave]] |
+| 3 | main | Pale Garden (`pale_garden`) | yes | 34 | 267 | [[research/structures/pale-garden]] |
 | 3 | main | Ruined Portal (Nether access) (`ruined_portal`) | yes | 12 | 196 | [[research/structures/ruined-portal]] |
+| 3 | optional | Amethyst Geode (`amethyst_geode`) | yes | 6 | 5 | [[research/structures/amethyst-geode]] |
 | 3 | optional | Ancient City (`ancient_city`) | yes | 8 | 6 | [[research/structures/ancient-city]] |
 | 3 | optional | Desert Pyramid (`desert_pyramid`) | yes | 5 | 5 | [[research/structures/desert-pyramid]] |
+| 3 | optional | Lush Caves (moss and azalea) (`lush_caves`) | yes | 7 | 7 | [[research/structures/lush-caves]] |
 | 3 | optional | Ocean Monument (`ocean_monument`) | yes | 15 | 15 | [[research/structures/ocean-monument]] |
 | 3 | optional | Ominous Trial Chambers (`ominous_trials`) | yes | 6 | 6 | [[research/structures/trial-chambers]] |
 | 3 | optional | Pillager Outpost and raids (`pillager_outpost`) | yes | 1 | 3 | [[research/structures/pillager-outpost]] |
+| 3 | optional | Sulfur Caves (`sulfur_caves`) | yes | 29 | 29 | [[research/structures/sulfur-caves]] |
 | 3 | optional | Woodland Mansion (`woodland_mansion`) | yes | 2 | 1 | [[research/structures/woodland-mansion]] |
-| 4 | main | Bastion Remnant (`bastion`) | yes | 31 | 21 | [[research/structures/nether-bastion]] |
+| 4 | main | Bastion Remnant (`bastion`) | yes | 31 | 58 | [[research/structures/nether-bastion]] |
 | 4 | main | Fortress Blaze Spawner (`blaze_spawner`) | yes | 14 | 72 | [[research/structures/blaze-spawner]] |
-| 4 | main | Fortress Crossroads (`fortress_crossroads`) | yes | 11 | 77 | [[research/structures/fortress-crossroads]] |
+| 4 | main | Fortress Crossroads (`fortress_crossroads`) | yes | 11 | 114 | [[research/structures/fortress-crossroads]] |
 | 4 | main | Nether Wastes (`nether_wastes`) | yes | 56 | 184 | [[research/structures/nether-wastes]] |
 | 4 | optional | Basalt Deltas (`basalt_deltas`) | yes | 0 | 0 | [[research/structures/basalt-deltas]] |
 | 4 | optional | Bastion Treasure Room (`bastion_treasure`) | yes | 14 | 0 | [[research/structures/nether-bastion]] |
@@ -301,17 +295,17 @@ None.
 | `acacia_shelf` | 1 | savanna |
 | `acacia_wood` | 1 | savanna |
 | `allium` | 1 | flower_meadow |
-| `amethyst_cluster` | 2 | amethyst_geode |
+| `amethyst_cluster` | 3 | amethyst_geode |
 | `angler_pottery_sherd` | 2 | ocean_ruins |
 | `archer_pottery_sherd` | 3 | desert_pyramid |
 | `armadillo_scute` | 1 | savanna |
 | `arms_up_pottery_sherd` | 2 | desert_well |
-| `axolotl_bucket` | 2 | lush_caves |
+| `axolotl_bucket` | 3 | lush_caves |
 | `bamboo` | 2 | jungle |
 | `bamboo_block` | 2 | jungle |
 | `bamboo_shelf` | 2 | jungle |
 | `basalt` | 4 | nether_wastes |
-| `big_dripleaf` | 2 | lush_caves |
+| `big_dripleaf` | 3 | lush_caves |
 | `birch_boat` | 1 | birch_forest |
 | `birch_button` | 1 | birch_forest |
 | `birch_chest_boat` | 1 | birch_forest |
@@ -357,7 +351,7 @@ None.
 | `buried_treasure_map` | 2 | shipwreck |
 | `cactus` | 2 | desert |
 | `cactus_flower` | 2 | badlands |
-| `calcite` | 2 | amethyst_geode |
+| `calcite` | 3 | amethyst_geode |
 | `cherry_boat` | 2 | cherry_grove |
 | `cherry_button` | 2 | cherry_grove |
 | `cherry_chest_boat` | 2 | cherry_grove |
@@ -376,17 +370,17 @@ None.
 | `cherry_stairs` | 2 | cherry_grove |
 | `cherry_trapdoor` | 2 | cherry_grove |
 | `cherry_wood` | 2 | cherry_grove |
-| `chiseled_cinnabar` | 2 | sulfur_caves |
+| `chiseled_cinnabar` | 3 | sulfur_caves |
 | `chiseled_red_sandstone` | 2 | badlands |
-| `chiseled_sulfur` | 2 | sulfur_caves |
-| `cinnabar` | 2 | sulfur_caves |
-| `cinnabar_brick_slab` | 2 | sulfur_caves |
-| `cinnabar_brick_stairs` | 2 | sulfur_caves |
-| `cinnabar_brick_wall` | 2 | sulfur_caves |
-| `cinnabar_bricks` | 2 | sulfur_caves |
-| `cinnabar_slab` | 2 | sulfur_caves |
-| `cinnabar_stairs` | 2 | sulfur_caves |
-| `cinnabar_wall` | 2 | sulfur_caves |
+| `chiseled_sulfur` | 3 | sulfur_caves |
+| `cinnabar` | 3 | sulfur_caves |
+| `cinnabar_brick_slab` | 3 | sulfur_caves |
+| `cinnabar_brick_stairs` | 3 | sulfur_caves |
+| `cinnabar_brick_wall` | 3 | sulfur_caves |
+| `cinnabar_bricks` | 3 | sulfur_caves |
+| `cinnabar_slab` | 3 | sulfur_caves |
+| `cinnabar_stairs` | 3 | sulfur_caves |
+| `cinnabar_wall` | 3 | sulfur_caves |
 | `coast_armor_trim_smithing_template` | 2 | shipwreck |
 | `cocoa_beans` | 2 | jungle |
 | `conduit` | 2 | buried_treasure |
@@ -455,9 +449,9 @@ None.
 | `firefly_bush` | 2 | mangrove_swamp |
 | `flow_armor_trim_smithing_template` | 3 | ominous_trials |
 | `flow_banner_pattern` | 3 | ominous_trials |
-| `glow_ink_sac` | 2 | lush_caves |
-| `glow_item_frame` | 2 | lush_caves |
-| `glow_lichen` | 2 | lush_caves |
+| `glow_ink_sac` | 3 | lush_caves |
+| `glow_item_frame` | 3 | lush_caves |
+| `glow_lichen` | 3 | lush_caves |
 | `goat_horn` | 2 | snowy_tundra |
 | `golden_nautilus_armor` | 2 | shipwreck |
 | `green_bundle` | 2 | desert |
@@ -494,7 +488,7 @@ None.
 | `jungle_stairs` | 2 | jungle |
 | `jungle_trapdoor` | 2 | jungle |
 | `jungle_wood` | 2 | jungle |
-| `large_amethyst_bud` | 2 | amethyst_geode |
+| `large_amethyst_bud` | 3 | amethyst_geode |
 | `large_fern` | 1 | spruce_taiga |
 | `lilac` | 1 | flower_meadow |
 | `lily_of_the_valley` | 1 | flower_meadow |
@@ -528,7 +522,7 @@ None.
 | `mangrove_stairs` | 2 | mangrove_swamp |
 | `mangrove_trapdoor` | 2 | mangrove_swamp |
 | `mangrove_wood` | 2 | mangrove_swamp |
-| `medium_amethyst_bud` | 2 | amethyst_geode |
+| `medium_amethyst_bud` | 3 | amethyst_geode |
 | `miner_pottery_sherd` | 3 | desert_pyramid |
 | `mourner_pottery_sherd` | 2 | ocean_ruins |
 | `muddy_mangrove_roots` | 2 | mangrove_swamp |
@@ -550,14 +544,14 @@ None.
 | `plenty_pottery_sherd` | 2 | ocean_ruins |
 | `podzol` | 1 | spruce_taiga |
 | `polished_basalt` | 4 | nether_wastes |
-| `polished_cinnabar` | 2 | sulfur_caves |
-| `polished_cinnabar_slab` | 2 | sulfur_caves |
-| `polished_cinnabar_stairs` | 2 | sulfur_caves |
-| `polished_cinnabar_wall` | 2 | sulfur_caves |
-| `polished_sulfur` | 2 | sulfur_caves |
-| `polished_sulfur_slab` | 2 | sulfur_caves |
-| `polished_sulfur_stairs` | 2 | sulfur_caves |
-| `polished_sulfur_wall` | 2 | sulfur_caves |
+| `polished_cinnabar` | 3 | sulfur_caves |
+| `polished_cinnabar_slab` | 3 | sulfur_caves |
+| `polished_cinnabar_stairs` | 3 | sulfur_caves |
+| `polished_cinnabar_wall` | 3 | sulfur_caves |
+| `polished_sulfur` | 3 | sulfur_caves |
+| `polished_sulfur_slab` | 3 | sulfur_caves |
+| `polished_sulfur_stairs` | 3 | sulfur_caves |
+| `polished_sulfur_wall` | 3 | sulfur_caves |
 | `poplar_boat` | 1 | dappled_forest |
 | `poplar_button` | 1 | dappled_forest |
 | `poplar_chest_boat` | 1 | dappled_forest |
@@ -575,7 +569,7 @@ None.
 | `poplar_stairs` | 1 | dappled_forest |
 | `poplar_trapdoor` | 1 | dappled_forest |
 | `poplar_wood` | 1 | dappled_forest |
-| `potent_sulfur` | 2 | sulfur_caves |
+| `potent_sulfur` | 3 | sulfur_caves |
 | `powder_snow_bucket` | 2 | snowy_tundra |
 | `prismarine` | 3 | ocean_monument |
 | `prismarine_brick_slab` | 3 | ocean_monument |
@@ -606,16 +600,16 @@ None.
 | `short_dry_grass` | 2 | desert |
 | `silence_armor_trim_smithing_template` | 3 | ancient_city |
 | `skull_pottery_sherd` | 3 | desert_pyramid |
-| `small_amethyst_bud` | 2 | amethyst_geode |
-| `small_dripleaf` | 2 | lush_caves |
-| `smooth_basalt` | 2 | amethyst_geode |
+| `small_amethyst_bud` | 3 | amethyst_geode |
+| `small_dripleaf` | 3 | lush_caves |
+| `smooth_basalt` | 3 | amethyst_geode |
 | `smooth_red_sandstone` | 2 | badlands |
 | `smooth_red_sandstone_slab` | 2 | badlands |
 | `smooth_red_sandstone_stairs` | 2 | badlands |
 | `sniffer_egg` | 2 | ocean_ruins |
 | `snort_pottery_sherd` | 2 | ocean_ruins |
 | `sponge` | 3 | ocean_monument |
-| `spore_blossom` | 2 | lush_caves |
+| `spore_blossom` | 3 | lush_caves |
 | `spruce_boat` | 1 | spruce_taiga |
 | `spruce_button` | 1 | spruce_taiga |
 | `spruce_chest_boat` | 1 | spruce_taiga |
@@ -652,16 +646,16 @@ None.
 | `stripped_spruce_wood` | 1 | spruce_taiga |
 | `stripped_warped_hyphae` | 4 | warped_forest |
 | `stripped_warped_stem` | 4 | warped_forest |
-| `sulfur` | 2 | sulfur_caves |
-| `sulfur_brick_slab` | 2 | sulfur_caves |
-| `sulfur_brick_stairs` | 2 | sulfur_caves |
-| `sulfur_brick_wall` | 2 | sulfur_caves |
-| `sulfur_bricks` | 2 | sulfur_caves |
-| `sulfur_cube_bucket` | 2 | sulfur_caves |
-| `sulfur_slab` | 2 | sulfur_caves |
-| `sulfur_spike` | 2 | sulfur_caves |
-| `sulfur_stairs` | 2 | sulfur_caves |
-| `sulfur_wall` | 2 | sulfur_caves |
+| `sulfur` | 3 | sulfur_caves |
+| `sulfur_brick_slab` | 3 | sulfur_caves |
+| `sulfur_brick_stairs` | 3 | sulfur_caves |
+| `sulfur_brick_wall` | 3 | sulfur_caves |
+| `sulfur_bricks` | 3 | sulfur_caves |
+| `sulfur_cube_bucket` | 3 | sulfur_caves |
+| `sulfur_slab` | 3 | sulfur_caves |
+| `sulfur_spike` | 3 | sulfur_caves |
+| `sulfur_stairs` | 3 | sulfur_caves |
+| `sulfur_wall` | 3 | sulfur_caves |
 | `sunflower` | 1 | flower_meadow |
 | `sweet_berries` | 1 | spruce_taiga |
 | `tadpole_bucket` | 2 | mangrove_swamp |
@@ -670,7 +664,7 @@ None.
 | `torchflower` | 2 | ocean_ruins |
 | `torchflower_seeds` | 2 | ocean_ruins |
 | `totem_of_undying` | 3 | woodland_mansion |
-| `tropical_fish_bucket` | 2 | warm_ocean |
+| `tropical_fish_bucket` | 2 | mangrove_swamp |
 | `tube_coral` | 2 | warm_ocean |
 | `tube_coral_block` | 2 | warm_ocean |
 | `tube_coral_fan` | 2 | warm_ocean |

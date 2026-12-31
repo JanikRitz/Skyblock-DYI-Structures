@@ -23,8 +23,8 @@ first provides it.
 | --- | --- | --- | --- |
 | 0 | Starter island | 477 | 477 |
 | 1 | Early Overworld | 253 | 363 |
-| 2 | Developed Overworld | 160 | 391 |
-| 3 | Advanced Overworld | 82 | 119 |
+| 2 | Developed Overworld | 155 | 344 |
+| 3 | Advanced Overworld | 87 | 166 |
 | 4 | Nether | 122 | 147 |
 | 5 | End | 32 | 37 |
 
@@ -51,7 +51,6 @@ flowchart LR
     trail["Trail Ruins"]
   end
   subgraph T2["Tier 2: Developed Overworld"]
-    dripstone["Dripstone Cave"]
     depths["Mineshaft Depths"]
     trials["Trial Chambers"]
     professions["Village Professions"]
@@ -59,6 +58,7 @@ flowchart LR
   subgraph T3["Tier 3: Advanced Overworld"]
     deepdark["Deep Dark"]
     pale["Pale Garden"]
+    dripstone["Dripstone Cave"]
     portal["Ruined Portal"]
   end
   subgraph T4["Tier 4: Nether"]
@@ -72,18 +72,19 @@ flowchart LR
     theend["The End"]
     endcity["End City"]
   end
-  starter --> pasture & beach & mineshaft
+  camp --> pasture & beach & mineshaft
   pasture & beach --> village
-  mineshaft --> trail & dripstone & depths & portal
+  mineshaft --> trail & depths
   village & mineshaft --> professions
-  dripstone & depths --> trials
+  depths --> trials
   trials --> deepdark
   professions --> pale
-  dripstone -. "renewable lava for obsidian" .-> portal
+  deepdark & pale & trail --> dripstone
+  dripstone --> portal
   portal --> wastes
   wastes --> blaze & crossroads
   blaze & crossroads --> bastion
-  blaze --> stronghold
+  bastion --> stronghold
   stronghold --> theend --> endcity
 ```
 
@@ -91,13 +92,19 @@ flowchart LR
 
 | Unlock | Build | Gives |
 | --- | --- | --- |
-| [[research/structures/abandoned-camp]] Starter Island | Pre-placed: dirt, grass, oak tree, wool-stair tent, campfire, chest with one lava bucket and one ice block | Oak, dirt; zombies, skeletons, spiders and creepers at night |
-| [[research/structures/abandoned-camp]] Abandoned Camp | Upgrade the 5x5 campsite: cobblestone cross below the fire, solid floor, chest, crafting table, furnace and red cushion | Restocking camp chest supplies; pumpkin, carrot and potato starts |
+| [[research/structures/abandoned-camp]] Starter Island | Pre-placed: dirt, grass, oak tree, wool-stair tent, extinguished campfire, empty chest | Oak, dirt; zombies, skeletons, spiders and creepers at night |
+| [[research/structures/abandoned-camp]] Abandoned Camp | Replace the extinguished campfire and place a crafting table; no cobblestone needed | One lava bucket and one ice block in the chest; restocking camp supplies; planned pumpkin, carrot and potato starts |
 
-Classic Skyblock loops come first: a cobblestone generator from the single lava bucket, an
-infinite water pool from the single ice block, oak farming, iron nuggets from zombies, and
-fishing (books, leather, name tags, saddles, nautilus shells). Copper arrives through
-vanilla drowned conversion.
+Breaking the original campfire normally yields charcoal for its replacement; the island
+also needs enough wood for that replacement and the crafting table. After restoration,
+classic Skyblock loops include a cobblestone generator, oak farming, iron nuggets from
+zombies, and fishing. Copper arrives through vanilla drowned conversion. An infinite
+water pool needs a second water source in addition to the one ice block; rain-filled
+cauldrons are a proposed route that needs in-game validation.
+
+The current camp prototype still uses the older build requirements and provides ice and
+lava before restoration. The revised opening and safe one-time reward delivery are not
+implemented yet.
 
 ### Tier 1 - Early Overworld
 
@@ -113,8 +120,7 @@ vanilla drowned conversion.
 
 | Unlock | Build | Gives |
 | --- | --- | --- |
-| [[research/structures/dripstone-cave]] Dripstone Cave | Stone cave, water pools, coal block anchor | Dripstone, tuff, copper ore, drowned; **renewable lava**, so obsidian |
-| [[research/structures/mineshaft]] Mineshaft Depths | Lower corridor with rails, chest minecart, lodestone | Gold, redstone and lapis ore; cobwebs; cave spider trial spawner and a mineshaft-loot vault (**first diamonds**) |
+| [[research/structures/mineshaft]] Mineshaft Depths | Lower corridor with rails, chest minecart, lodestone | Tuff, gold, redstone and lapis ore; cobwebs; cave spider trial spawner and a mineshaft-loot vault (**first diamonds**) |
 | [[research/structures/trial-chambers]] Trial Chambers | Tuff bricks, copper, trial key | Trial spawners (breeze and others), vaults, trial chamber sherds |
 | [[research/structures/village-variants]] Village Professions | Five houses with all job sites | Remaining professions except cleric, iron golems, cats, village chests |
 
@@ -124,7 +130,14 @@ vanilla drowned conversion.
 | --- | --- | --- |
 | [[research/structures/deep-dark]] Deep Dark | Stone and tuff cave at the island bottom, lodestone, a diamond | Deepslate, all deepslate ores, diamond and emerald ore, sculk family |
 | [[research/structures/pale-garden]] Pale Garden | 2x2 oak, cobblestone walls, stone-brick paths, lanterns | Pale oak, pale moss, eyeblossoms, creaking heart and resin |
+| [[research/structures/dripstone-cave]] Dripstone Cave | Stone cave, water pools, coal block anchor; follows Deep Dark, Pale Garden and Trail Ruins | Dripstone, tuff, copper ore, drowned; **renewable lava** and the Nether gate |
 | [[research/structures/ruined-portal]] Ruined Portal | Obsidian frame, stone bricks, iron bars, flint and steel | Nether access; netherrack, magma, crying obsidian, ruined portal chest |
+
+The tuff route through Mineshaft Depths and the removal of Deep Dark's pointed-dripstone
+requirement are decided; both still need datapack implementation.
+
+Nether travel must be blocked before the Dripstone Cave even if another source provides
+obsidian. The mechanism for enforcing this is not yet designed or implemented.
 
 ### Tier 4 - Nether
 
@@ -139,7 +152,7 @@ vanilla drowned conversion.
 
 | Unlock | Build | Gives |
 | --- | --- | --- |
-| [[research/structures/stronghold]] Stronghold | Stone-brick portal room, iron bars, lava, 12 gold blocks, ender eyes | Gold blocks convert to End portal frames; silverfish spawner |
+| [[research/structures/stronghold]] Stronghold | Stone-brick portal room, iron bars, lava, 12 gold blocks, ender eyes and a Bastion-sourced activation anchor (exact design TBD) | After the Bastion, gold blocks convert to End portal frames; silverfish spawner |
 | [[research/structures/the-end]] The End | Combat gear | Ender Dragon, end stone, dragon egg, dragon breath, gateways |
 | [[research/structures/end-city]] End City | Ender pearls and a pickaxe; End cities still generate | Elytra, shulkers, purpur, end rods, chorus, dragon heads |
 
@@ -161,14 +174,12 @@ types, building blocks, and alternative or exclusive sources.
 | 2 | [[research/structures/bamboo-jungle]] Bamboo Jungle | Jungle | Bamboo shoots |
 | 2 | [[research/structures/cherry-grove]] Cherry Grove | Flower Meadow | Cherry wood, pink petals |
 | 2 | [[research/structures/mangrove-swamp]] Mangrove Swamp | Beach, mud | Mangrove, frogs, lily pads, bogged |
-| 2 | [[research/structures/lush-caves]] Lush Caves | Dripstone Cave | Moss, azalea, dripleaf, glow berries, axolotls |
 | 2 | [[research/structures/desert]] Desert | Beach | Cactus, dry grass, camels, husks, parched |
 | 2 | [[research/structures/badlands]] Badlands | Desert | Red sand, natural terracotta colours |
 | 2 | [[research/structures/snowy-tundra]] Snowy Tundra | none | **Renewable ice**, snow, powder snow, goats, strays |
 | 2 | [[research/structures/warm-ocean]] Warm Ocean | Beach | Coral, sea pickles, tropical fish, nautilus |
 | 2 | [[research/structures/deep-ocean]] Deep Ocean | Beach, packed ice | Packed and blue ice, dolphins |
 | 2 | [[research/structures/monster-room]] Monster Room | Mineshaft | Dungeon loot, mob spawner |
-| 2 | [[research/structures/amethyst-geode]] Amethyst Geode | Dripstone Cave | **Calcite**, amethyst, smooth basalt |
 | 2 | [[research/structures/jungle-temple]] Jungle Temple | Jungle | Temple vault loot |
 | 2 | [[research/structures/swamp-hut]] Swamp Hut | Village | Witches, black cats, slimes |
 | 2 | [[research/structures/desert-well]] Desert Well | Desert | Desert well archaeology, parched spawner |
@@ -176,8 +187,10 @@ types, building blocks, and alternative or exclusive sources.
 | 2 | [[research/structures/shipwreck]] Shipwreck | Beach | Shipwreck loot, experience bottles, treasure maps |
 | 2 | [[research/structures/buried-treasure]] Buried Treasure | Shipwreck map | **Heart of the sea**, so the conduit |
 | 2 | [[research/structures/igloo]] Igloo | Snowy Tundra | Zombie villager to cure, igloo chest |
-| 2 | [[research/structures/sulfur-caves]] Sulfur Caves | Dripstone Cave | **Sulfur and cinnabar** families, sulfur cubes |
 | 2 | [[research/structures/abandoned-camp]] Camp Hidden Cache | Abandoned Camp | Secret camp chest loot |
+| 3 | [[research/structures/lush-caves]] Lush Caves | Dripstone Cave | Moss, azalea, dripleaf, glow berries, axolotls |
+| 3 | [[research/structures/amethyst-geode]] Amethyst Geode | Dripstone Cave | **Calcite**, amethyst, smooth basalt |
+| 3 | [[research/structures/sulfur-caves]] Sulfur Caves | Dripstone Cave | **Sulfur and cinnabar** families, sulfur cubes |
 | 3 | [[research/structures/trial-chambers]] Ominous Trials | Trial Chambers, Deep Dark | **Heavy core** (mace), ominous vault |
 | 3 | [[research/structures/ancient-city]] Ancient City | Deep Dark | **Echo shards**, Swift Sneak, warden |
 | 3 | [[research/structures/desert-pyramid]] Desert Pyramid | Desert Well | Pyramid chests and archaeology |
@@ -208,15 +221,15 @@ Two optional unlocks act as hubs for other optional routes:
 | Resource | Main-line source (tier) | Other sources |
 | --- | --- | --- |
 | Iron | Zombie nuggets (0), mineshaft ore (1) | Most structure vaults |
-| Copper | Drowned conversion (0), dripstone cave ore (2) | Oceans, shipwreck |
+| Copper | Drowned conversion (0), dripstone cave ore (3) | Oceans, shipwreck |
 | Gold | Smelted golden armour from zombies and skeletons (0), mineshaft depths ore (2) | Village chests, Nether gold ore, bastion |
 | Coal | Camp loot (0), mineshaft ore (1) | Many chests |
 | Redstone, glowstone dust | Witch from villager lightning conversion (1), depths ore (2) | Swamp hut, Nether wastes |
 | Lapis | Mineshaft depths (2) | Shipwreck, cleric |
 | Diamond | Mineshaft depths vault and ore (2) | Trial chambers, deep dark ore, many chests |
 | Emerald | Village trades (1) | Deep dark ore, chests |
-| Lava | One starter bucket (0, generator only); dripstone cauldrons (2) | none |
-| Obsidian | Village weaponsmith chest, renewable lava (2) | Ruined portal, bastion |
+| Lava | One camp reward bucket (0, generator only); dripstone cauldrons (3) | none |
+| Obsidian | Village weaponsmith chest (2), renewable lava (3) | Ruined portal, bastion |
 | Sand, gravel, clay | Beach conversion (1) | Desert pyramid |
 | Ender pearl | Trial chamber vault (2), endermen (4) | Bartering, cleric |
 | Blaze rod | Blaze spawner (4) | none |
@@ -224,7 +237,7 @@ Two optional unlocks act as hubs for other optional routes:
 | Netherite | Bastion vault scrap and debris (4) | Bastion treasure debris conversion |
 | Nether star | Wither from crossroads skulls (4) | none |
 | Deepslate | Deep dark (3) | none |
-| Tuff | Dripstone cave (2) | Trial chambers |
+| Tuff | Mineshaft depths (2), dripstone cave (3) | Trial chambers |
 | Elytra, shulker shell | End city (5) | none |
 | End stone | The End (5) | End highlands conversion |
 
@@ -238,8 +251,12 @@ These follow from the definitions and need implementation tasks:
 - **Trades:** remove the master mason quartz block and pillar trades
   (`remove_trades` in `10-overworld-biomes.toml`); keep cleric locked until the village
   temple; restrict the first village to four professions.
-- **Starter one-offs:** the lava bucket and ice block are single copies. Lava becomes
-  renewable at the dripstone cave and ice at the snowy tundra.
+- **Starter one-offs:** an initially empty camp chest awards one lava bucket and one ice
+  block after restoration, without duplication or loss. Lava becomes renewable at the
+  dripstone cave and ice at the snowy tundra.
+- **Dimension gates:** prevent Nether travel before Dripstone Cave completion, including
+  ordinary portals made with alternative obsidian; require a Bastion-sourced anchor for
+  Stronghold activation and End frame creation. Neither gate is implemented yet.
 - **Spawners and vaults:** custom trial spawners (cave spider, parched, silverfish, wither
   skeleton) and vaults that reuse vanilla chest loot tables are used throughout; this
   depends on the trial spawner and vault experiment in `TASKS.md`.
@@ -260,13 +277,15 @@ The tool answers "can this item be obtained by tier N", not "is it practical":
   chest loot is otherwise one-off in vanilla.
 - Gating attribution in the report picks the last-completed unlock in the first derivation
   found; an item can have several equally valid routes.
+- The campfire is modeled as an available starter block, not as the physical sequence of
+  breaking the extinguished original and crafting a replacement. The Bastion-to-Stronghold
+  dependency represents the intended anchor gate; the anchor's material is not yet modeled.
 
 ## Open Questions
 
-- Is glowstone and redstone at tier 1, through villager-to-witch lightning conversion, too
-  early? Removing it would push redstone to the mineshaft depths.
-- Tier 0 includes copper from drowned conversion and music discs from creepers; both are
-  vanilla but may feel early.
-- Should Fortress Crossroads stay on the main line? Only the Blaze Spawner is required for
-  End access; the crossroads is main because the bastion and the wither depend on it.
+- Tier-0 drowned copper and tier-1 redstone and glowstone via villager-to-witch conversion
+  are accepted as niche early routes.
+- Fortress Crossroads and Bastion remain main-line; the Bastion gates Stronghold activation.
+- What Bastion-sourced material forms the Stronghold anchor, and how is the Nether gate
+  enforced for ordinary portals?
 - Ice is renewable only through the optional snowy tundra. The main line does not need it.

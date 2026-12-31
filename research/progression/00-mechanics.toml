@@ -4,8 +4,9 @@
 # ============================================================================ unlocks
 
 # The island is placed by skstru_world:place_island (structure skyblock_tent): dirt, grass, one
-# oak tree, a white wool stair tent on oak fences, a campfire, a red cushion and a chest with one
-# lava bucket and one ice block. The whole Overworld is a fixed `plains` biome
+# oak tree, a white wool stair tent on oak fences, an extinguished campfire, a red cushion and
+# an initially empty chest. Camp restoration awards one lava bucket and one ice block in the
+# chest. The whole Overworld is a fixed `plains` biome
 # (dimension/overworld.json), so natural spawning follows plains.json. Night spawns on the main
 # line are deliberately limited to the four "classic" Overworld monsters: zombie (rotten flesh,
 # 10% iron nugget, rare carrot/potato), skeleton (bones -> bone meal, arrows), spider (string)
@@ -19,19 +20,14 @@ tier = 0
 route = "main"
 note = "research/structures/abandoned-camp"
 method = "structure"
-summary = "Pre-placed dirt island with an oak tree, a ruined wool tent, a campfire and a chest (lava bucket, ice); zombies, skeletons, spiders and creepers spawn at night."
+summary = "Pre-placed dirt island with an oak tree, a ruined wool tent, an extinguished campfire and an empty chest; zombies, skeletons, spiders and creepers spawn at night."
 build = []
 gives = ["dirt", "grass_block", "oak_log", "oak_leaves", "white_wool_stairs", "oak_fence", "campfire", "chest", "red_cushion"]
-# Single copies: they can seed a generator or an infinite water pool, but are not renewable.
-once = ["lava_bucket", "ice"]
 mobs = ["zombie", "skeleton", "spider", "creeper"]
 
-# First mandatory milestone. The island tent is a broken vanilla 26.3 abandoned camp; the player
-# completes the campsite in front of it as in the vanilla `campsite_default_*` pieces: relit
-# campfire standing on the center of a 5x5 upgraded campsite: a cobblestone cross directly below,
-# a solid dirt/grass/cobblestone/mossy-cobblestone 5x5 floor, and chest, crafting table, furnace
-# and red cushion within the upper 5x5 area. Validation activates the camp once and restocks the
-# chest on a cooldown. The overgrown crop patch yields pumpkin, carrot and potato starts.
+# First mandatory milestone: replace the extinguished campfire and place a crafting table.
+# Breaking the original campfire gives charcoal for a replacement without cobblestone. Activation
+# awards one lava bucket and one ice block in the chest, then restocks starter supplies over time.
 [[unlock]]
 id = "abandoned_camp"
 name = "Abandoned Camp restoration"
@@ -40,9 +36,10 @@ route = "main"
 note = "research/structures/abandoned-camp"
 after = ["starter_island"]
 method = "structure"
-summary = "Upgrade the campsite around the island campfire with a cobblestone-cross base, solid 5x5 floor, chest, crafting table, furnace and red cushion; the chest then restocks slowly."
-build = ["white_wool_stairs", "oak_fence", "campfire", "dirt|grass_block|cobblestone|mossy_cobblestone", "crafting_table", "furnace", "chest", "#cushions"]
+summary = "Replace the extinguished campfire and place a crafting table; the camp chest awards one lava bucket and one ice block, then restocks starter supplies."
+build = ["campfire", "crafting_table"]
 gives = ["pumpkin_seeds", "carrot", "potato"]
+once = ["lava_bucket", "ice"]
 loot = ["barrels/abandoned_camp_barrel", "chests/abandoned_camp_common_chest"]
 
 # Vanilla camps rarely hide an oxidized copper chest under the camp with better loot. Here the

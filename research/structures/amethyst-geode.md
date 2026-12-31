@@ -8,7 +8,7 @@ Optional resource milestone.
 
 ## Build and Activation
 
-Tier 2 optional, after the Dripstone Cave. A hollow three-layer sphere: `smooth_stone`
+Tier 3 optional, after the Dripstone Cave. A hollow three-layer sphere: `smooth_stone`
 outside, `stone` in the middle and a `glass` lining, sitting on `tuff`. Activation turns
 the layers into smooth basalt, calcite and amethyst blocks, with a few budding amethyst
 blocks that keep growing buds and clusters.

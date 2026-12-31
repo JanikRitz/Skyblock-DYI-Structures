@@ -62,17 +62,41 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
     any, is recorded in `research/progression/10-overworld-biomes.toml`.
 
 - [x] Implement the Abandoned Camp restoration module (tier 0 main).
-  - Implemented in e0e1ecb (#1): camp activates once, chest restocks from vanilla camp
-    loot on a cooldown, incomplete camp gives clear feedback.
-  - Acceptance: a completed camp activates once; its chest restocks from the
-    vanilla camp loot on a cooldown; an incomplete camp gives clear feedback.
+  - Original prototype implemented in e0e1ecb (#1); its restoration requirements and
+    starting loot have since been superseded by the design task below.
+  - Acceptance: a completed camp activates once; its chest restocks starter supplies
+    on a cooldown; an incomplete camp gives clear feedback.
+
+- [ ] Revise the camp and starting island to match the new tier-0 design.
+  - Start with an extinguished campfire and an empty chest; require a replacement lit
+    campfire and a crafting table, without cobblestone, a furnace, or a rebuilt floor.
+  - Acceptance: breaking the original campfire yields charcoal for its replacement;
+    activation awards exactly one lava bucket and one ice block in the chest without
+    deleting existing contents, even if the chest is missing or full initially.
+    Repeated activation and `/reload` cannot duplicate the reward. A clean-world
+    player can then make a cobblestone generator and continue the existing supply loop.
 
 - [ ] Implement the Beach module: shore dirt to sand, pond floor to gravel and clay.
   - Acceptance: conversions follow the mineshaft pattern and never touch blocks outside the
     validated pond.
 
 - [ ] Implement the Dripstone Cave module and verify renewable lava from dripstone cauldrons.
-  - Acceptance: the single starter lava bucket is enough to build it; lava refills a cauldron.
+  - Acceptance: it follows the other main Overworld branches; the single starter lava
+    bucket is enough to build it; lava refills a cauldron.
+
+- [ ] Gate Nether travel on completing the Dripstone Cave.
+  - Acceptance: another obsidian source or an ordinary lit portal cannot bypass the
+    gate; the intended portal works after completion. Decide and test the enforcement
+    mechanism, including reload and multiplayer behavior.
+
+- [ ] Design and implement a Bastion-sourced Stronghold activation anchor.
+  - Acceptance: choose and document its block, sourcing and activation rules. Without
+    the Bastion, gold blocks cannot become End portal frames; after its completion,
+    a player can acquire the anchor and activate a valid Stronghold.
+
+- [ ] Update the planned Overworld material routes for the new order.
+  - Acceptance: Mineshaft Depths supplies tuff before Trial Chambers, and Deep Dark
+    does not require pointed dripstone before Dripstone Cave; verify both in-game.
 
 ## Feasibility Gates
 

@@ -9,7 +9,7 @@ Ominous trials are a tier 3 optional extension after the Deep Dark.
 
 ## Build and Activation
 
-Tier 2 main, after the Dripstone Cave and Mineshaft Depths. The player builds a
+Tier 2 main, after the Mineshaft Depths, which supplies tuff. The player builds a
 chamber from `tuff_bricks`, `polished_tuff`, `chiseled_tuff`, `cut_copper`,
 `copper_grate` and a `copper_door`, with `chiseled_tuff_bricks` spawner pedestals and a
 `copper_block` in the reward alcove, and brings a `trial_key` (from the Mineshaft Depths

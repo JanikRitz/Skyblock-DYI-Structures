@@ -4,7 +4,7 @@
 
 ## Progression Role
 
-Optional tier 2 underground seed for moss, azalea, dripleaf, glow berries, spore blossom and
+Optional tier 3 underground seed after the Dripstone Cave for moss, azalea, dripleaf, glow berries, spore blossom and
 axolotls.
 
 ## Build and Activation

@@ -5,7 +5,7 @@
 ## Progression Role
 
 Main-line resource milestone: tier 1 coal and iron, tier 2 Depths module for gold,
-redstone, lapis, cobwebs, cave spiders and the first diamonds.
+redstone, lapis, tuff, cobwebs, cave spiders and the first diamonds.
 
 ## Build and Activation
 
@@ -16,7 +16,8 @@ Two modules share the lodestone anchor and stone shell.
   layout. Shell stone slowly converts to coal ore (70%) and iron ore (30%).
 - **Mineshaft Depths (tier 2, main, proposed):** a lower corridor of the same module
   extended with `oak_planks` supports, `rail`, `torch` and a `chest_minecart`. Deep
-  shell stone converts to gold, redstone and lapis ore. A cave spider trial spawner
+  shell stone converts to tuff and gold, redstone and lapis ore. Tuff makes Trial
+  Chambers buildable before the tier-3 Dripstone Cave. A cave spider trial spawner
   (vanilla `trial_chamber/small_melee/cave_spider` config) wakes in the corridor and
   cobwebs regrow around it; the chest minecart acts as a vault.
 
@@ -25,7 +26,7 @@ Two modules share the lodestone anchor and stone shell.
 - Tier 1: coal ore and iron ore (raw iron, coal) only. The vanilla
   `chests/abandoned_mineshaft` table is deliberately *not* used here because it contains
   diamonds and enchanted golden apples.
-- Tier 2 depths: gold ore, redstone ore, lapis ore and cobwebs; cave spiders; the cave
+- Tier 2 depths: gold ore, redstone ore, lapis ore, tuff and cobwebs; cave spiders; the cave
   spider spawner ejects `spawners/trial_chamber/key` trial keys and consumables, and the
   keys open the minecart vault with `chests/abandoned_mineshaft` loot (rails, name tags,
   first diamonds, golden and enchanted golden apples, the Bounce disc).

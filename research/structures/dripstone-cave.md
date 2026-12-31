@@ -4,11 +4,12 @@
 
 ## Progression Role
 
-Overworld resource milestone associated with renewable lava and obsidian production.
+Final main Overworld resource milestone, at tier 3, associated with renewable lava and
+obsidian production. It gates Nether access.
 
 ## Build and Activation
 
-Tier 2 main, after the Mineshaft. A tall `stone`/`cobblestone` cave with small water
+Tier 3 main, after Deep Dark, Pale Garden and Trail Ruins. A tall `stone`/`cobblestone` cave with small water
 pools (`water_bucket`, `lava_bucket` for the lava drip) around a `coal_block` anchor.
 Activation converts ceiling stone to dripstone blocks with pointed dripstone, some wall
 stone to copper ore (vanilla dripstone caves have larger copper blobs) and the floor to
@@ -32,5 +33,7 @@ obsidian (process `dripstone_lava`). Unlocks [[research/structures/sulfur-caves]
 ## Open Questions
 
 - Coal block or iron block anchor? The proposal uses the coal block.
-- Is tuff on the cave floor acceptable, or should tuff move to a deeper module?
+- Should the cave still provide tuff in addition to the earlier Mineshaft Depths route?
 - What is the activation and cooldown behavior?
+- How will the datapack prevent Nether travel before this unlock, even with obsidian
+  obtained from another source?

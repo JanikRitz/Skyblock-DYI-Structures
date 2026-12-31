@@ -11,7 +11,7 @@ ominous extension of the [[research/structures/trial-chambers]].
 ## Build and Activation
 
 After the Trial Chambers. The player builds a large, dark cave of `stone`, `tuff` and
-`cobblestone` with pointed dripstone at the bottom of the island around a `lodestone`
+`cobblestone` at the bottom of the island around a `lodestone`
 anchor, and spends a `diamond` (from the trial chamber vaults) to activate it. The floor
 converts to deepslate, ore pockets become deepslate ores, and a sculk catalyst forms at
 the anchor and spreads sculk when mobs die nearby.

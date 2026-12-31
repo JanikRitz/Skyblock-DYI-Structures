@@ -70,10 +70,14 @@ The starting island should remain close to the original Skyblock experience:
 - Small dirt island
 - Oak tree and renewable early-game wood path
 - Grass and basic crops
-- Water supplied by an ice block
-- Lava supplied by a bucket
-- Basic stone generation
-- Abandoned Camp is the starting island's first restoration milestone
+- An extinguished campfire and an initially empty camp chest
+- Abandoned Camp restoration as the first mandatory milestone: replace the campfire
+  and place a crafting table
+- One ice block and one lava bucket awarded in the camp chest after restoration,
+  enabling water and basic stone generation
+
+The existing camp prototype still has the older cobblestone-floor requirements and
+starts with the ice and lava. Updating it to this design is pending.
 
 The starting island should not assume natural access to every hostile mob. The first
 controlled mob source and the point at which natural spawning becomes available remain
@@ -92,10 +96,21 @@ from earlier main-line content. Rates and runtime behaviour still need in-game v
 | --- | --- | --- |
 | 0 - Starter island | Starter Island, Abandoned Camp restoration | - |
 | 1 - Early Overworld | Pasture, Beach, Village (4 professions), Mineshaft, Trail Ruins | Birch, Spruce, Savanna, Dappled Forest, Flower Meadow, Mushroom Island |
-| 2 - Developed Overworld | Dripstone Cave (renewable lava), Mineshaft Depths (first diamonds), Trial Chambers, Village Professions | Dark Forest, Jungle, Bamboo, Cherry, Mangrove, Lush Caves, Desert, Badlands, Snowy Tundra, Warm and Deep Ocean, Monster Room, Geode, Jungle Temple, Swamp Hut, Desert Well, Ocean Ruins, Shipwreck, Buried Treasure, Igloo, Sulfur Caves, Camp Cache |
-| 3 - Advanced Overworld | Deep Dark, Pale Garden, Ruined Portal (Nether access) | Ominous Trials, Ancient City, Desert Pyramid, Pillager Outpost, Woodland Mansion, Ocean Monument |
+| 2 - Developed Overworld | Mineshaft Depths (tuff and first diamonds), Trial Chambers, Village Professions | Dark Forest, Jungle, Bamboo, Cherry, Mangrove, Desert, Badlands, Snowy Tundra, Warm and Deep Ocean, Monster Room, Jungle Temple, Swamp Hut, Desert Well, Ocean Ruins, Shipwreck, Buried Treasure, Igloo, Camp Cache |
+| 3 - Advanced Overworld | Deep Dark, Pale Garden, Dripstone Cave (renewable lava; final Overworld resource milestone), Ruined Portal (Nether access) | Lush Caves, Geode, Sulfur Caves, Ominous Trials, Ancient City, Desert Pyramid, Pillager Outpost, Woodland Mansion, Ocean Monument |
 | 4 - Nether | Nether Wastes, Blaze Spawner, Fortress Crossroads, Bastion | Crimson, Warped, Soul Sand Valley, Basalt Deltas, Bastion Treasure, Village Temple |
 | 5 - End | Stronghold, The End, End City | Stronghold Library, Stronghold Prison, End Highlands |
+
+The Dripstone Cave follows the other main Overworld branches; the Nether is inaccessible
+until it is completed, even if a player finds another source of obsidian. The Bastion
+must provide the means to build the Stronghold activation anchor before its gold
+blocks can become End portal frames. The precise anchor and the in-game enforcement
+mechanisms still need design and testing.
+
+**Decided:** Mineshaft Depths supplies tuff for the Trial Chambers, and Deep Dark
+comes before Dripstone Cave without requiring pointed dripstone. Deep Dark remains
+in tier 3. These changes are recorded in the progression model but are not yet
+implemented in the datapack.
 
 Change the progression by editing the definitions and re-running the tool, then update
 `research/ItemProgression.md` and the affected structure notes.
@@ -185,12 +200,12 @@ confirmed progression decisions in this plan and implementation work in `TASKS.m
 ## Open Questions
 
 1. What exact structure should be the first mandatory post-island milestone?
-   *Decided:* the Abandoned Camp at Tier 0 is the first mandatory milestone.
-   Restoring the camp teaches the shared structure loop: upgrade the campsite around the campfire,
-   activate once, and receive a slow starter supply loop.
+   *Decided:* replace the extinguished campfire and place a crafting table to restore
+   the Abandoned Camp. The chest awards the one-off lava bucket and ice block.
 2. Which structures are mandatory for reaching the Nether, and which are optional?
-   *Proposed:* Mineshaft and Dripstone Cave (renewable lava for obsidian), then the
-   Ruined Portal; see `research/ItemProgression.md`.
+   *Decided:* the Dripstone Cave is the final main Overworld resource milestone and
+   gates Nether access; its prerequisites include the other main Overworld branches.
+   The Ruined Portal is the intended entry route; see `research/ItemProgression.md`.
 3. How large should each biome region be, and how should overlapping regions work?
 4. Can the target version's datapack features reliably identify and modify local biomes?
 5. What structure validation approach is practical: block templates, key block checks,
@@ -198,11 +213,18 @@ confirmed progression decisions in this plan and implementation work in `TASKS.m
 6. Should the world keep the normal day/night cycle and difficulty settings?
 7. Should the datapack support multiplayer from the beginning?
 8. How should the starting Abandoned Camp contribute to early progression?
-   *Decided:* restoring the camp unlocks it once and restocks the starter chest with small
-   amounts of sticks, apples and oak saplings; see [[research/structures/abandoned-camp]].
+   *Decided:* restoration unlocks the one-off ice and lava, then restocks the starter
+   chest with small amounts of sticks, apples and oak saplings; see
+   [[research/structures/abandoned-camp]].
 9. Which Trial Key custom-data features are possible without resource-pack assets?
 10. Which resources should be renewable through structures, vaults, trades, mob drops,
     or a combination of sources?
+11. What Bastion-sourced anchor should activate the Stronghold, and how should portal
+    travel be blocked until the Dripstone Cave is complete?
+
+Tier-0 drowned copper and tier-1 redstone and glowstone from villager-to-witch conversion
+are accepted as rare or specialist routes. Fortress Crossroads and the Bastion stay on
+the main line, with the Bastion gating Stronghold activation.
 
 ## References & Research
 - [Minecraft Wiki - Structures](https://minecraft.wiki/w/Structure)

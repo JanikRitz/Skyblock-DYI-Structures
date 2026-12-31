@@ -4,7 +4,7 @@
 
 ## Progression Role
 
-Tier 2 optional cave biome milestone. In vanilla 26.x, sulfur caves are an Overworld cave
+Tier 3 optional cave biome milestone. In vanilla 26.x, sulfur caves are an Overworld cave
 biome (same depth as lush and dripstone caves, often under flat land near swamps and
 deserts) made of layered sulfur and cinnabar, with sulfur pools (potent sulfur under
 acid-green water, nausea gas) and sulfur spikes. Sulfur cubes and cave spiders spawn

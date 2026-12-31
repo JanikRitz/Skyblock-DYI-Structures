@@ -1,11 +1,12 @@
 # Abandoned Camp
 
-**Status:** Implemented as a small first activation prototype (progression definitions in `research/progression/00-mechanics.toml`)
+**Status:** An older activation prototype is implemented; the revised starting design
+below is not yet implemented (definitions in `research/progression/00-mechanics.toml`).
 
 ## Progression Role
 
 The starting island is a broken vanilla 26.3 abandoned camp: the white wool stair tent on oak
-fences, a campfire, a chest (lava bucket, ice) and a red cushion next to a small oak tree.
+fences, an extinguished campfire, an empty chest and a red cushion next to a small oak tree.
 Restoring the camp is the first mandatory milestone (tier 0, main line). A hidden copper cache
 under the camp is an optional tier-2 extension.
 
@@ -15,7 +16,23 @@ slimes (in slime chunks), witches, endermen, zombie villagers, zombie-horse ride
 plains animals, bats and glow squid. These should be removed from `plains.json` and come from
 later biome, structure or End unlocks such as `pasture`.
 
-## Build and Activation
+## Planned Build and Activation
+
+- Break the extinguished campfire to recover charcoal, craft and place a replacement lit
+  campfire at the campsite, and place a crafting table. No cobblestone, furnace, upgraded
+  floor, or other restoration materials are required.
+- The first successful restoration awards one lava bucket and one ice block in the camp
+  chest. The chest starts empty, so the player cannot access either item beforehand.
+- The award must be delivered exactly once without overwriting existing chest contents,
+  even when the chest is missing or full at activation or the world is reloaded.
+- The restored camp continues to restock small amounts of sticks, apples and oak saplings.
+  The intended timing and full vanilla camp loot remain subject to testing.
+
+The original campfire yields two charcoal when broken normally. The replacement needs
+three logs, three sticks, and one charcoal; the crafting table also needs planks. The
+starting island must provide enough wood or a reliable sapling before it is exhausted.
+
+## Current Prototype
 
 The current in-game prototype uses the campfire itself as the anchor:
 
@@ -44,22 +61,13 @@ gravel, and sometimes a small farmland patch with carrots, potatoes or pumpkins.
 use about 40-55 white wool stairs, 8 biome fences, straw beds, barrels, a crafting table and
 sometimes a cauldron.
 
-Restoration requirements, close to that palette:
-
-- Keep the tent intact: white wool stairs on oak fences.
-- Save three logs to craft a replacement campfire and place it lit, after the other work.
-- Place the cobblestone cross below and under the campfire.
-- Upgrade the 5x5 floor and place the crafting table and furnace; add a single chest for supplies.
-- Lay a dirt path with a shovel.
-- Hoe a small farmland patch and plant wheat seeds.
-
-Validation checks the footprint around the campfire anchor. The restored camp chest restocks
-small starter supplies every five real-time minutes. This prototype does not yet restock the
-full vanilla camp barrel and common-chest tables.
+The existing prototype checks the footprint around the campfire anchor and starts with lava
+and ice already in the chest. It does not yet implement the planned requirements or reward,
+and does not restock the full vanilla camp barrel and common-chest tables.
 
 ## Rewards and Unlocks
 
-- **Restored camp (tier 0, main):** the chest restocks small amounts of sticks, apples and oak
+- **Restored camp (tier 0, main):** one lava bucket and one ice block, then the chest restocks small amounts of sticks, apples and oak
   saplings on a cooldown. The eventual full implementation will also use the vanilla
   `barrels/abandoned_camp_barrel` and `chests/abandoned_camp_common_chest` tables. The overgrown
   crop patch also yields pumpkin seeds, carrots and potatoes, which are the island's basic crops.
@@ -71,7 +79,7 @@ full vanilla camp barrel and common-chest tables.
 
 The other tier-0 basics are universal processes, not camp rewards:
 
-- Water from the ice, or from rain filling a cauldron.
+- Water from the awarded ice, or from rain filling a cauldron.
 - Cobblestone, stone and obsidian generators.
 - Oak trees, plus bee nests when saplings grow near flowers.
 - Bone meal flowers and grass.
@@ -92,4 +100,6 @@ The other tier-0 basics are universal processes, not camp rewards:
   is currently empty, so bone meal would only grow grass. Is that intended?
 - Copper reaches tier 0 through drowned and smelted camp copper gear. That puts lightning rods,
   charged-creeper heads and copper golems very early. Is this acceptable?
-- The exact footprint for validation: a fixed 9x9 campsite template, or key-block checks only?
+- How close to the original campsite must the replacement campfire and crafting table be?
+- How should the one-off reward be safely delivered if the chest is full or missing?
+- Can a clean-world player reliably obtain a second water source for an infinite pool?
