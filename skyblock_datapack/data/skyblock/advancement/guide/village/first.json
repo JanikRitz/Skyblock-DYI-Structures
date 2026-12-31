@@ -1,0 +1,18 @@
+{
+  "parent": "skyblock:guide/village/plans",
+  "display": {
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": "Good Neighbours",
+    "description": "Finish the house, farm plot and meeting place, then hang the door.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

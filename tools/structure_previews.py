@@ -1,4 +1,4 @@
-"""Generate camp and mineshaft blueprints from the existing datapack."""
+"""Generate camp, mineshaft and village blueprints from the existing datapack."""
 
 from collections import Counter
 import gzip
@@ -9,6 +9,7 @@ import re
 import struct
 
 from preview_geometry import cuboid, project
+import village_datapack as village
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +30,17 @@ LABELS = {
     "crafting_table": ("T", "Crafting table", "#a97846"),
     "stone": ("S", "Stone", "#a9aaa5"),
     "lodestone": ("A", "Lodestone anchor", "#798490"),
+    "cobblestone": ("S", "Cobblestone", "#a3a39d"),
+    "oak_planks": ("P", "Oak planks", "#c39a63"),
+    "oak_stairs": ("R", "Oak stairs", "#b08350"),
+    "oak_door": ("D", "Oak door, placed last", "#8f6236"),
+    "window": ("W", "Window: glass pane or wooden fence", "#bcd9e0"),
+    "farmland": ("L", "Farmland", "#7a5636"),
+    "water": ("~", "Water source", "#5a9ed0"),
+    "composter": ("K", "Composter", "#94683b"),
+    "bell": ("B", "Bell, placed by the datapack", "#e0b83f"),
+    "white_bed": ("E", "Bed, any colour", "#e6e2dc"),
+    "wall_torch": ("T", "Torch or lantern", "#f0b04a"),
 }
 CHECK_LINE = re.compile(
     r"^\$?execute unless block \^(-?\d+) \^(-?\d+) \^(-?\d+) "
@@ -191,6 +203,22 @@ def render_block(pos, blocks):
         base = cuboid(x + .1, y, z + .1, .8, .25, .8, color)
         flame = "#e9963f" if state.get("lit") == "true" else "#77736d"
         return base + cuboid(x + .38, y + .25, z + .38, .24, .38, .24, flame)
+    if name == "oak_stairs":
+        dx, dz, width, depth = {"north": (0, 0, 1, .5), "south": (0, .5, 1, .5),
+                                "west": (0, 0, .5, 1), "east": (.5, 0, .5, 1)}[state["facing"]]
+        return cuboid(x, y, z, 1, .5, 1, color) + cuboid(x + dx, y + .5, z + dz, width, .5, depth, color)
+    if name == "oak_door":
+        return cuboid(x, y, z + .8, 1, 1, .2, color)
+    if name == "window":
+        return cuboid(x + .4, y, z, .2, 1, 1, color) if x in (0, 4) else cuboid(x, y, z + .4, 1, 1, .2, color)
+    if name == "white_bed":
+        return cuboid(x, y, z, 1, .55, 1, color)
+    if name == "wall_torch":
+        return cuboid(x + .42, y + .2, z + .75, .16, .6, .16, color)
+    if name == "bell":
+        return cuboid(x + .25, y, z + .25, .5, .8, .5, color)
+    if name in {"farmland", "water"}:
+        return cuboid(x, y, z, 1, .9, 1, color)
     shape = cuboid(x, y, z, 1, 1, 1, color)
     return f'<g opacity=".65">{shape}</g>' if name == "oak_leaves" else shape
 
@@ -332,10 +360,71 @@ Active shell stone can convert to coal or iron ore.</p></div></div>
     return page("Phase 1: Mineshaft", body)
 
 
+def village_blocks():
+    blocks = {}
+    for pos, (category, block, state) in village.shell().items():
+        blocks[pos] = ("window" if category == "window" else block, state)
+    blocks.update(village.furniture())
+    blocks[village.DOOR] = ("oak_door", "facing=north,half=lower")
+    blocks[(village.DOOR[0], village.DOOR[1] + 1, village.DOOR[2])] = ("oak_door", "facing=north,half=upper")
+    blocks[village.BELL] = ("bell", "")
+    return {pos: (name, dict(part.split("=") for part in state.split(",")) if state else {})
+            for pos, (name, state) in blocks.items()}
+
+
+def village_materials(blocks):
+    counts = Counter(name for name, _ in blocks.values())
+    counts["oak_door"] //= 2
+    counts["white_bed"] //= 2
+    del counts["bell"]
+    return counts
+
+
+def village_layer(blocks, y):
+    header = '<span class="coord">z\\x</span>' + "".join(f'<span class="coord">{x}</span>' for x in range(-1, 6))
+    rows = []
+    for z in range(-1, 9):
+        rows.append(f'<span class="coord">{z}</span>')
+        rows += [cell(*blocks.get((x, y, z), (None, {}))) for x in range(-1, 6)]
+    return f'<div class="grid camp-grid">{header}{"".join(rows)}</div>'
+
+
+def render_village(blocks):
+    counts = village_materials(blocks)
+    names = ("cobblestone", "oak_log", "oak_planks", "oak_stairs", "window", "oak_door", "white_bed", "chest",
+             "wall_torch", "farmland", "water", "composter")
+    materials = "".join(f"<li>{counts[name]} {escape(LABELS[name][1])}</li>" for name in names)
+    layers = "".join(f'<div><h4>y = {y}</h4>{village_layer(blocks, y)}</div>' for y in range(7))
+    inside = lambda pos, name: pos[1] > 3 or (pos[1] > 0 and (pos[2] == 4 or pos[0] == 4) and pos[2] < 5)
+    body = f"""
+<div class="intro"><p><strong>Implemented tier-1 milestone.</strong> The layout below is the source of
+the datapack's block checks. Build everything, then hang the door last.</p>
+<p>Coordinates use x east, z south and y up. The house may face any direction. Only block types
+count: stairs, logs and the door may be turned freely, and other woods work. Not drawn: one solid
+block below the water at (0, -1, 7). Dots are unchecked, except the two blocks behind the door
+(x = 2, z = 2..3), which must be free.</p>
+<p><strong>Legend:</strong> <span class="legend">{legend(names + ("bell",))}</span></p></div>
+<section class="panel"><h2>First village house</h2>
+<div class="overview">{isometric(blocks, "Village house with farm plot and meeting place")}
+<div><h3>Example materials</h3><ul>{materials}</ul></div></div>
+<h3>Cutaway</h3><p>The roof, front and right-hand wall are hidden. The two beds, single chest and light may be
+anywhere inside the house; this arrangement is an example.</p>
+{isometric(blocks, "Cutaway of the village house", inside)}
+<h3>Accepted blocks</h3><ul>
+<li>Floor, walls and solid bases: cobblestone, planks or logs</li>
+<li>Corner posts: any logs</li>
+<li>Roof: wooden stairs, wooden slabs, planks or cobblestone stairs</li>
+<li>Windows: glass panes, glass or wooden fences</li>
+<li>Path and meeting place: cobblestone, gravel, dirt path, stone, stone bricks or planks</li></ul>
+<h3>Exact layers <small>(north at the top)</small></h3><div class="layers">{layers}</div></section>"""
+    return page("Phase 1: First village house", body)
+
+
 def main():
     outputs = {
         OUTPUT / "camp-preview.html": render_camp(camp_template()),
         OUTPUT / "mineshaft-preview.html": render_mineshaft(mineshaft_blocks()),
+        OUTPUT / "village-preview.html": render_village(village_blocks()),
     }
     for path, content in outputs.items():
         path.write_text(content, encoding="utf-8")

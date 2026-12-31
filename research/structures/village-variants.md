@@ -1,6 +1,8 @@
 # Village Variants
 
-**Status:** Candidate biome-seed design (see `research/progression/10-overworld-biomes.toml`)
+**Status:** First village (tier 1) implemented and covered by `python tools\gametest.py`,
+not yet playtested by hand; the full village, temple and other variants are proposed.
+See the [generated blueprint](village-preview.html) for the exact layers and materials.
 
 ## Progression Role
 
@@ -8,19 +10,38 @@ Villages and biome unlocks provide villager variants, trades, and renewable reso
 
 ## Build and Activation
 
-**First villagers (tier 1, main).** Vanilla villages generate with their villagers, while
-curing a zombie villager needs a golden apple and weakness, which comes too late. The player
-therefore builds a plains-style house (cobblestone base, oak frame, glass panes, door, two
-beds), a farm plot with a composter and a meeting point. On validation the datapack places a
-bell and spawns two unemployed villagers whose type follows the local biome region. Only the
-farmer, fisherman, shepherd and fletcher professions are unlocked; a villager that claims a
-locked job site has its profession reset before its first trade. Breeding works as in
-vanilla.
+**First villagers (tier 1, main, implemented).** Vanilla villages generate with their
+villagers, while curing a zombie villager needs a golden apple and weakness, which comes too
+late. The player therefore builds a house the size of the vanilla plains small house
+(cobblestone walls, log corner posts, stair roof), a farm plot with a composter and a
+meeting place. On validation the datapack places a bell and spawns two unemployed villagers
+whose type follows the local biome region. Breeding works as in vanilla.
+
+- **Activation:** finish any animal pasture first, then hang the wooden door last. All four
+  rotations are checked. A door on a mostly finished floor reports missing parts in chat and
+  as particle markers; other doors stay silent.
+- **Flexibility:** only block types count, and other woods are accepted. Two beds, one single
+  chest and a light may stand anywhere inside, but the two blocks behind the door stay free.
+- **Windows:** glass panes or wooden fences. The Beach supplies the sand for glass and is not
+  implemented yet, so the village does not depend on it.
+- **Once per world:** the bell and the plains-house loot. The founding chest needs nine free
+  slots so no loot is lost.
+- **Lost villagers:** if no villager is within 48 blocks, hanging the door of any valid house
+  brings two new ones. Villagers can breed anyway, and losing both must not block the main line.
+- **Professions:** the datapack replaces the `minecraft:acquirable_job_site` tag, so unemployed
+  villagers only look for the composter, barrel, loom and fletching table. Nothing has to be
+  reset, and villagers that already have another profession keep it.
+- **Implementation:** layout and generated checks in `tools/village_datapack.py`, hand-written
+  entry points in `skyblock_datapack/data/skyblock/function/village/`.
+- **Advancements:** House Plans, Good Neighbours (both shared) and Help Wanted (trade with all
+  four professions; personal).
 
 **Full village (tier 2, main).** At least five houses with beds, the bell, and job-site
 workshops (lectern, smithing table, blast furnace, stonecutter, cartography table, cauldron,
 smoker, grindstone). Unlocks armorer, butcher, cartographer, leatherworker, librarian, mason,
-toolsmith and weaponsmith. Iron golems and cats spawn as in vanilla.
+toolsmith and weaponsmith. Iron golems and cats spawn as in vanilla. Tags cannot change
+during play, so this unlock must assign the professions itself: a villager given a profession
+by command looks for that profession's job site (not yet tested).
 
 **Temple (tier 4, optional).** Clerics need a brewing stand (blaze rod), so a temple with a
 brewing stand altar unlocks the cleric after the Nether.
@@ -57,5 +78,4 @@ Variants are cosmetic in vanilla trades but let players collect every villager l
 
 - Should village houses of other biome styles fill their vanilla house chest once (desert,
   savanna, snowy, taiga house loot)?
-- How exactly is profession locking implemented without breaking traded villagers?
 - Which replacement should the mason master quartz trades get?

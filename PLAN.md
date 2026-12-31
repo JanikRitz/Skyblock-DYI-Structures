@@ -94,9 +94,9 @@ the vanilla 26.3 recipes, loot tables, and trades. The current proposal makes al
 in-scope items obtainable, 1125 of them on the main line. Every main unlock can be built
 from earlier main-line content. Rates and runtime behaviour still need in-game validation.
 Generated schematics cover the [camp](research/structures/camp-preview.html),
-[mineshaft](research/structures/mineshaft-preview.html), and
-[pastures](research/structures/pasture-previews.html); the camp restoration and the
-pastures are implemented.
+[mineshaft](research/structures/mineshaft-preview.html),
+[pastures](research/structures/pasture-previews.html) and
+[first village](research/structures/village-preview.html); all four are implemented.
 
 | Tier | Main line | Optional routes |
 | --- | --- | --- |
@@ -128,6 +128,8 @@ The island's starting 78 dirt and grass blocks remain a meaningful building cons
 The pastures are implemented as specified in `research/structures/pasture.md`, with guide
 advancements and a `skyblock:pasture` biome that enables plains flowers around the first
 pen. They require the camp to be restored first.
+**Decided:** the first village needs only a pasture, not the Beach: its windows may be wooden
+fences instead of glass. The Beach is required for the tier-2 village professions instead.
 Keep the current 10% zombie iron-nugget drop for now: its incremental rewards encourage
 building a mob platform. The rate can be tuned after playtesting.
 

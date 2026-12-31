@@ -20,9 +20,9 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
 - [x] Mineshaft module: lodestone anchor, 3x3 tunnel in a 5x5 stone shell, oak fence/log
   support arch, activation feedback, and a slow stone -> coal/iron ore conversion with
   air self-repair. See `skyblock_datapack/README.md` for the build spec.
-  - Open: verify in-game that `execute rotated 90 0 positioned ^x ^y ^z` stays block-exact,
-    that the placement raycast reliably finds the lodestone, and that the 20-tick
-    re-validation cost is acceptable with several modules loaded.
+  - Verified by `python tools/gametest.py`: block-exact checks on both axes, lodestone
+    placement from many angles, ore growth and healing, damage and repair, `/reload`, and
+    under 0.5 ms per second for nine modules (`research/Experiments.md`).
 
 - [x] Zombie iron nugget drop (10%, any death) replacing the vanilla 0.83% iron ingot.
 
@@ -93,6 +93,18 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
     clearly; dismantling, reactivation, overlapping pens, missing chunks, multiplayer,
     repeated placement and `/reload` cannot duplicate world-wide species rewards.
     Failed spawning must leave a safely retryable reward rather than losing it.
+
+- [x] Implement the first village (tier 1 main).
+  - Done: door-triggered house, farm plot and meeting place with two villagers, a bell, house
+    loot, four unlocked professions and advancements (`research/structures/village-variants.md`).
+    `python tools/gametest.py` covers all rotations, other materials, incomplete builds, the
+    pasture requirement, repeated doors, lost villagers, professions, `/reload` and late joiners.
+  - Open playtests: a survival build from the blueprint, villagers surviving nights on the
+    island, and breeding in a second house.
+
+- [ ] Use finer raycast steps for the camp's campfire.
+  - Its 0.5-block steps can miss a placed campfire the way the mineshaft's missed lodestones.
+  - Acceptance: a GameTest placing the campfire from many angles never misses it.
 
 - [ ] Provide the abandoned camp map from the optional hidden cache.
   - Acceptance: a valid map is obtainable there without restoring vanilla camp loot

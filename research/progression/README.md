@@ -25,8 +25,10 @@ python tools/pasture_previews.py             # regenerate the six pasture bluepr
 python tools/test_pasture_previews.py -v     # check the pasture layouts and requirements
 python tools/pasture_datapack.py             # regenerate the pasture functions and advancements
 python tools/test_pasture_datapack.py -v     # check the generated files are current
-python tools/gametest.py                     # test the pastures on a Java 26.3 GameTest server
-python tools/structure_previews.py           # regenerate camp and mineshaft blueprints
+python tools/village_datapack.py             # regenerate the village house checks
+python tools/test_village_datapack.py -v     # check the village files, layout and requirements
+python tools/gametest.py                     # test all structures on a Java 26.3 GameTest server
+python tools/structure_previews.py           # regenerate camp, mineshaft and village blueprints
 python tools/test_structure_previews.py -v   # check those previews against the datapack
 ```
 

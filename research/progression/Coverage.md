@@ -226,7 +226,7 @@ that become unobtainable when the unlock is removed.
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | main | Abandoned Camp restoration (`abandoned_camp`) | yes | 172 | 1279 | [[research/structures/abandoned-camp]] |
 | 0 | main | Starter Island (`starter_island`) | yes | 129 | 1535 | [[research/structures/abandoned-camp]] |
-| 1 | main | Beach and shallow ocean (`beach`) | yes | 92 | 663 | [[research/structures/beach]] |
+| 1 | main | Beach and shallow ocean (`beach`) | yes | 92 | 659 | [[research/structures/beach]] |
 | 1 | main | Mineshaft (`mineshaft`) | yes | 6 | 396 | [[research/structures/mineshaft]] |
 | 1 | main | First animal pasture (`pasture`) | yes | 60 | 449 | [[research/structures/pasture]] |
 | 1 | main | Chicken pasture (`pasture_chicken`) | yes | 6 | 0 | [[research/structures/pasture]] |

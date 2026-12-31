@@ -39,6 +39,22 @@ Existing worlds must be closed and reopened once to load the pasture biome.
 Regenerate the files under `function/pasture/generated` and `advancement/guide/pasture`
 with `python tools/pasture_datapack.py` instead of editing them.
 
+## First village
+
+After the first pasture, build the plains house, farm plot and meeting place shown in the
+[village preview](../research/structures/village-preview.html) and hang the wooden door
+last. Any wood works, windows may be wooden fences, and two beds, one single chest and a
+light can stand anywhere inside. A door hung on a mostly finished floor lists what is
+missing in chat and marks it with particles.
+
+The first house brings two unemployed villagers, a bell and the vanilla plains-house loot.
+Later houses give beds only, unless no villager is left within 48 blocks: then two new ones
+move in. Villagers only take the composter, barrel, loom and fletching table; the other
+professions are locked by the `minecraft:acquirable_job_site` tag.
+
+Regenerate `function/village/generated` with `python tools/village_datapack.py` and the
+preview with `python tools/structure_previews.py` instead of editing them.
+
 ## Mineshaft module
 
 The [mineshaft preview](../research/structures/mineshaft-preview.html) shows the
@@ -74,5 +90,5 @@ Behaviour:
 - Every 20 seconds an active module picks one random shell block: stone becomes coal
   ore (70%) or iron ore (30%), and a mined-out air gap heals back into stone.
 - Breaking the lodestone removes the module. Breaking the arch deactivates it until
-  it is repaired.
+  it is repaired; ore already in the shell may stay.
 

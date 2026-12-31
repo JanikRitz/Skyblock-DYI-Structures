@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "#minecraft:wooden_doors"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "skyblock:village/on_place"
+  }
+}

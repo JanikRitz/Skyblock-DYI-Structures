@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "environment": "skyblock:mineshaft",
+  "function": "skyblock:mineshaft",
+  "max_ticks": 2000,
+  "setup_ticks": 100,
+  "structure": "minecraft:empty"
+}

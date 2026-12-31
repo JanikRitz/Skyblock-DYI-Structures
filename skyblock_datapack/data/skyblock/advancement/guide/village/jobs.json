@@ -1,0 +1,63 @@
+{
+  "parent": "skyblock:guide/village/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": "Help Wanted",
+    "description": "Trade with a farmer, fisherman, shepherd and fletcher: composter, barrel, loom, fletching table.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "farmer": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:nbt": "{VillagerData:{profession:\"minecraft:farmer\"}}"
+          }
+        }
+      }
+    },
+    "fisherman": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:nbt": "{VillagerData:{profession:\"minecraft:fisherman\"}}"
+          }
+        }
+      }
+    },
+    "shepherd": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:nbt": "{VillagerData:{profession:\"minecraft:shepherd\"}}"
+          }
+        }
+      }
+    },
+    "fletcher": {
+      "trigger": "minecraft:villager_trade",
+      "conditions": {
+        "villager": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:nbt": "{VillagerData:{profession:\"minecraft:fletcher\"}}"
+          }
+        }
+      }
+    }
+  }
+}

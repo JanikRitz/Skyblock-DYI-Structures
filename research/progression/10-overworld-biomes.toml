@@ -181,22 +181,23 @@ requires = ["bone_meal", "water_bucket", "sand|dirt|gravel"]
 gives = ["seagrass"]
 note = "Bone meal on a submerged block grows seagrass and tall seagrass."
 
-# First villagers. Vanilla villages generate with their villagers; curing a zombie villager
-# needs a golden apple and weakness, which is too late. So the validated house + meeting point
-# spawns two unemployed villagers (type from the local biome region, plains by default) and
-# places the bell. Only the four cheapest professions are unlocked; the datapack resets the
-# profession of villagers that claim a locked job site before their first trade.
+# First villagers (implemented). Vanilla villages generate with their villagers; curing a zombie
+# villager needs a golden apple and weakness, which is too late. So the validated house, farm
+# plot and meeting place spawn two unemployed villagers (type from the local biome) and place
+# the bell. The datapack's acquirable_job_site tag opens only the four cheapest professions.
+# Windows may be wooden fences, so the village does not need the beach's sand; the layout is in
+# tools/village_datapack.py.
 [[unlock]]
 id = "village"
 name = "Village (first villagers)"
 tier = 1
 route = "main"
 note = "research/structures/village-variants"
-after = ["pasture", "beach"]
+after = ["pasture"]
 method = "structure"
-summary = "Plains-style house (cobblestone base, oak frame, glass panes, door, two beds) plus a meeting point and farm plot; places a bell and spawns two villagers."
-build = ["cobblestone", "oak_log", "oak_planks", "oak_stairs", "oak_door", "glass_pane", "#beds",
-         "composter", "farmland|wheat_seeds", "torch"]
+summary = "Plains-style house (cobblestone walls, log frame, stair roof, door, two beds, chest) plus a farm plot and meeting place; places a bell, fills the chest once and spawns two villagers."
+build = ["cobblestone", "oak_log", "oak_planks", "oak_stairs", "oak_door", "glass_pane|oak_fence",
+         "#beds", "chest", "torch", "composter", "dirt|grass_block", "water_bucket"]
 gives = ["bell"]
 loot = ["chests/village/village_plains_house"]
 mobs = ["villager"]
@@ -379,7 +380,7 @@ name = "Village professions and breeding"
 tier = 2
 route = "main"
 note = "research/structures/village-variants"
-after = ["village", "mineshaft"]
+after = ["village", "beach", "mineshaft"]
 method = "structure"
 summary = "Village grown to at least five houses with beds, a bell and job-site workshops; unlocks the remaining professions (except cleric) and restocks one workshop chest each per cooldown."
 build = ["#beds", "bell", "lectern", "smithing_table", "blast_furnace", "stonecutter",

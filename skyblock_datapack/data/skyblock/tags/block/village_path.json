@@ -1,0 +1,12 @@
+{
+  "values": [
+    "minecraft:cobblestone",
+    "minecraft:mossy_cobblestone",
+    "minecraft:gravel",
+    "minecraft:dirt_path",
+    "minecraft:stone",
+    "minecraft:smooth_stone",
+    "minecraft:stone_bricks",
+    "#minecraft:planks"
+  ]
+}

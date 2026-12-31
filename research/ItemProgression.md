@@ -75,9 +75,9 @@ flowchart LR
   end
   camp --> pens & beach & mineshaft
   pens -->|"any one pen"| pasture
-  pasture & beach --> village
+  pasture --> village
   mineshaft --> trail & depths
-  village & mineshaft --> professions
+  village & beach & mineshaft --> professions
   depths --> trials
   trials --> deepdark
   professions --> pale
@@ -120,7 +120,7 @@ the island geometry and an example restoration.
 | --- | --- | --- |
 | [[research/structures/pasture]] Animal pastures | One pen per species, each with eight dirt/grass floor blocks, an elevated waterlogged-stair and trapdoor trough, two gates and a mandatory animal-specific feature | The first pen of each species supplies its pair: cow, pig, sheep, chicken, horse or donkey; the first pen overall also enables the shared pasture milestone |
 | [[research/structures/beach]] Beach | Pond at least 3 deep with a dirt shore and dock | Renewable sand, gravel and clay; sugar cane, kelp, turtles, fish |
-| [[research/structures/village-variants]] Village | Plains house, beds, composter, farm plot | Two villagers, bell; farmer, fisherman, shepherd and fletcher trades |
+| [[research/structures/village-variants]] Village (implemented) | Plains house with two beds and a chest, farm plot, meeting place | Two villagers, bell; farmer, fisherman, shepherd and fletcher trades |
 | [[research/structures/mineshaft]] Mineshaft (implemented) | 5x5 stone tunnel, oak arch, lodestone | Stone slowly converts to coal and iron ore |
 | [[research/structures/trail-ruins]] Trail Ruins | Mud bricks, bricks, terracotta, gravel floor | Suspicious gravel with trail ruins archaeology loot (sherds, trims) |
 
@@ -131,7 +131,9 @@ routes remain alternative sources of some animals. The implemented gate-triggere
 materials and mandatory features are in [[research/structures/pasture]]; the
 [generated blueprints](structures/pasture-previews.html) are not in-game screenshots.
 The [mineshaft preview](structures/mineshaft-preview.html) shows the implemented
-module's cutaway and checked cross-sections.
+module's cutaway and checked cross-sections, and the
+[village preview](structures/village-preview.html) the first house. Its windows may be
+wooden fences, so it does not need glass from the Beach.
 
 ### Tier 2 - Developed Overworld
 

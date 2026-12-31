@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "environment": "skyblock:village",
+  "function": "skyblock:village",
+  "max_ticks": 4000,
+  "setup_ticks": 100,
+  "structure": "minecraft:empty"
+}

@@ -9,11 +9,7 @@ import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.gametest.framework.TestFunctionLoader;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.Container;
@@ -31,9 +27,8 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.scores.ScoreHolder;
 
-class Pasture {
+class Pasture extends SkyblockTests {
     record Pen(String name, String animal, int turns, int gate, BlockPos origin, BlockPos gatePos,
                BlockPos stand, BlockPos trough, BlockPos fence, BlockPos inner, BlockPos outer) {
         AABB interior() {
@@ -46,12 +41,6 @@ class Pasture {
     }
 
     private static final String[] ANIMALS = {"cow", "pig", "sheep", "chicken", "horse", "donkey"};
-
-    public static void main(String[] args) throws Exception {
-        TestFunctionLoader.registerLoader(register -> register.accept(
-            ResourceKey.create(Registries.TEST_FUNCTION, Identifier.parse("skyblock:pasture")), Pasture::test));
-        net.minecraft.gametest.Main.main(args);
-    }
 
     private static List<Pen> pens() {
         var pens = new ArrayList<Pen>();
@@ -72,20 +61,8 @@ class Pasture {
         return pens;
     }
 
-    private static void command(GameTestHelper test, String command) {
-        var server = test.getLevel().getServer();
-        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), command);
-    }
-
     private static int score(GameTestHelper test, String holder) {
-        var scoreboard = test.getLevel().getServer().getScoreboard();
-        return scoreboard.getOrCreatePlayerScore(ScoreHolder.forNameOnly(holder), scoreboard.getObjective("sb.pa")).get();
-    }
-
-    private static boolean done(GameTestHelper test, ServerPlayer player, String id) {
-        var advancement = test.getLevel().getServer().getAdvancements().get(Identifier.parse("skyblock:guide/" + id));
-        test.assertTrue(advancement != null, "advancement did not load: " + id);
-        return player.getAdvancements().getOrStartProgress(advancement).isDone();
+        return SkyblockTests.score(test, holder, "sb.pa");
     }
 
     /** Places the final fence gate the way a survival player does. */
@@ -196,7 +173,7 @@ class Pasture {
     }
 
     @SuppressWarnings("removal")
-    private static void test(GameTestHelper test) {
+    static void test(GameTestHelper test) {
         var level = test.getLevel();
         var all = pens();
         var real = all.stream().filter(Pen::real).toList();
@@ -300,7 +277,7 @@ class Pasture {
             test.assertTrue(level.getBiome(new BlockPos(48, 165, 80)).unwrapKey().orElseThrow().identifier()
                 .toString().equals("minecraft:plains"), "control lawn is in plains");
             test.assertTrue(outside == 0, "no flowers from bone meal outside the pasture biome, found " + outside);
-            System.out.println("SB_PASS " + real.size() + " pens, " + flowers + " flowers");
+            System.out.println("SB_PASS pasture: " + real.size() + " pens, " + flowers + " flowers");
             test.succeed();
         });
     }
