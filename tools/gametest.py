@@ -12,6 +12,7 @@ import tempfile
 
 import pasture_datapack
 import pasture_previews as layout
+import site_datapack
 import village_datapack as village
 
 
@@ -20,7 +21,7 @@ PACK = ROOT / "skyblock_datapack"
 MC = Path(os.environ.get("APPDATA", "")) / ".minecraft"
 VERSION = MC / "versions" / "26.3"
 HEIGHT = 150
-TESTS = ("pasture", "mineshaft", "village")
+TESTS = ("pasture", "mineshaft", "village", "beach", "ruins")
 
 
 def world(origin, pos, turns):
@@ -97,7 +98,7 @@ def village_scenario():
     functions = {}
     manifest = []
     other = {"cobblestone": "spruce_planks", "oak_stairs": "spruce_stairs", "oak_log": "stripped_oak_log",
-             "oak_fence": "glass_pane", "white_bed": "red_bed"}
+             "glass_pane": "oak_fence", "white_bed": "red_bed"}
     for name, turns, x, z in (("house_0", 0, 204, 112), ("house_1", 1, 228, 112), ("house_2", 2, 210, 138),
                               ("house_3", 3, 228, 136), ("bad", 1, 250, 112), ("far", 0, 220, 192)):
         origin = (x, HEIGHT, z)
@@ -109,6 +110,60 @@ def village_scenario():
             functions[name] += [f"setblock {' '.join(map(str, spot))} minecraft:air" for spot in spots[-2:]]
         manifest.append(" ".join([name, str(turns)] + [str(value) for spot in spots for value in spot]))
     return functions, manifest
+
+
+def site_scenario():
+    """Return the build functions and the cells read by SkyblockTests.sites()."""
+    beach, ruins = site_datapack.SITES
+    other = {"mud_bricks": "bricks", "coarse_dirt": "gravel", "blue_terracotta": "terracotta",
+             "red_terracotta": "white_terracotta", "yellow_glazed_terracotta": "cyan_glazed_terracotta"}
+    functions = {}
+    cells = []
+
+    def add(site, name, turns, origin, stand, swap=None, blocks=None, skip=()):
+        blocks = blocks or site.blocks
+        functions[name] = site_datapack.build_commands(site, origin, turns, swap, blocks, skip)
+        cells.extend(" ".join(map(str, (name, turns, cell, *world(origin, pos, turns))))
+                     for pos, cell in sorted(blocks.items()) + [(stand, "stand")])
+
+    def pond(name, turns, origin, size=(5, 3, 3, 3), dock=0, fence=-1, skip=()):
+        blocks = site_datapack.beach_blocks(*size, dock, fence)
+        add(beach, name, turns, origin, (dock, 2, 3), blocks=blocks, skip=skip)
+        return blocks
+
+    pond("beach_0", 0, (8, 62, 124), skip=("support",))
+    pond("beach_1", 1, (34, 64, 120), site_datapack.BEACH_MAX, dock=6)
+    pond("beach_2", 2, (60, 51, 126), (8, 4, 4, 4), dock=7, fence=1)
+    pond("beach_3", 3, (78, 62, 126))
+    pond("beach_bad", 1, (12, 62, 146))
+    pond("beach_high", 0, (40, 65, 150))
+    pond("beach_wide", 0, (60, 62, 146), (15, 3, 3, 3))
+    pond("beach_open", 0, (84, 62, 146), (6, 5, 3, 3), dock=2, skip=("solid",))
+    # Rounded corners, a sloping side, banks of other blocks and a bay outside the measured pond.
+    natural = site_datapack.beach_blocks(9, 5, 4, 3, dock=4)
+    for x, y, z in [pos for pos, cell in natural.items() if cell in ("water", "seabed")]:
+        if (x in (0, 8) and (z == -2 or y < 0)) or (x, z) == (1, -2):
+            natural[(x, y, z)] = "stone" if y > -4 else "support"
+    for x, y, z in [pos for pos, cell in natural.items() if cell == "solid"]:
+        natural[(x, y, z)] = "dirt" if (x + y + z) % 2 else "oak_leaves"
+    for y in (-1, 0):
+        natural[(9, y, 0)] = "bay"
+        natural[(10, y, 0)] = natural[(9, y, -1)] = natural[(9, y, 1)] = "dirt"
+    natural[(9, -2, 0)] = "dirt"
+    natural[(8, -1, 0)] = "bay"
+    add(beach, "beach_natural", 0, (14, 62, 164), (4, 2, 3), {"bay": "water"}, natural)
+    puddle = {pos: "stone" if cell == "water" and pos[0] == 4 and pos[1] < 0 else cell
+              for pos, cell in site_datapack.beach_blocks().items()}
+    add(beach, "beach_puddle", 0, (40, 62, 164), (0, 2, 3), blocks=puddle)
+    planned = {"water", "solid", "seabed", "support"}
+    blocks = pond("beach_plan", 0, (96, 62, 126), (7, 3, 3, 3), skip=planned)
+    functions["beach_plan_rest"] = site_datapack.build_commands(
+        beach, (96, 62, 126), 0, blocks=blocks, skip=set(blocks.values()) - planned)
+
+    for name, turns, x, z in (("ruins_0", 0, 12, 185), ("ruins_1", 1, 40, 185), ("ruins_2", 2, 64, 190),
+                              ("ruins_3", 3, 84, 190), ("ruins_bad", 2, 24, 220)):
+        add(ruins, name, turns, (x, HEIGHT, z), (6, 2, 3), other if turns == 1 else None)
+    return functions, cells
 
 
 def classpath():
@@ -130,12 +185,13 @@ def java():
 
 
 def run():
-    for source in (pasture_datapack, village):
+    for source in (pasture_datapack, village, site_datapack):
         for path, text in source.outputs().items():
             assert path.read_text(encoding="utf-8") == text, f"Stale: run tools/{source.__name__}.py ({path})"
     functions, manifest = scenario()
     houses, house_manifest = village_scenario()
-    functions |= houses
+    site_functions, cells = site_scenario()
+    functions |= houses | site_functions
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         packs = Path(tmp) / "packs"
         shutil.copytree(PACK, packs / "skyblock")
@@ -145,6 +201,7 @@ def run():
         for name, commands in functions.items():
             (folder / f"{name}.mcfunction").write_text("\n".join(commands) + "\n", encoding="utf-8")
         (Path(tmp) / "pens.txt").write_text("\n".join(manifest) + "\n", encoding="utf-8")
+        (Path(tmp) / "sites.txt").write_text("\n".join(cells) + "\n", encoding="utf-8")
         (Path(tmp) / "houses.txt").write_text("\n".join(house_manifest) + "\n", encoding="utf-8")
         result = subprocess.run(
             [java(), "-cp", classpath(), ROOT / "tests" / "SkyblockTests.java",

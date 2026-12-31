@@ -62,10 +62,6 @@ class Mineshaft extends SkyblockTests {
         return found.get(0).entityTags().contains("sb.ms.on");
     }
 
-    private static void set(GameTestHelper test, BlockPos pos, Block block) {
-        test.getLevel().setBlockAndUpdate(pos, block.defaultBlockState());
-    }
-
     /** Checks an active mine block by block and counts its ore. */
     private static int[] ores(GameTestHelper test, Mine mine) {
         int[] ores = new int[2];

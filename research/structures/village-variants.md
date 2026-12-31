@@ -19,11 +19,12 @@ whose type follows the local biome region. Breeding works as in vanilla.
 
 - **Activation:** finish any animal pasture first, then hang the wooden door last. All four
   rotations are checked. A door on a mostly finished floor reports missing parts in chat and
-  as particle markers; other doors stay silent.
+  marks them until the door is broken or the house is complete, which activates it. Other
+  doors stay silent.
 - **Flexibility:** only block types count, and other woods are accepted. Two beds, one single
   chest and a light may stand anywhere inside, but the two blocks behind the door stay free.
-- **Windows:** glass panes or wooden fences. The Beach supplies the sand for glass and is not
-  implemented yet, so the village does not depend on it.
+- **Windows:** glass panes or wooden fences. The markers show glass panes, but fences keep the
+  village independent of the Beach, which supplies the sand for glass.
 - **Once per world:** the bell and the plains-house loot. The founding chest needs nine free
   slots so no loot is lost.
 - **Lost villagers:** if no villager is within 48 blocks, hanging the door of any valid house

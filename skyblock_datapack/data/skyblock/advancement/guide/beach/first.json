@@ -1,0 +1,18 @@
+{
+  "parent": "skyblock:guide/beach/plans",
+  "display": {
+    "icon": {
+      "id": "minecraft:turtle_egg"
+    },
+    "title": "The Sea Returns",
+    "description": "Finish the pond for turtles, and let the sea grind cobblestone to sand, gravel and clay.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

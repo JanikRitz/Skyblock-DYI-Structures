@@ -35,7 +35,7 @@ flowering plains biome. The **Pen Plans** advancement gives the basic rectangle,
 reports what is still missing, and the
 [pasture previews](../research/structures/pasture-previews.html) show every block.
 
-Existing worlds must be closed and reopened once to load the pasture biome.
+Existing worlds must be closed and reopened once to load the pasture and beach biomes.
 Regenerate the files under `function/pasture/generated` and `advancement/guide/pasture`
 with `python tools/pasture_datapack.py` instead of editing them.
 
@@ -54,6 +54,35 @@ professions are locked by the `minecraft:acquirable_job_site` tag.
 
 Regenerate `function/village/generated` with `python tools/village_datapack.py` and the
 preview with `python tools/structure_previews.py` instead of editing them.
+
+## Beach
+
+After restoring the camp, build the pond, shore and dock of the
+[beach preview](../research/structures/beach-preview.html) with the water surface between
+y=51 and y=64, and put the barrel on the end of the dock. The water may be 5 to 14 blocks wide,
+3 to 6 long and 3 to 5 deep, and the shore 3 to 6 long; the dock may stand anywhere along it. The
+banks are not checked and may have any shape, as long as 15 blocks of water are as deep as below
+the dock. The sea then slowly turns the cobblestone shore into sand and the seabed into gravel
+and clay, and dug-out blocks grow back. The first beach brings two turtles, a sugar cane and a
+kelp. Cod, salmon and squid can spawn in the pond.
+
+## Trail ruins
+
+After a mineshaft and a beach, rebuild the tower, room and road of the
+[trail ruins preview](../research/structures/trail-ruins-preview.html) and put the loom into the
+middle of the room last. Every two minutes one gravel block of the dig sites turns suspicious;
+brush it for the vanilla finds. Rare finds only appear around the loom.
+
+Blocks marked as support are not checked. The sea adds missing ones itself; the gravel of the
+ruins needs something below it. Damage pauses the site until it is repaired. Regenerate `function/beach/generated`,
+`function/ruins/generated` and the beach biome with `python tools/site_datapack.py`, and the
+previews with `python tools/site_previews.py`.
+
+## Building previews
+
+Placing the gate, door, barrel or loom of an unfinished pasture, house, beach or ruin marks the
+missing blocks and shows how many are left. The markers stay until the build is complete, which
+activates it, or until that block is broken. They belong to `function/preview`.
 
 ## Mineshaft module
 
@@ -87,7 +116,7 @@ Behaviour:
 
 - Placing the lodestone registers a marker; the build is re-checked once per second.
 - On success the module activates with a beacon sound and an action bar message.
-- Every 20 seconds an active module picks one random shell block: stone becomes coal
+- Every 40 seconds an active module picks one random shell block: stone becomes coal
   ore (70%) or iron ore (30%), and a mined-out air gap heals back into stone.
 - Breaking the lodestone removes the module. Breaking the arch deactivates it until
   it is repaired; ore already in the shell may stay.

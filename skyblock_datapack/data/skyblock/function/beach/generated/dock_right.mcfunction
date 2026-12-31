@@ -1,0 +1,9 @@
+execute unless block ^ ^-1 ^ #minecraft:planks run scoreboard players add #dock sb.be 1
+execute unless block ^ ^-1 ^-1 #minecraft:planks run scoreboard players add #dock sb.be 1
+execute unless block ^ ^-1 ^-2 #minecraft:planks run scoreboard players add #dock sb.be 1
+execute unless block ^-1 ^-1 ^ #minecraft:planks run scoreboard players add #dock sb.be 1
+execute unless block ^-1 ^-1 ^-1 #minecraft:planks run scoreboard players add #dock sb.be 1
+execute unless block ^-1 ^-1 ^-2 #minecraft:planks run scoreboard players add #dock sb.be 1
+execute unless block ^-1 ^ ^ #minecraft:wooden_fences run scoreboard players add #dock sb.be 1
+execute unless block ^-1 ^ ^-1 #minecraft:wooden_fences run scoreboard players add #dock sb.be 1
+execute unless block ^ ^-2 ^-2 #skyblock:beach_shore run scoreboard players add #dock sb.be 1

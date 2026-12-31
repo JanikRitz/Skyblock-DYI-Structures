@@ -1,7 +1,10 @@
 function skyblock:village/generated/hints
+function skyblock:preview/keep {site:"village"}
+execute if score #quiet sb.pv matches 1 run return run function skyblock:village/remaining
+
 title @s actionbar {"text":"House not ready - see chat","color":"yellow"}
 playsound minecraft:block.note_block.bass block @s ~ ~ ~ 1 0.8
-tellraw @s {"text":"House not ready (missing blocks are briefly shown as markers):","color":"yellow"}
+tellraw @s {"text":"House not ready. Missing blocks stay marked until it is finished or the door is broken:","color":"yellow"}
 execute if score #floor sb.vi matches 1.. run tellraw @s [{"text":" - Cobblestone or planks missing in the floor: ","color":"gray"},{"score":{"name":"#floor","objective":"sb.vi"}}]
 execute if score #frame sb.vi matches 1.. run tellraw @s [{"text":" - Logs missing in the four corner posts: ","color":"gray"},{"score":{"name":"#frame","objective":"sb.vi"}}]
 execute if score #wall sb.vi matches 1.. run tellraw @s [{"text":" - Cobblestone, planks or logs missing in the walls: ","color":"gray"},{"score":{"name":"#wall","objective":"sb.vi"}}]

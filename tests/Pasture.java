@@ -228,6 +228,14 @@ class Pasture extends SkyblockTests {
                     test.assertTrue(!done(test, player, "pasture/full"), "farmyard not full yet");
                 }
             }
+            var unfinished = all.stream().filter(pen -> pen.name.equals("incomplete")).findFirst().orElseThrow();
+            test.assertTrue(markers(test, unfinished.gatePos, "sb.pv").size() == 1, "unfinished pen keeps its preview");
+            set(test, new BlockPos(87, 151, 9), Blocks.OAK_FENCE);
+            player.teleportTo(unfinished.stand.getX(), unfinished.stand.getY(), unfinished.stand.getZ());
+            command(test, "function skyblock:preview/tick");
+            test.assertTrue(markers(test, unfinished) == 1 && markers(test, unfinished.gatePos, "sb.pv").isEmpty(),
+                "a finished pen activates by itself");
+
             for (String animal : ANIMALS) {
                 test.assertTrue(done(test, player, "pasture/" + animal), animal + " advancement");
             }

@@ -95,8 +95,11 @@ in-scope items obtainable, 1125 of them on the main line. Every main unlock can 
 from earlier main-line content. Rates and runtime behaviour still need in-game validation.
 Generated schematics cover the [camp](research/structures/camp-preview.html),
 [mineshaft](research/structures/mineshaft-preview.html),
-[pastures](research/structures/pasture-previews.html) and
-[first village](research/structures/village-preview.html); all four are implemented.
+[pastures](research/structures/pasture-previews.html),
+[first village](research/structures/village-preview.html),
+[beach](research/structures/beach-preview.html) and
+[trail ruins](research/structures/trail-ruins-preview.html); all six are implemented, which
+completes the tier-1 main line apart from playtesting.
 
 | Tier | Main line | Optional routes |
 | --- | --- | --- |
@@ -132,7 +135,9 @@ pen. They require the camp to be restored first.
 fences instead of glass. The Beach is required for the tier-2 village professions instead.
 **Decided:** the Beach erodes cobblestone, so gravel and therefore dirt become renewable there.
 Resource rates should be neither a struggle nor trivial, and slow collections such as the trail
-ruins finds should fill up while the player builds out the island.
+ruins finds should fill up while the player builds out the island. Playtesting made the beach six
+times and the mineshaft two times slower; larger beaches are the way to higher yields.
+**Decided:** unfinished builds stay marked until they are complete or their anchor is broken.
 Keep the current 10% zombie iron-nugget drop for now: its incremental rewards encourage
 building a mob platform. The rate can be tuned after playtesting.
 

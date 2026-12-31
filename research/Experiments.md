@@ -2,7 +2,7 @@
 
 ## Beach and Trail Ruins drafts (Java 26.3, GameTest server)
 
-One-off test of the layouts in `tools/draft_previews.py`, on a disposable pack copy.
+One-off test of the layouts now in `tools/site_datapack.py`, on a disposable pack copy.
 
 Observed:
 
@@ -18,6 +18,14 @@ Observed:
 - Bone meal grows seagrass on the seabed. Two turtles stayed on each beach for two minutes.
 - `suspicious_gravel{LootTable:"minecraft:archaeology/trail_ruins_common"}` set by command gave
   all 31 common finds in 400 brushings, the rare table all 12. The block always became gravel.
+
+After the implementation, `python tools/gametest.py` measured about 2 ms per pulse for five
+beaches including the largest size, and 0.15 ms for four ruins, every five seconds.
+
+- `/fillbiome` on exactly the pond left some of its edge blocks in the old biome, because the game
+  blurs biome borders. A margin of three blocks fixes that.
+- Block conditions at unloaded positions never succeed in either form (`if` or `unless`), so a
+  partly unloaded beach does not count as damaged.
 
 Decisions: require the pond near sea level, award the first turtles directly, and set suspicious
 gravel with its loot table by command.

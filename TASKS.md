@@ -32,7 +32,8 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
   - Scope: detect an anchor, check required dimensions/features/materials, reject incomplete builds, and record completion once.
   - Acceptance: incomplete builds fail clearly; a valid build activates once; moving or reusing the completed anchor cannot duplicate the reward.
 
-- [ ] Prototype a limited structure transformation.
+- [x] Prototype a limited structure transformation.
+  - Done with the Beach and Trail Ruins modules.
   - Scope: transform a small set of blocks, such as gravel into suspicious gravel, and grant a structure-specific unlock.
   - Acceptance: only intended blocks change; the transformation survives `/reload`; repeated detection does not duplicate rewards.
 
@@ -106,6 +107,10 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
   - Its 0.5-block steps can miss a placed campfire the way the mineshaft's missed lodestones.
   - Acceptance: a GameTest placing the campfire from many angles never misses it.
 
+- [x] Keep building previews visible until the build is complete or its anchor is broken.
+  - Done for pastures, village houses, beaches and trail ruins, covered by `python tools/gametest.py`.
+  - The mineshaft has no preview yet: its lodestone only reports activation.
+
 - [ ] Provide the abandoned camp map from the optional hidden cache.
   - Acceptance: a valid map is obtainable there without restoring vanilla camp loot
     to the initial camp, and the cache is not required by the main line. Verify how
@@ -119,14 +124,20 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
   - Decided: dirt may become renewable at the Beach, its yields stay as drafted, the ruin buries
     one find every 120 seconds, and support blocks are never checked.
 
-- [ ] Implement the Beach module: cobblestone shore to sand, seabed to gravel and clay.
+- [x] Implement the Beach module: cobblestone shore to sand, seabed to gravel and clay.
   - Acceptance: conversions follow the mineshaft pattern and never touch blocks outside the
     validated pond; cells without support are skipped; a pond at the wrong height is reported;
     the turtles and plants are awarded once.
+  - Done and covered by `python tools/gametest.py`.
+  - Changed after the first playtests: variable size, free banks, supports placed by the sea,
+    slower waves.
+  - Open playtests: how often fish spawn, turtles over longer times, the slower yields.
 
-- [ ] Implement the Trail Ruins module: dig-site gravel to suspicious gravel.
+- [x] Implement the Trail Ruins module: dig-site gravel to suspicious gravel.
   - Acceptance: only the 19 dig sites change, and rare finds only appear in the room; brushed
     blocks renew; damage pauses the site; looms elsewhere stay silent; repeated activation and `/reload` duplicate nothing.
+  - Done and covered by `python tools/gametest.py`.
+  - Open playtests: getting copper for the brush at tier 1, and the pace of the finds.
 
 - [ ] Implement the Dripstone Cave module and verify renewable lava from dripstone cauldrons.
   - Acceptance: it follows the other main Overworld branches; the single starter lava

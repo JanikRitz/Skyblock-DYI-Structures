@@ -146,6 +146,16 @@ class Village extends SkyblockTests {
             hangDoor(test, player, far, false);
             test.assertTrue(villagers(test, far.center, 1.5).size() == 2, "lost villagers can be replaced");
 
+            test.assertTrue(markers(test, bad.door, "sb.pv").size() == 1, "unfinished house keeps its preview");
+            set(test, bad.wall, Blocks.OAK_PLANKS);
+            command(test, "setblock " + bad.bed.getX() + " " + bad.bed.getY() + " " + bad.bed.getZ()
+                + " minecraft:red_bed[part=head]");
+            hangDoor(test, player, first, false);
+            player.teleportTo(bad.outside.getX(), bad.outside.getY(), bad.outside.getZ());
+            command(test, "function skyblock:preview/tick");
+            test.assertTrue(score(test, "#best") == 0 && markers(test, bad.door, "sb.pv").isEmpty(),
+                "a finished house ends its preview, misses " + score(test, "#best"));
+
             // Every job site in the open, with more villagers than unlocked jobs.
             int x = YARD.getX();
             int z = YARD.getZ();

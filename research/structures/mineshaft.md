@@ -16,7 +16,9 @@ Two modules share the lodestone anchor and stone shell.
 
 - **Mineshaft (tier 1, main, implemented):** a 5x5 `stone` tunnel with an `oak_fence`
   and `oak_log` support arch over a `lodestone`; see the datapack README for the exact
-  layout. Shell stone slowly converts to coal ore (70%) and iron ore (30%).
+  layout. Every 40 seconds one random block of the tunnel is
+  picked; shell stone becomes coal ore (70%) or iron ore (30%), about 25 ores per hour and
+  module. The first version was twice as fast.
 - **Mineshaft Depths (tier 2, main, proposed):** a lower corridor of the same module
   extended with `oak_planks` supports, `rail`, `torch` and a `chest_minecart`. Deep
   shell stone converts to tuff and gold, redstone and lapis ore. Tuff makes Trial

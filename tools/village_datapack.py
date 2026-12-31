@@ -38,6 +38,8 @@ ACCEPTED = {
     "composter": "minecraft:composter",
     "base": "#skyblock:village_wall",
 }
+# Water has no usable marker of its own.
+MARKERS = {"minecraft:water": "minecraft:light_blue_stained_glass"}
 CATEGORIES = tuple(ACCEPTED) + ("clear", "bell")
 
 
@@ -69,7 +71,7 @@ def shell():
         for z in range(1, 4):
             blocks[(x, 0, z)] = ("floor", "oak_planks", "")
     for pos in ((2, 2, 0), (0, 2, 2), (4, 2, 2)):
-        blocks[pos] = ("window", "oak_fence", "")
+        blocks[pos] = ("window", "glass_pane", "")
     for y in (1, 2):
         del blocks[(DOOR[0], y, DOOR[2])]
 
@@ -141,11 +143,8 @@ def functions():
                for name in CATEGORIES + ("bed_miss", "chest_miss", "light_miss")])
         files[f"hints_r{turns}"] = [
             f"{unless(pos, accepted, turns)} run particle "
-            f'minecraft:block_marker{{block_state:"{block}"}} {local(pos, turns)} 0 0 0 0 1 force @s'
-            for _, pos, accepted, block in checks() if block != "minecraft:water"
-        ] + [f"{unless(pos, accepted, turns)} run particle minecraft:dust{{color:[0.25,0.5,1.0],scale:2.0}} "
-             f"{local(pos, turns, 0.7)} 0 0 0 0 1 force @s"
-             for _, pos, accepted, block in checks() if block == "minecraft:water"]
+            f'minecraft:block_marker{{block_state:"{MARKERS.get(block, block)}"}} {local(pos, turns)} '
+            "0 0 0 0 1 force @a[distance=..48]" for _, pos, accepted, block in checks()]
         files[f"found_r{turns}"] = [
             f"setblock {local(BELL, turns)} minecraft:bell keep",
             f"{inside}/fill_chest",
@@ -185,7 +184,7 @@ def functions():
 
 def requirements():
     """The items of the example build, in the form of the progression model's build list."""
-    alternatives = {"farmland": "dirt|grass_block", "oak_fence": "glass_pane|oak_fence", "white_bed": "#beds",
+    alternatives = {"farmland": "dirt|grass_block", "glass_pane": "glass_pane|oak_fence", "white_bed": "#beds",
                     "wall_torch": "torch", "water": "water_bucket"}
     blocks = {block for _, block, _ in shell().values()} | {block for block, _ in furniture().values()}
     return {alternatives.get(block, block) for block in blocks | {"oak_door"}}

@@ -1,0 +1,18 @@
+{
+  "parent": "skyblock:guide/abandoned_camp",
+  "display": {
+    "icon": {
+      "id": "minecraft:barrel"
+    },
+    "title": "Seaside Plans",
+    "description": "Lay a cobblestone shore, 5 to 14 wide, with a plank dock near y=62. A barrel on its end shows the rest.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,8 +1,7 @@
 # Trail Ruins
 
-**Status:** Design agreed in outline; not in the datapack yet. See the
-[draft blueprint](trail-ruins-preview.html) for the exact layers (regenerate with
-`python tools/draft_previews.py`).
+**Status:** Implemented in the datapack and covered by `python tools\gametest.py`; not yet
+playtested by hand. See the [generated blueprint](trail-ruins-preview.html) for the exact layers.
 
 ## Progression Role
 
@@ -48,13 +47,18 @@ and a copper ingot (drowned, from zombies held under water).
 ## Activation
 
 Complete the Mineshaft and the Beach first, then place the loom in the middle of the room last.
-Checks, reports and rotations work as for the village. Looms placed elsewhere, for example for a
-shepherd, stay silent. Two dig-site blocks turn suspicious immediately, so the player sees what
-the ruin does.
+Checks, reports and rotations work as for the village. The report appears once most of the gravel
+around the loom exists; looms placed elsewhere, for example for a shepherd, stay silent. The missing
+blocks stay marked until the loom is broken or the ruin is complete, which activates it.
+
+The first ruin of the world starts with one common and one rare find next to the loom, so the
+player sees what it does. Later ruins and replaced looms start empty, so looms cannot farm finds.
+A ruin pauses while its walls, terracotta, arches or road are damaged and resumes after the
+repair.
 
 ## Dig Sites
 
-Every **120 seconds** the ruin buries one find, two thirds from `archaeology/trail_ruins_common`
+Every **120 seconds** of loaded time the ruin buries one find, two thirds from `archaeology/trail_ruins_common`
 and one third from `archaeology/trail_ruins_rare`, the 6 to 3 ratio of the vanilla rooms:
 
 - A rare find goes into one of the 8 gravel blocks around the loom. As in vanilla, only rooms
@@ -79,11 +83,21 @@ danger, friend, heart, heartbreak, howl and sheaf sherds, the host, raiser, shap
 trim templates and the Relic disc. Decorated pots follow. The site gives less than one emerald
 per hour, so it does not replace villagers.
 
+### Implementation
+
+- Layout, rotated checks and dig-site cells: `tools/site_datapack.py`. Blueprint:
+  `tools/site_previews.py`.
+- Hand-written entry points: `skyblock_datapack/data/skyblock/function/ruins/`.
+- Advancements: Buried Plans and Trail Ruins Uncovered (shared), and A Lost Culture for collecting
+  all 12 rare finds (personal, 100 experience).
+
 ## Tested and Untested
 
-Tested on the Java 26.3 GameTest server (`research/Experiments.md`): all 19 dig sites hold
-suspicious gravel, give their find when brushed and return to gravel; the tables give all 31
-common and 12 rare finds. A walk through the layout with one-block steps reaches every dig site.
+The GameTest places the loom as a survival player and covers all rotations, other materials, both
+prerequisites, incomplete builds, the pace of the finds, rare finds staying in the room, brushing,
+unsupported gravel, damage and repair, replaced looms, `/reload` and late joiners. An earlier
+experiment (`research/Experiments.md`) confirmed all 31 common and 12 rare finds, and that every
+dig site can be reached with one-block steps.
 
 Not tested: brushing by hand, and how the copper route feels at tier 1.
 

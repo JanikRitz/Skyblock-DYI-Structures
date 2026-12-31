@@ -142,12 +142,15 @@ def count(pos, accepted, score, test="unless"):
 
 
 def hint(pos, accepted, block, test="unless"):
-    particle = (f'minecraft:block_marker{{block_state:"{block}"}}' if block
-                else "minecraft:dust{color:[0.25,0.5,1.0],scale:2.0}")
-    y_offset = 0 if block else 0.7
     x, y, z = pos
-    return (f"execute {condition(pos, accepted, test)} run "
-            f"particle {particle} {rel((x, y + y_offset, z))} 0 0 0 0 1 force @s")
+    place = condition(pos, accepted, test)
+    if not block:
+        # Water has no usable marker of its own; show it above the trough once its stair exists.
+        block = "minecraft:light_blue_stained_glass"
+        place = f"if block {rel(pos)} minecraft:oak_stairs {place}"
+        y += 0.7
+    return (f'execute {place} run particle minecraft:block_marker{{block_state:"{block}"}} '
+            f"{rel((x, y, z))} 0 0 0 0 1 force @a[distance=..48]")
 
 
 def offsets(candidate):

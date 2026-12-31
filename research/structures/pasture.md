@@ -109,7 +109,8 @@ quantities, geometry, exact placement or interaction safety described here.
 2. The checker tries both gate positions in all four rotations and checks the shared
    layout, clear interior and porch (in any column order). A nearly complete pen reports the
    problems by category in chat and shows the wrong or missing blocks as particle
-   markers to the builder. Unrelated gates stay silent. Nothing is consumed.
+   markers, which stay until the gate is broken or the pen is complete and activates by itself.
+   Unrelated gates stay silent. Nothing is consumed.
 3. The first valid pen of a species claims that species' world-wide pair. The first pen
    overall also gives one pumpkin to the builder and turns the region into the
    `skyblock:pasture` biome (26 by 26 blocks, 16 high, around the pen). If an animal

@@ -1,0 +1,18 @@
+{
+  "parent": "skyblock:guide/ruins/plans",
+  "display": {
+    "icon": {
+      "id": "minecraft:brush"
+    },
+    "title": "Trail Ruins Uncovered",
+    "description": "Rebuild the tower, room and road, then brush the gravel for finds.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

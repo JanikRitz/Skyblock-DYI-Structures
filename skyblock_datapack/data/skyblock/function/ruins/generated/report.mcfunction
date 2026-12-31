@@ -1,0 +1,8 @@
+execute if score #ruin_wall sb.ru matches 1.. run tellraw @s [{"text":" - Mud bricks or bricks missing: ","color":"gray"},{"score":{"name":"#ruin_wall","objective":"sb.ru"}}]
+execute if score #tower_terracotta sb.ru matches 1.. run tellraw @s [{"text":" - Terracotta missing on the tower: ","color":"gray"},{"score":{"name":"#tower_terracotta","objective":"sb.ru"}}]
+execute if score #room_terracotta sb.ru matches 1.. run tellraw @s [{"text":" - Terracotta missing on the room: ","color":"gray"},{"score":{"name":"#room_terracotta","objective":"sb.ru"}}]
+execute if score #glazed sb.ru matches 1.. run tellraw @s [{"text":" - Glazed terracotta missing in the tower's band: ","color":"gray"},{"score":{"name":"#glazed","objective":"sb.ru"}}]
+execute if score #fill sb.ru matches 1.. run tellraw @s [{"text":" - Gravel, coarse dirt or dirt missing in the arches: ","color":"gray"},{"score":{"name":"#fill","objective":"sb.ru"}}]
+execute if score #road sb.ru matches 1.. run tellraw @s [{"text":" - Road: cobblestone, stone or stone bricks missing: ","color":"gray"},{"score":{"name":"#road","objective":"sb.ru"}}]
+execute if score #dig_common sb.ru matches 1.. run tellraw @s [{"text":" - Gravel missing on the tower or the road: ","color":"gray"},{"score":{"name":"#dig_common","objective":"sb.ru"}}]
+execute if score #dig_rare sb.ru matches 1.. run tellraw @s [{"text":" - Gravel missing around the loom: ","color":"gray"},{"score":{"name":"#dig_rare","objective":"sb.ru"}}]
