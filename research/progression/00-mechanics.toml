@@ -25,7 +25,8 @@ build = []
 gives = ["dirt", "grass_block", "oak_log", "oak_leaves", "white_wool_stairs", "oak_fence", "campfire", "chest", "red_cushion"]
 mobs = ["zombie", "skeleton", "spider", "creeper"]
 
-# First mandatory milestone: replace the extinguished campfire and place a crafting table.
+# First mandatory milestone: replace the extinguished campfire, with a crafting table, the red
+# cushion and the chest nearby.
 # Breaking the original campfire gives charcoal for a replacement without cobblestone. Activation
 # awards one lava bucket, one ice block and one sapling, then restocks starter supplies over time.
 [[unlock]]
@@ -36,8 +37,8 @@ route = "main"
 note = "research/structures/abandoned-camp"
 after = ["starter_island"]
 method = "structure"
-summary = "Replace the extinguished campfire and place a crafting table; the empty camp chest awards one lava bucket, one ice block and one oak sapling, then restocks starter supplies."
-build = ["campfire", "crafting_table"]
+summary = "Replace the extinguished campfire with a crafting table, red cushion and chest nearby; the empty camp chest awards one lava bucket, one ice block and one oak sapling, then restocks starter supplies."
+build = ["campfire", "crafting_table", "red_cushion", "chest"]
 gives = ["stick", "apple", "oak_sapling"]
 once = ["lava_bucket", "ice", "oak_sapling"]
 
@@ -246,9 +247,8 @@ note = "Azalea trees use oak logs and turn the dirt below into rooted dirt."
 [[process]]
 id = "bone_meal_grass"
 requires = ["bone_meal", "grass_block"]
-gives = ["short_grass", "dandelion", "poppy", "azure_bluet", "oxeye_daisy", "cornflower",
-  "red_tulip", "orange_tulip", "white_tulip", "pink_tulip"]
-note = "Bone meal on grass places short grass and the biome's flower_plains flowers. Requires plains.json to keep minecraft:flower_plains in its vegetal decoration step."
+gives = ["short_grass"]
+note = "The island's plains.json has no vegetal features, so bone meal only places short grass. Flowers come from plains_bone_meal_flowers after the first pasture."
 
 [[process]]
 id = "bone_meal_short_grass"

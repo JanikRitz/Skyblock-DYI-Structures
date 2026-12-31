@@ -17,8 +17,8 @@ and the vanilla Minecraft 26.3 data. Do not edit by hand.
 
 | Tier | Name | New on main line | New with optional routes |
 | --- | --- | --- | --- |
-| 0 | Starter island | 383 | 383 |
-| 1 | Early Overworld | 343 | 454 |
+| 0 | Starter island | 301 | 301 |
+| 1 | Early Overworld | 425 | 536 |
 | 2 | Developed Overworld | 158 | 347 |
 | 3 | Advanced Overworld | 87 | 166 |
 | 4 | Nether | 122 | 147 |
@@ -117,7 +117,7 @@ flowchart LR
   u_starter_island --> u_abandoned_camp
   u_abandoned_camp -.-> u_abandoned_camp_cache
   u_dripstone_cave -.-> u_amethyst_geode
-  u_beach -.-> u_ancient_city
+  u_birch_forest -.-> u_ancient_city
   u_deep_dark -.-> u_ancient_city
   u_snowy_tundra -.-> u_ancient_city
   u_desert -.-> u_badlands
@@ -131,7 +131,7 @@ flowchart LR
   u_fortress_crossroads --> u_bastion
   u_bastion -.-> u_bastion_treasure
   u_abandoned_camp --> u_beach
-  u_pasture -.-> u_birch_forest
+  u_village -.-> u_birch_forest
   u_nether_wastes --> u_blaze_spawner
   u_ocean_ruins -.-> u_buried_treasure
   u_flower_meadow -.-> u_cherry_grove
@@ -144,6 +144,7 @@ flowchart LR
   u_snowy_tundra -.-> u_deep_ocean
   u_beach -.-> u_desert
   u_desert_well -.-> u_desert_pyramid
+  u_pasture -.-> u_desert_pyramid
   u_desert -.-> u_desert_well
   u_pasture_chicken -.-> u_desert_well
   u_deep_dark --> u_dripstone_cave
@@ -151,7 +152,7 @@ flowchart LR
   u_trail_ruins --> u_dripstone_cave
   u_the_end --> u_end_city
   u_end_city -.-> u_end_highlands
-  u_pasture -.-> u_flower_meadow
+  u_village -.-> u_flower_meadow
   u_nether_wastes --> u_fortress_crossroads
   u_snowy_tundra -.-> u_igloo
   u_village -.-> u_igloo
@@ -183,7 +184,6 @@ flowchart LR
   u_birch_forest -.-> u_pillager_outpost
   u_dark_forest -.-> u_pillager_outpost
   u_jungle -.-> u_pillager_outpost
-  u_village -.-> u_pillager_outpost
   u_dripstone_cave --> u_ruined_portal
   u_beach -.-> u_savanna
   u_pasture -.-> u_savanna
@@ -224,22 +224,22 @@ that become unobtainable when the unlock is removed.
 
 | Tier | Route | Unlock | Fires | First | Exclusive | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | main | Abandoned Camp restoration (`abandoned_camp`) | yes | 235 | 1198 | [[research/structures/abandoned-camp]] |
-| 0 | main | Starter Island (`starter_island`) | yes | 148 | 1535 | [[research/structures/abandoned-camp]] |
-| 1 | main | Beach and shallow ocean (`beach`) | yes | 226 | 663 | [[research/structures/beach]] |
+| 0 | main | Abandoned Camp restoration (`abandoned_camp`) | yes | 172 | 1279 | [[research/structures/abandoned-camp]] |
+| 0 | main | Starter Island (`starter_island`) | yes | 129 | 1535 | [[research/structures/abandoned-camp]] |
+| 1 | main | Beach and shallow ocean (`beach`) | yes | 92 | 663 | [[research/structures/beach]] |
 | 1 | main | Mineshaft (`mineshaft`) | yes | 6 | 396 | [[research/structures/mineshaft]] |
-| 1 | main | First animal pasture (`pasture`) | yes | 12 | 439 | [[research/structures/pasture]] |
+| 1 | main | First animal pasture (`pasture`) | yes | 60 | 449 | [[research/structures/pasture]] |
 | 1 | main | Chicken pasture (`pasture_chicken`) | yes | 6 | 0 | [[research/structures/pasture]] |
 | 1 | main | Cow pasture (`pasture_cow`) | yes | 3 | 0 | [[research/structures/pasture]] |
 | 1 | main | Donkey pasture (`pasture_donkey`) | yes | 0 | 0 | [[research/structures/pasture]] |
 | 1 | main | Horse pasture (`pasture_horse`) | yes | 0 | 0 | [[research/structures/pasture]] |
 | 1 | main | Pig pasture (`pasture_pig`) | yes | 2 | 0 | [[research/structures/pasture]] |
-| 1 | main | Sheep pasture (`pasture_sheep`) | yes | 18 | 0 | [[research/structures/pasture]] |
-| 1 | main | Trail Ruins (`trail_ruins`) | yes | 19 | 253 | [[research/structures/trail-ruins]] |
-| 1 | main | Village (first villagers) (`village`) | yes | 42 | 299 | [[research/structures/village-variants]] |
-| 1 | optional | Birch Forest (`birch_forest`) | yes | 22 | 23 | [[research/structures/birch-forest]] |
+| 1 | main | Sheep pasture (`pasture_sheep`) | yes | 44 | 0 | [[research/structures/pasture]] |
+| 1 | main | Trail Ruins (`trail_ruins`) | yes | 23 | 253 | [[research/structures/trail-ruins]] |
+| 1 | main | Village (first villagers) (`village`) | yes | 100 | 299 | [[research/structures/village-variants]] |
+| 1 | optional | Birch Forest (`birch_forest`) | yes | 92 | 23 | [[research/structures/birch-forest]] |
 | 1 | optional | Dappled Forest (poplar) (`dappled_forest`) | yes | 24 | 24 | [[research/structures/dappled-forest]] |
-| 1 | optional | Flower Forest and Meadow (`flower_meadow`) | yes | 6 | 27 | [[research/structures/flower-meadow]] |
+| 1 | optional | Flower Forest and Meadow (`flower_meadow`) | yes | 16 | 27 | [[research/structures/flower-meadow]] |
 | 1 | optional | Mushroom Island (`mushroom_island`) | yes | 3 | 1 | [[research/structures/mushroom-island]] |
 | 1 | optional | Savanna (acacia) (`savanna`) | yes | 30 | 8 | [[research/structures/savanna]] |
 | 1 | optional | Spruce Taiga (`spruce_taiga`) | yes | 35 | 24 | [[research/structures/spruce-taiga]] |
@@ -258,13 +258,13 @@ that become unobtainable when the unlock is removed.
 | 2 | optional | Igloo (`igloo`) | yes | 0 | 0 | [[research/structures/igloo]] |
 | 2 | optional | Jungle tree (`jungle`) | yes | 48 | 31 | [[research/structures/jungle-tree]] |
 | 2 | optional | Jungle Temple (`jungle_temple`) | yes | 1 | 1 | [[research/structures/jungle-temple]] |
-| 2 | optional | Mangrove Swamp (`mangrove_swamp`) | yes | 26 | 28 | [[research/structures/mangrove-swamp]] |
+| 2 | optional | Mangrove Swamp (`mangrove_swamp`) | yes | 27 | 28 | [[research/structures/mangrove-swamp]] |
 | 2 | optional | Monster Room (`monster_room`) | yes | 1 | 0 | [[research/structures/monster-room]] |
 | 2 | optional | Ocean Ruins (`ocean_ruins`) | yes | 17 | 12 | [[research/structures/ocean-ruins]] |
 | 2 | optional | Shipwreck (`shipwreck`) | yes | 2 | 1 | [[research/structures/shipwreck]] |
 | 2 | optional | Snowy plains and frozen peaks (`snowy_tundra`) | yes | 7 | 27 | [[research/structures/snowy-tundra]] |
 | 2 | optional | Swamp Hut (`swamp_hut`) | yes | 0 | 0 | [[research/structures/swamp-hut]] |
-| 2 | optional | Warm ocean and coral reef (`warm_ocean`) | yes | 43 | 32 | [[research/structures/warm-ocean]] |
+| 2 | optional | Warm ocean and coral reef (`warm_ocean`) | yes | 42 | 32 | [[research/structures/warm-ocean]] |
 | 3 | main | Deep Dark (`deep_dark`) | yes | 38 | 293 | [[research/structures/deep-dark]] |
 | 3 | main | Dripstone Cave (`dripstone_cave`) | yes | 3 | 241 | [[research/structures/dripstone-cave]] |
 | 3 | main | Pale Garden (`pale_garden`) | yes | 34 | 267 | [[research/structures/pale-garden]] |
@@ -513,7 +513,7 @@ None.
 | `lilac` | 1 | flower_meadow |
 | `lily_of_the_valley` | 1 | flower_meadow |
 | `lime_bundle` | 2 | warm_ocean |
-| `lime_candle` | 2 | warm_ocean |
+| `lime_candle` | 2 | mangrove_swamp |
 | `lime_concrete` | 2 | warm_ocean |
 | `lime_concrete_powder` | 2 | warm_ocean |
 | `lime_concrete_slab` | 2 | warm_ocean |

@@ -2,6 +2,7 @@
 
 from collections import Counter
 from html import escape
+from itertools import permutations
 from pathlib import Path
 import tomllib
 
@@ -20,7 +21,8 @@ RING = (
     | {(x, 0, z) for x in (-1, 2) for z in range(4)}
 )
 PORCH = {(x, 0, -2) for x in range(-1, 3)}
-SUPPORT = RING | PORCH | {(3, 0, 1)}
+SUPPORT = RING | PORCH
+# The drawn trough; trough_variants() lists every accepted spot.
 TROUGH_STAIRS = {
     (3, 1, 1): "facing=east,half=bottom,shape=straight,waterlogged=true",
 }
@@ -55,16 +57,39 @@ def load_pastures(path=DEFINITIONS):
     return [by_id[f"pasture_{animal}"] for animal in ANIMALS]
 
 
-def common_blocks():
+def shared_blocks():
+    """The layout every pen has in the same place, without the trough."""
     blocks = {pos: ("support", "") for pos in SUPPORT}
     blocks.update({pos: ("pasture_floor", "") for pos in FLOOR})
-    blocks.update({pos: ("waterlogged_oak_stairs", state) for pos, state in TROUGH_STAIRS.items()})
-    blocks.update({pos: ("trough_trapdoor", state) for pos, state in TROUGH_TRAPDOORS.items()})
     for x, _, z in RING:
         pos = (x, 1, z)
         blocks[pos] = ("oak_fence_gate", "facing=north|south,open=false") if pos in GATES else ("oak_fence", "")
-    blocks[(2, 1, 1)] = ("oak_fence", "waterlogged=false")
     return blocks
+
+
+def trough_variants():
+    """The trough on either long side, beside one of the two middle floor rows; the drawn one first.
+
+    Each variant includes its support block and the fence it leans on, which must stay dry.
+    """
+    variants = []
+    for west in (False, True):
+        for row in (1, 2):
+            def place(x, y, z):
+                return (1 - x if west else x), y, z + row - 1
+
+            blocks = {}
+            for block, entries in (("waterlogged_oak_stairs", TROUGH_STAIRS), ("trough_trapdoor", TROUGH_TRAPDOORS)):
+                for pos, state in entries.items():
+                    blocks[place(*pos)] = (block, state.replace("east", "west") if west else state)
+            blocks[place(3, 0, 1)] = ("support", "")
+            blocks[place(2, 1, 1)] = ("oak_fence", "waterlogged=false")
+            variants.append(blocks)
+    return variants
+
+
+def common_blocks(trough=0):
+    return shared_blocks() | trough_variants()[trough]
 
 
 def blocks_for(unlock):
@@ -82,6 +107,14 @@ def blocks_for(unlock):
     return blocks
 
 
+def porch_variants(unlock):
+    """Every left-to-right order of the four porch columns, the drawn layout first."""
+    wanted = {tuple(entry["pos"]): entry["block"] for entry in unlock["decoration"]}
+    columns = [tuple(wanted.get((x, y, -2)) for y in (1, 2)) for x in range(-1, 3)]
+    return [{(x, y, -2): block for x, column in enumerate(order, -1) for y, block in enumerate(column, 1) if block}
+            for order in dict.fromkeys(permutations(columns))]
+
+
 def validate(pastures):
     signatures = set()
     common_requirements = {
@@ -94,7 +127,8 @@ def validate(pastures):
         expected = common_requirements | feature
         if set(unlock["build"]) != expected:
             raise ValueError(f"{unlock['id']}: build requirements do not match its layout")
-        signature = tuple(blocks.get(pos, ("air", "")) for pos in sorted(FEATURE_SLOTS))
+        signature = frozenset(Counter(
+            tuple(blocks.get((x, y, -2), ("air",))[0] for y in (1, 2)) for x in range(-1, 3)).items())
         if signature in signatures:
             raise ValueError(f"{unlock['id']}: duplicate feature signature")
         signatures.add(signature)
@@ -202,8 +236,8 @@ def render_card(unlock):
   </div>
   <h3>Exact layers <small>(north at the top; dots are air or unspecified)</small></h3>
   <div class="layers">{layers}</div>
-  <h3>Mandatory feature coordinates</h3>
-  <div class="table-wrap"><table><thead><tr><th>(x, y, z)</th><th>Block</th><th>Required state</th></tr></thead><tbody>{positions}</tbody></table></div>
+  <h3>Porch feature as drawn <small>(columns may be in any order; block states are free)</small></h3>
+  <div class="table-wrap"><table><thead><tr><th>(x, y, z)</th><th>Block</th><th>Drawn state</th></tr></thead><tbody>{positions}</tbody></table></div>
 </section>"""
 
 
@@ -243,18 +277,22 @@ code {{ white-space:nowrap; }} a {{ color:#265b3b; }}
 </style></head><body><main>
 <h1>Six pasture blueprints</h1>
 <div class="intro">
-<p class="note"><strong>Proposed design, not implemented or tested in Minecraft.</strong>
-The illustrations are schematic; the coordinate layers and block states specify the build.</p>
+<p class="note"><strong>Implemented in the datapack; these are schematics, not in-game screenshots.</strong>
+The coordinate layers and block states specify the build.</p>
 <nav aria-label="Pastures">{''.join(f'<a href="#{animal}">{animal.title()}</a>' for animal in ANIMALS)}</nav>
 <p>Each pen has eight separate dirt/grass floor blocks, 21 solid supports (oak planks and/or cobblestone),
 14 boundary fences, two closed gates, and an elevated trough made from one waterlogged oak stair
 against the fence and two upright oak trapdoors. The gates face north or south in this orientation.
 Its mandatory feature adds the materials listed
 for that animal. Place either gate last to request activation.</p>
-<p>Coordinates use x east, z south and y up. The eight feature slots at x = -1..2, z = -2,
-y = 1..2 must match the specified blocks and otherwise be air. The floor space at x = 0..1,
-z = 0..3 must be air at y = 1 and 2. The trough rests on a solid block at (3, 0, 1).</p>
-<details><summary>Exact shared trough positions and states</summary>
+<p>Coordinates use x east, z south and y up. The porch is the eight feature slots at x = -1..2,
+z = -2, y = 1..2. Its columns may be in any order and only the block types count; unused slots
+must be air. The floor space at x = 0..1,
+z = 0..3 must be air at y = 1 and 2.</p>
+<p>The trough may sit on <strong>either long side</strong>, beside one of the <strong>two middle floor
+rows</strong> (z = 1 or 2). It is drawn at x = 3, z = 1 on a solid block at (3, 0, 1). On the other side,
+mirror it to x = -2 with the stair facing west. Two pens can then share a fence row, with both troughs outside.</p>
+<details><summary>Trough positions and states as drawn</summary>
 <p>Place the stair against the fence with its full side facing away from the fence. Keep the
 adjacent fence at (2, 1, 1) dry; attach and open each trapdoor against the stair's side,
 then waterlog the stair. Trapdoor half and waterlogged state are not restricted.

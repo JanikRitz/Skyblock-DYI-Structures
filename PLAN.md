@@ -71,8 +71,8 @@ The starting island should remain close to the original Skyblock experience:
 - Oak tree and renewable early-game wood path
 - Grass for seeds and an early farming path
 - An extinguished campfire and an initially empty camp chest
-- Abandoned Camp restoration as the first mandatory milestone: replace the campfire
-  and place a crafting table
+- Abandoned Camp restoration as the first mandatory milestone: replace the campfire,
+  with a crafting table, the red cushion and the chest nearby
 - One ice block, one lava bucket and one oak sapling awarded in the camp chest
   after restoration, enabling water, basic stone generation and a tree safety net
 
@@ -80,9 +80,6 @@ The camp starts empty and does not provide vanilla camp loot or crop starts.
 Wheat seeds come from grass; carrots and potatoes come from zombie drops. A full-height
 falling-water block and bone meal can create seagrass containing a second water source.
 The existing slow stick, apple and sapling restock remains planned separately.
-
-The existing camp prototype still has the older cobblestone-floor requirements and
-starts with the ice and lava. Updating it to this design is pending.
 
 The starting island should not assume natural access to every hostile mob. The first
 controlled mob source and the point at which natural spawning becomes available remain
@@ -98,8 +95,8 @@ in-scope items obtainable, 1125 of them on the main line. Every main unlock can 
 from earlier main-line content. Rates and runtime behaviour still need in-game validation.
 Generated schematics cover the [camp](research/structures/camp-preview.html),
 [mineshaft](research/structures/mineshaft-preview.html), and
-[pastures](research/structures/pasture-previews.html); the camp restoration and
-pastures are proposals rather than implemented gameplay.
+[pastures](research/structures/pasture-previews.html); the camp restoration and the
+pastures are implemented.
 
 | Tier | Main line | Optional routes |
 | --- | --- | --- |
@@ -122,14 +119,15 @@ in tier 3. These changes are recorded in the progression model but are not yet
 implemented in the datapack.
 
 Each cow, pig, sheep, chicken, horse and donkey pasture is a separate enclosure using
-eight dirt or grass floor blocks. Each has an elevated waterlogged-stair trough,
+eight dirt or grass floor blocks. Each has an elevated waterlogged-stair trough (on either
+long side, so two pens can share a fence row),
 mandatory species-specific feature and two-gate entrance; placing either gate last
 requests activation. The first completed
 pen provides the shared pasture milestone; it does not unlock the other five animals.
 The island's starting 78 dirt and grass blocks remain a meaningful building constraint.
-Exact proposed blueprints and materials are in `research/structures/pasture.md` and
-its generated preview. Gate detection, animal fit and spawning are not implemented or
-tested in-game.
+The pastures are implemented as specified in `research/structures/pasture.md`, with guide
+advancements and a `skyblock:pasture` biome that enables plains flowers around the first
+pen. They require the camp to be restored first.
 Keep the current 10% zombie iron-nugget drop for now: its incremental rewards encourage
 building a mob platform. The rate can be tuned after playtesting.
 
@@ -221,8 +219,9 @@ confirmed progression decisions in this plan and implementation work in `TASKS.m
 ## Open Questions
 
 1. What exact structure should be the first mandatory post-island milestone?
-   *Decided:* replace the extinguished campfire and place a crafting table to restore
-   the Abandoned Camp. The chest awards the one-off lava bucket, ice block and sapling.
+   *Decided:* replace the extinguished campfire, with a crafting table, red cushion and
+   chest nearby, to restore the Abandoned Camp. The chest awards the one-off lava bucket,
+   ice block and sapling.
 2. Which structures are mandatory for reaching the Nether, and which are optional?
    *Decided:* the Dripstone Cave is the final main Overworld resource milestone and
    gates Nether access; its prerequisites include the other main Overworld branches.

@@ -5,7 +5,7 @@
       "id": "minecraft:iron_ore"
     },
     "title": "Your First Mineshaft",
-    "description": "Build a 3-long stone tunnel with a 5x5 shell and 3x3 interior. To the middle add two 2-high oak fence posts, a 3-log beam, and a lodestone in the floor between the posts.",
+    "description": "3-long 5x5 stone tunnel with fence posts, a log beam and a lodestone.",
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true

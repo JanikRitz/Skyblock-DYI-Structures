@@ -5,7 +5,7 @@
       "id": "minecraft:chest"
     },
     "title": "Restore the Abandoned Camp",
-    "description": "Save 3 logs for a campfire. Build a 5x5 dirt, grass, or cobblestone floor with a cobblestone cross, crafting table, and furnace. Place the lit campfire last, near its original spot.",
+    "description": "Replace the campfire, with a crafting table, cushion and chest nearby.",
     "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true

@@ -95,7 +95,7 @@ flowchart LR
 | Unlock | Build | Gives |
 | --- | --- | --- |
 | [[research/structures/abandoned-camp]] Starter Island | Pre-placed: dirt, grass, oak tree, wool-stair tent, extinguished campfire, empty chest | Oak, dirt; zombies, skeletons, spiders and creepers at night |
-| [[research/structures/abandoned-camp]] Abandoned Camp | Replace the extinguished campfire and place a crafting table; no cobblestone needed | One lava bucket, one ice block and one oak sapling in the chest; small restocking starter supplies |
+| [[research/structures/abandoned-camp]] Abandoned Camp | Replace the extinguished campfire, with a crafting table, red cushion and chest nearby; no cobblestone needed | One lava bucket, one ice block and one oak sapling in the chest; small restocking starter supplies |
 
 Breaking the original campfire normally yields charcoal for its replacement; the island
 also needs enough wood for that replacement and the crafting table. After restoration,
@@ -110,10 +110,9 @@ block; use both sources to make an infinite pool. The 26.3 game code supports th
 technique; its clean-world setup still needs an in-game check. The starter lava bucket
 becomes an empty bucket when the lava is placed.
 
-The current camp prototype still uses the older build requirements and provides ice and
-lava before restoration. The revised opening and safe one-time reward delivery are not
-implemented yet. The [camp preview](structures/camp-preview.html) shows both the
-current island geometry and an example of the proposed restoration.
+Restoration is implemented; activation requires one single chest with three free slots, so
+the one-time reward cannot be lost. The [camp preview](structures/camp-preview.html) shows
+the island geometry and an example restoration.
 
 ### Tier 1 - Early Overworld
 
@@ -128,7 +127,7 @@ current island geometry and an example of the proposed restoration.
 Pens are independent and can be completed in any order; six active pens use 48
 separate floor blocks from the island's initial 78 dirt and grass blocks. The Village
 and pasture-related biome routes need one pen, not all six. Existing optional biome
-routes remain alternative sources of some animals. The proposed gate-triggered layouts,
+routes remain alternative sources of some animals. The implemented gate-triggered layouts,
 materials and mandatory features are in [[research/structures/pasture]]; the
 [generated blueprints](structures/pasture-previews.html) are not in-game screenshots.
 The [mineshaft preview](structures/mineshaft-preview.html) shows the implemented
@@ -265,7 +264,8 @@ These follow from the definitions and need implementation tasks:
 
 - **Plains spawns:** the starter island is in a plains biome. Remove plains passive mobs,
   slimes, witches, endermen, zombie villagers, and zombie-horse riders from `plains.json`
-  so that later unlocks matter, and keep plains bone-meal flowers.
+  so that later unlocks matter. Island plains have no bone-meal flowers; the first
+  pasture's biome provides them.
 - **Trades:** remove the master mason quartz block and pillar trades
   (`remove_trades` in `10-overworld-biomes.toml`); keep cleric locked until the village
   temple; restrict the first village to four professions.
@@ -273,9 +273,9 @@ These follow from the definitions and need implementation tasks:
   block and one oak sapling after restoration, without duplication or loss. It does
   not award camp loot tables or crop starts. Lava becomes renewable at the dripstone
   cave and ice at the snowy tundra.
-- **Animal pastures:** validate the gate-triggered, species-specific blueprints and
-  mandatory features, each using eight separate dirt or grass blocks; activate only
-  the chosen pair. The first pen grants the shared pasture milestone.
+- **Animal pastures (implemented):** gate-triggered, species-specific pens, each using
+  eight separate dirt or grass blocks; only the chosen pair is activated. The first pen
+  grants the shared pasture milestone.
 - **Camp map:** provide the abandoned camp map in the optional hidden cache, since it
   is no longer available from the starter camp's removed loot tables.
 - **Dimension gates:** prevent Nether travel before Dripstone Cave completion, including

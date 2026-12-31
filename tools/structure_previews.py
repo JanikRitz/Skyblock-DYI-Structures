@@ -94,7 +94,6 @@ def read_nbt(path):
 def camp_template(path=TEMPLATE):
     data = read_nbt(path)
     blocks = {}
-    chest_items = []
     for entry in data["blocks"]:
         state = data["palette"][entry["state"]]
         name = state["id"].removeprefix("minecraft:")
@@ -106,8 +105,6 @@ def camp_template(path=TEMPLATE):
         if pos in blocks:
             raise ValueError(f"Duplicate camp position: {pos}")
         blocks[pos] = (name, state.get("properties", {}))
-        if name == "chest":
-            chest_items.extend(item["id"].removeprefix("minecraft:") for item in entry["nbt"]["Items"])
     for entity in data["entities"]:
         if entity["nbt"]["id"] != "minecraft:cushion" or entity["nbt"]["color"] != "red":
             raise ValueError("Unsupported camp entity")
@@ -115,7 +112,7 @@ def camp_template(path=TEMPLATE):
         if pos in blocks:
             raise ValueError(f"Cushion overlaps a block: {pos}")
         blocks[pos] = ("red_cushion", {})
-    return blocks, chest_items
+    return blocks
 
 
 def restored_camp(initial):
@@ -287,15 +284,13 @@ def camp_card(title, blocks, description, detail):
             f'<div class="layers">{layers}</div></section>')
 
 
-def render_camp(initial, chest_items):
+def render_camp(initial):
     counts = Counter(name for name, _ in initial.values())
     counts_text = "".join(f"<li>{counts[name]} {escape(LABELS[name][1])}</li>"
                           for name in ("dirt", "grass_block", "oak_log", "oak_leaves", "white_wool_stairs", "oak_fence"))
-    items = ", ".join(item.replace("_", " ") for item in chest_items) or "nothing"
     intro = f"""
-<div class="intro"><p class="note"><strong>Proposed restoration, not yet implemented.</strong>
-The island geometry comes from the current structure template. Its chest currently contains
-{escape(items)}; the proposed opening instead starts with an empty chest.</p>
+<div class="intro"><p class="note"><strong>Implemented tier-0 milestone.</strong>
+The island geometry comes from the structure template, which starts with an empty chest.</p>
 <p>Coordinates are relative to the template, with x east, z south and y up. The cushion is an
 entity. The isometric view looks from the opposite side to show the camp; north remains at
 the top of the layer maps. Leaves are translucent; the drawings are schematic, not screenshots.</p>
@@ -304,10 +299,11 @@ the top of the layer maps. Leaves are translucent; the drawings are schematic, n
                        "The template starts with an extinguished campfire and the tent shown here.",
                        f"<h3>Template resources</h3><ul>{counts_text}</ul>")
     after = camp_card(
-        "Proposed restored camp", restored_camp(initial),
-        "Replace the campfire and place a crafting table; its illustrated position is an example, not a fixed requirement.",
-        "<h3>Proposed one-time chest reward</h3><ul><li>1 lava bucket</li><li>1 ice block</li>"
-        "<li>1 oak sapling</li></ul><p>Safe delivery, exact placement tolerance and runtime behavior remain to be implemented.</p>",
+        "Restored camp", restored_camp(initial),
+        "Place a crafting table, then a new lit campfire last. The red cushion and one single chest must be "
+        "in the 5x5 area around the fire; the illustrated table position is an example.",
+        "<h3>One-time chest reward</h3><ul><li>1 lava bucket</li><li>1 ice block</li>"
+        "<li>1 oak sapling</li></ul><p>The chest needs three free slots.</p>",
     )
     return page("Phase 0: Abandoned camp", intro + before + after)
 
@@ -337,9 +333,8 @@ Active shell stone can convert to coal or iron ore.</p></div></div>
 
 
 def main():
-    camp, chest_items = camp_template()
     outputs = {
-        OUTPUT / "camp-preview.html": render_camp(camp, chest_items),
+        OUTPUT / "camp-preview.html": render_camp(camp_template()),
         OUTPUT / "mineshaft-preview.html": render_mineshaft(mineshaft_blocks()),
     }
     for path, content in outputs.items():

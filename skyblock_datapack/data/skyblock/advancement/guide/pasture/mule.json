@@ -1,0 +1,27 @@
+{
+  "parent": "skyblock:guide/pasture/donkey",
+  "display": {
+    "icon": {
+      "id": "minecraft:lead"
+    },
+    "title": "Stubborn Offspring",
+    "description": "Breed a horse with a donkey to get a mule.",
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "mule": {
+      "trigger": "minecraft:bred_animals",
+      "conditions": {
+        "child": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "minecraft:mule"
+          }
+        }
+      }
+    }
+  }
+}

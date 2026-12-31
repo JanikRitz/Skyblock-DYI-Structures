@@ -1,0 +1,18 @@
+{
+  "parent": "skyblock:guide/abandoned_camp",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_fence_gate"
+    },
+    "title": "Pen Plans",
+    "description": "Fence a 4x6 cobblestone or plank rectangle, dirt inside. Gates on a short side show what's missing.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

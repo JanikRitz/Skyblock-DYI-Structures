@@ -1,0 +1,7 @@
+execute if score #closest sb.pa matches 0 run tellraw @s {"text":" - Porch: add one animal's feature (see the animal advancements)","color":"gray"}
+execute if score #closest sb.pa matches 1 if score #closest_miss sb.pa matches 1.. run tellraw @s [{"text":" - Porch: closest is the cow feature, wrong blocks: ","color":"gray"},{"score":{"name":"#closest_miss","objective":"sb.pa"}}]
+execute if score #closest sb.pa matches 2 if score #closest_miss sb.pa matches 1.. run tellraw @s [{"text":" - Porch: closest is the pig feature, wrong blocks: ","color":"gray"},{"score":{"name":"#closest_miss","objective":"sb.pa"}}]
+execute if score #closest sb.pa matches 3 if score #closest_miss sb.pa matches 1.. run tellraw @s [{"text":" - Porch: closest is the sheep feature, wrong blocks: ","color":"gray"},{"score":{"name":"#closest_miss","objective":"sb.pa"}}]
+execute if score #closest sb.pa matches 4 if score #closest_miss sb.pa matches 1.. run tellraw @s [{"text":" - Porch: closest is the chicken feature, wrong blocks: ","color":"gray"},{"score":{"name":"#closest_miss","objective":"sb.pa"}}]
+execute if score #closest sb.pa matches 5 if score #closest_miss sb.pa matches 1.. run tellraw @s [{"text":" - Porch: closest is the horse feature, wrong blocks: ","color":"gray"},{"score":{"name":"#closest_miss","objective":"sb.pa"}}]
+execute if score #closest sb.pa matches 6 if score #closest_miss sb.pa matches 1.. run tellraw @s [{"text":" - Porch: closest is the donkey feature, wrong blocks: ","color":"gray"},{"score":{"name":"#closest_miss","objective":"sb.pa"}}]

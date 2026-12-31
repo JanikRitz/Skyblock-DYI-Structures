@@ -53,9 +53,9 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
 - [x] Restrict starter plains spawns to zombie, skeleton, spider, and creeper.
   - Done in `plains.json`: ambient (bat), creature (all six animals), slime, witch,
     enderman, zombie villager, zombie horse and glow squid removed; the four hostiles
-    keep their weights. `flower_plains` vegetal feature untouched.
-  - Open: verify in-game that one night on the island spawns only the four hostiles and
-    that bone meal still grows plains flowers.
+    keep their weights. Its features are empty, so bone meal grows flowers only in the
+    pasture biome (checked by `tools/gametest.py`).
+  - Open: verify in-game that one night on the island spawns only the four hostiles.
 
 - [ ] Remove the master mason quartz block and quartz pillar trades.
   - Acceptance: a master mason offers no quartz before the Nether; a replacement trade, if
@@ -67,17 +67,21 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
   - Acceptance: a completed camp activates once; its chest restocks starter supplies
     on a cooldown; an incomplete camp gives clear feedback.
 
-- [ ] Revise the camp and starting island to match the new tier-0 design.
-  - Start with an extinguished campfire and an empty chest; require a replacement lit
-    campfire and a crafting table, without cobblestone, a furnace, or a rebuilt floor.
-  - Acceptance: breaking the original campfire yields charcoal for its replacement;
-    activation awards exactly one lava bucket, one ice block and one oak sapling in
-    the chest without deleting existing contents, even if it is missing or full initially.
-    Repeated activation and `/reload` cannot duplicate the reward. A clean-world
-    player can then make a cobblestone generator and continue the existing supply loop;
-    no vanilla camp loot or crop starts are added.
+- [x] Revise the camp and starting island to match the new tier-0 design.
+  - Done: the island starts with an extinguished campfire and an empty chest. Restoring
+    needs a replacement lit campfire, a crafting table, a red cushion and one single chest
+    with three free slots; activation awards one lava bucket, one ice block and one oak
+    sapling once. `python tools/gametest.py` covers this on the real template.
+  - Open playtest: a clean-world run from charcoal to cobblestone generator.
 
-- [ ] Implement separate animal pastures.
+- [x] Implement separate animal pastures.
+  - Done: gate-triggered activation, six species, advancements and pasture biome
+    (`research/structures/pasture.md`). `python tools/gametest.py` covers all rotations,
+    both gate positions, trough containment, all four trough spots, a mirrored pair sharing
+    a fence row, camp requirement, incomplete and mixed
+    builds, dismantle and repair, `/reload`, late joiners and bone-meal flowers.
+  - Open playtests: leading horses and donkeys through the gates, unloaded-chunk edges,
+    two players building at once, and blocked-interior spawn retry.
   - Acceptance: cow, pig, sheep, chicken, horse and donkey pens can be completed in
     any order. Validate the exact eight-block floor, elevated waterlogged-stair and
     trapdoor trough, mandatory species feature and either gate placed last in all four

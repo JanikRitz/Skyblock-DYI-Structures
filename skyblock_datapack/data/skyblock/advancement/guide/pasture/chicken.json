@@ -1,0 +1,18 @@
+{
+  "parent": "skyblock:guide/pasture/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:egg"
+    },
+    "title": "Coop Dreams",
+    "description": "Add a trapdoor and a fence, each with a slab on top, to the porch.",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

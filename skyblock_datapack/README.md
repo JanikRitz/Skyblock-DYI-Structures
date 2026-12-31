@@ -8,25 +8,36 @@ carrot and potato keep their vanilla rates and conditions.
 
 ## Early progression guide
 
-This describes the current prototype. The planned revision in `PLAN.md` makes camp
-restoration require only a replacement campfire and crafting table, with lava, ice
-and an oak sapling awarded afterward; that revision is not implemented yet.
 See the [camp preview](../research/structures/camp-preview.html) for the island
-and proposed restoration.
+and an example restoration.
 
 New players receive a chat message pointing them to the Skyblock Guide advancement
 tab. Vanilla advancement tabs are disabled; vanilla recipe-book unlocks remain.
 
-Save three logs to craft a replacement campfire. Make a 5x5 floor of dirt, grass,
-cobblestone or mossy cobblestone, with a five-block cobblestone cross under the fire;
-add a crafting table and furnace. Place the lit campfire last, at the same height and
-within one block on each horizontal axis of the original position. A single chest in
-the 5x5 area is optional for activation but required to receive camp supplies.
+Save three logs to craft a replacement campfire. Have a crafting table, a red cushion
+and exactly one single chest (with three free slots) in the 5x5 area around the
+campsite. Place the lit campfire last, at the same height and within one block on each
+horizontal axis of the original position. The chest then receives one lava bucket, one
+ice block and one oak sapling, and restocks small camp supplies over time.
 
 Afterward, smelt cobblestone into stone, reuse four oak fences from the tent, and
 collect nine iron nuggets from zombies to craft an ingot. Use the ingot and eight
 chiseled stone bricks to craft the lodestone. The mineshaft advancement is awarded
 to nearby players when a valid module activates, not merely when its anchor is placed.
+
+## Animal pastures
+
+After restoring the camp, build a pen and place the last oak fence gate. Each of the six
+animals has its own porch feature (columns in any order, block orientation free; the water trough may
+be on either long side, beside a middle floor row) and gives one pair per world; the first pen also gives
+a pumpkin (handed to the player who placed the gate) and turns the surroundings into a
+flowering plains biome. The **Pen Plans** advancement gives the basic rectangle, the gate
+reports what is still missing, and the
+[pasture previews](../research/structures/pasture-previews.html) show every block.
+
+Existing worlds must be closed and reopened once to load the pasture biome.
+Regenerate the files under `function/pasture/generated` and `advancement/guide/pasture`
+with `python tools/pasture_datapack.py` instead of editing them.
 
 ## Mineshaft module
 

@@ -5,7 +5,7 @@
       "id": "minecraft:stone_pickaxe"
     },
     "title": "Prepare for Mining",
-    "description": "Smelt cobblestone into stone, collect 4 oak fences, and collect enough iron nuggets from zombies for an ingot. Use the ingot and 8 chiseled stone bricks to make a lodestone.",
+    "description": "Get stone, 4 oak fences and iron from zombies, then craft a lodestone.",
     "frame": "task"
   },
   "criteria": {

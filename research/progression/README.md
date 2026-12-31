@@ -23,6 +23,9 @@ python tools/progression.py --fetch          # redownload the vanilla data
 python tools/test_progression.py -v          # regression tests; requires the local data cache
 python tools/pasture_previews.py             # regenerate the six pasture blueprints
 python tools/test_pasture_previews.py -v     # check the pasture layouts and requirements
+python tools/pasture_datapack.py             # regenerate the pasture functions and advancements
+python tools/test_pasture_datapack.py -v     # check the generated files are current
+python tools/gametest.py                     # test the pastures on a Java 26.3 GameTest server
 python tools/structure_previews.py           # regenerate camp and mineshaft blueprints
 python tools/test_structure_previews.py -v   # check those previews against the datapack
 ```
@@ -48,9 +51,11 @@ The first pasture is a shared milestone after any one of the six species-specifi
 its `build` alternatives do not require a separate seventh pen. Item reachability
 does not validate floor-block quantities, pen overlap, or finite dirt budgets.
 The pasture species' `decoration` fields provide mandatory block coordinates and
-selected states to the preview generator; they are not interpreted by the solver or
-implemented in the datapack. Preview tests check that their item types agree with
-the corresponding `build` requirements.
+selected states to the preview generator and to `tools/pasture_datapack.py`, which
+writes the datapack checks; the solver does not interpret them. Preview tests check
+that their item types agree with the corresponding `build` requirements. After a layout
+change, run `python tools/pasture_datapack.py` and `python tools/gametest.py` (in-game
+check; needs a local Minecraft 26.3 installation).
 
 ## What the Tool Derives Automatically
 

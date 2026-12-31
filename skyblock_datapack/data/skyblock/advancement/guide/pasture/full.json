@@ -1,0 +1,36 @@
+{
+  "parent": "skyblock:guide/pasture/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_carrot"
+    },
+    "title": "Full Farmyard",
+    "description": "Give all six animals a home of their own.",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "cow": {
+      "trigger": "minecraft:impossible"
+    },
+    "pig": {
+      "trigger": "minecraft:impossible"
+    },
+    "sheep": {
+      "trigger": "minecraft:impossible"
+    },
+    "chicken": {
+      "trigger": "minecraft:impossible"
+    },
+    "horse": {
+      "trigger": "minecraft:impossible"
+    },
+    "donkey": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

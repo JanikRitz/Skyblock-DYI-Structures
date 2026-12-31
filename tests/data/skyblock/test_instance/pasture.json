@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:function",
+  "environment": "skyblock:pasture",
+  "function": "skyblock:pasture",
+  "max_ticks": 2000,
+  "setup_ticks": 100,
+  "structure": "minecraft:empty"
+}

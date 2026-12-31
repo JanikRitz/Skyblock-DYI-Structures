@@ -21,7 +21,8 @@ remove_trades = ["mason/5/emerald_quartz_block", "mason/5/emerald_quartz_pillar"
 # Each species has its own independently activated pen with eight dirt/grass floor
 # blocks. The shared pasture milestone fires after any one pen, rather than costing a seventh
 # pen or forcing a particular animal first. Pumpkin remains the shared meadow seed.
-# The decoration fields specify the mandatory feature layouts for pasture_previews.py.
+# The decoration fields specify the mandatory feature layouts for pasture_previews.py and
+# pasture_datapack.py.
 # The progression solver ignores coordinates and states; see research/structures/pasture.md.
 [[unlock]]
 id = "pasture"

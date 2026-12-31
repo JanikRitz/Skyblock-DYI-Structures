@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "minecraft:oak_fence_gate"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "skyblock:pasture/on_place"
+  }
+}
