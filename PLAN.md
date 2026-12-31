@@ -130,6 +130,9 @@ advancements and a `skyblock:pasture` biome that enables plains flowers around t
 pen. They require the camp to be restored first.
 **Decided:** the first village needs only a pasture, not the Beach: its windows may be wooden
 fences instead of glass. The Beach is required for the tier-2 village professions instead.
+**Decided:** the Beach erodes cobblestone, so gravel and therefore dirt become renewable there.
+Resource rates should be neither a struggle nor trivial, and slow collections such as the trail
+ruins finds should fill up while the player builds out the island.
 Keep the current 10% zombie iron-nugget drop for now: its incremental rewards encourage
 building a mob platform. The rate can be tuned after playtesting.
 

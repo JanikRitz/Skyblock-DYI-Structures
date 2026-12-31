@@ -157,10 +157,10 @@ requires = ["mob:horse", "mob:donkey", "golden_carrot|golden_apple|wheat|apple|s
 mobs = ["mule"]
 note = "Breeding a horse with a donkey (golden food to enter love mode; any food tames/feeds)."
 
-# Shallow ocean/beach. The pond is dug out and filled by the player; the transformation turns
-# the dirt shore strip slowly into sand (like mineshaft stone -> ore) and the pond floor into
-# gravel and the occasional clay disk (vanilla clay disks generate in shallow water), which
-# makes sand, glass, gravel and clay renewable on the main line.
+# Shallow ocean/beach (draft, research/structures/beach.md). The sea slowly erodes the cobblestone
+# shore to sand and the cobblestone seabed to gravel and clay, which makes sand, glass, gravel and
+# clay renewable on the main line. Dirt would be a finite input. Three water layers near sea level
+# are needed for cod, salmon and squid to spawn.
 [[unlock]]
 id = "beach"
 name = "Beach and shallow ocean"
@@ -169,8 +169,8 @@ route = "main"
 note = "research/structures/beach"
 after = ["abandoned_camp"]
 method = "biome"
-summary = "Water pond (at least 3 blocks deep) with a dirt shore and a small oak dock; becomes a beach/ocean region whose shore dirt slowly turns into sand and floor into gravel and clay."
-build = ["water_bucket", "dirt", "oak_planks", "oak_fence"]
+summary = "Water pond (3 blocks deep) with a cobblestone shore and a small oak dock with a barrel; becomes a beach/ocean region whose shore slowly erodes to sand and seabed to gravel and clay."
+build = ["water_bucket", "cobblestone", "oak_planks", "oak_fence", "barrel"]
 gives = ["sand", "gravel", "clay", "sugar_cane", "kelp", "seagrass"]
 mobs = ["turtle", "cod", "salmon", "squid"]
 

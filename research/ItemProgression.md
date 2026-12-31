@@ -76,7 +76,8 @@ flowchart LR
   camp --> pens & beach & mineshaft
   pens -->|"any one pen"| pasture
   pasture --> village
-  mineshaft --> trail & depths
+  mineshaft & beach --> trail
+  mineshaft --> depths
   village & beach & mineshaft --> professions
   depths --> trials
   trials --> deepdark
@@ -119,10 +120,10 @@ the island geometry and an example restoration.
 | Unlock | Build | Gives |
 | --- | --- | --- |
 | [[research/structures/pasture]] Animal pastures | One pen per species, each with eight dirt/grass floor blocks, an elevated waterlogged-stair and trapdoor trough, two gates and a mandatory animal-specific feature | The first pen of each species supplies its pair: cow, pig, sheep, chicken, horse or donkey; the first pen overall also enables the shared pasture milestone |
-| [[research/structures/beach]] Beach | Pond at least 3 deep with a dirt shore and dock | Renewable sand, gravel and clay; sugar cane, kelp, turtles, fish |
+| [[research/structures/beach]] Beach (draft) | Pond 3 deep at sea level with a cobblestone shore and a dock | Renewable sand, gravel and clay (and so dirt); sugar cane, kelp, turtles, fish |
 | [[research/structures/village-variants]] Village (implemented) | Plains house with two beds and a chest, farm plot, meeting place | Two villagers, bell; farmer, fisherman, shepherd and fletcher trades |
 | [[research/structures/mineshaft]] Mineshaft (implemented) | 5x5 stone tunnel, oak arch, lodestone | Stone slowly converts to coal and iron ore |
-| [[research/structures/trail-ruins]] Trail Ruins | Mud bricks, bricks, terracotta, gravel floor | Suspicious gravel with trail ruins archaeology loot (sherds, trims) |
+| [[research/structures/trail-ruins]] Trail Ruins (draft) | Broken tower with glazed terracotta, brick or mud brick room with a loom, road, gravel dig sites | Suspicious gravel with trail ruins archaeology loot (sherds, trims) |
 
 Pens are independent and can be completed in any order; six active pens use 48
 separate floor blocks from the island's initial 78 dirt and grass blocks. The Village

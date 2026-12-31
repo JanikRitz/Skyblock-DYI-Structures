@@ -33,10 +33,10 @@ name = "Trail Ruins"
 tier = 1
 route = "main"
 note = "research/structures/trail-ruins"
-after = ["mineshaft"]
+after = ["mineshaft", "beach"]
 method = "structure"
-summary = "Half-buried ruin of mud bricks, bricks and terracotta around a gravel floor; marked gravel slowly turns into suspicious gravel that is brushed with trail ruins archaeology loot."
-build = ["mud_bricks", "bricks", "terracotta", "gravel", "brush"]
+summary = "Broken tower with a glazed terracotta band, a brick or mud brick room with a loom and a stretch of road, partly buried in gravel; the gravel slowly turns into suspicious gravel that is brushed with trail ruins archaeology loot."
+build = ["bricks|mud_bricks", "terracotta", "yellow_glazed_terracotta|blue_glazed_terracotta|red_glazed_terracotta", "gravel", "cobblestone", "loom", "brush"]
 loot = ["archaeology/trail_ruins_common", "archaeology/trail_ruins_rare"]
 
 # The final Overworld resource milestone follows the other main branches. Vanilla dripstone

@@ -1,5 +1,27 @@
 # Experiments
 
+## Beach and Trail Ruins drafts (Java 26.3, GameTest server)
+
+One-off test of the layouts in `tools/draft_previews.py`, on a disposable pack copy.
+
+Observed:
+
+- Four water buckets per layer fill the 5 by 3 by 3 pond with 45 sources; nothing leaks.
+- Sand, gravel and clay set by command stay in place on their solid support. With four supports
+  removed and the condition `unless block ~ ~-1 ~ #minecraft:replaceable`, exactly those four
+  cells were skipped and nothing fell.
+- All 19 dig sites of the ruin hold suspicious gravel, and brushing returns each to gravel.
+- Vanilla spawn rules, evaluated for a sea level of 63: cod, salmon and squid can spawn in the
+  middle water layer with the surface at y=62 and y=64, but not at y=65 or y=150. Turtles can
+  spawn on the sand up to y=65, not at y=150. The test world's own sea level is -63, so natural
+  spawning cannot be observed there.
+- Bone meal grows seagrass on the seabed. Two turtles stayed on each beach for two minutes.
+- `suspicious_gravel{LootTable:"minecraft:archaeology/trail_ruins_common"}` set by command gave
+  all 31 common finds in 400 brushings, the rare table all 12. The block always became gravel.
+
+Decisions: require the pond near sea level, award the first turtles directly, and set suspicious
+gravel with its loot table by command.
+
 ## Mineshaft and first village (Java 26.3, GameTest server)
 
 Command: `python tools/gametest.py`. A mock survival player places each lodestone and door

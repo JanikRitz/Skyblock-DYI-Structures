@@ -202,7 +202,7 @@ flowchart LR
   u_stronghold --> u_the_end
   u_beach --> u_trail_ruins
   u_mineshaft --> u_trail_ruins
-  u_pasture_chicken --> u_trail_ruins
+  u_pasture --> u_trail_ruins
   u_mineshaft_depths --> u_trial_chambers
   u_beach --> u_village
   u_pasture --> u_village
@@ -235,14 +235,14 @@ that become unobtainable when the unlock is removed.
 | 1 | main | Horse pasture (`pasture_horse`) | yes | 0 | 0 | [[research/structures/pasture]] |
 | 1 | main | Pig pasture (`pasture_pig`) | yes | 2 | 0 | [[research/structures/pasture]] |
 | 1 | main | Sheep pasture (`pasture_sheep`) | yes | 44 | 0 | [[research/structures/pasture]] |
-| 1 | main | Trail Ruins (`trail_ruins`) | yes | 23 | 253 | [[research/structures/trail-ruins]] |
-| 1 | main | Village (first villagers) (`village`) | yes | 100 | 299 | [[research/structures/village-variants]] |
-| 1 | optional | Birch Forest (`birch_forest`) | yes | 92 | 23 | [[research/structures/birch-forest]] |
+| 1 | main | Trail Ruins (`trail_ruins`) | yes | 19 | 253 | [[research/structures/trail-ruins]] |
+| 1 | main | Village (first villagers) (`village`) | yes | 101 | 299 | [[research/structures/village-variants]] |
+| 1 | optional | Birch Forest (`birch_forest`) | yes | 93 | 23 | [[research/structures/birch-forest]] |
 | 1 | optional | Dappled Forest (poplar) (`dappled_forest`) | yes | 24 | 24 | [[research/structures/dappled-forest]] |
-| 1 | optional | Flower Forest and Meadow (`flower_meadow`) | yes | 16 | 27 | [[research/structures/flower-meadow]] |
+| 1 | optional | Flower Forest and Meadow (`flower_meadow`) | yes | 17 | 27 | [[research/structures/flower-meadow]] |
 | 1 | optional | Mushroom Island (`mushroom_island`) | yes | 3 | 1 | [[research/structures/mushroom-island]] |
 | 1 | optional | Savanna (acacia) (`savanna`) | yes | 30 | 8 | [[research/structures/savanna]] |
-| 1 | optional | Spruce Taiga (`spruce_taiga`) | yes | 35 | 24 | [[research/structures/spruce-taiga]] |
+| 1 | optional | Spruce Taiga (`spruce_taiga`) | yes | 36 | 24 | [[research/structures/spruce-taiga]] |
 | 2 | main | Mineshaft Depths (spider corridor) (`mineshaft_depths`) | yes | 41 | 333 | [[research/structures/mineshaft]] |
 | 2 | main | Trial Chambers (`trial_chambers`) | yes | 44 | 311 | [[research/structures/trial-chambers]] |
 | 2 | main | Village professions and breeding (`village_professions`) | yes | 31 | 287 | [[research/structures/village-variants]] |

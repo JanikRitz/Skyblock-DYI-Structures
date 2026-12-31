@@ -115,9 +115,18 @@ This backlog follows the MVP timeline in the project plan. Complete tasks in ord
   - Acceptance: bone meal grows seagrass in full-height falling water from the single
     ice source, leaving another collectible source that can start an infinite pool.
 
-- [ ] Implement the Beach module: shore dirt to sand, pond floor to gravel and clay.
+- [x] Review the Beach and Trail Ruins drafts (`research/structures/beach.md`, `trail-ruins.md`).
+  - Decided: dirt may become renewable at the Beach, its yields stay as drafted, the ruin buries
+    one find every 120 seconds, and support blocks are never checked.
+
+- [ ] Implement the Beach module: cobblestone shore to sand, seabed to gravel and clay.
   - Acceptance: conversions follow the mineshaft pattern and never touch blocks outside the
-    validated pond.
+    validated pond; cells without support are skipped; a pond at the wrong height is reported;
+    the turtles and plants are awarded once.
+
+- [ ] Implement the Trail Ruins module: dig-site gravel to suspicious gravel.
+  - Acceptance: only the 19 dig sites change, and rare finds only appear in the room; brushed
+    blocks renew; damage pauses the site; looms elsewhere stay silent; repeated activation and `/reload` duplicate nothing.
 
 - [ ] Implement the Dripstone Cave module and verify renewable lava from dripstone cauldrons.
   - Acceptance: it follows the other main Overworld branches; the single starter lava
