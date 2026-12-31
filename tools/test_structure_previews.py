@@ -1,6 +1,7 @@
 import unittest
 from collections import Counter
 
+import readme_previews
 import structure_previews as previews
 
 
@@ -44,6 +45,10 @@ class StructurePreviewTests(unittest.TestCase):
     def test_rotation_preserves_camp_geometry_and_states(self):
         initial = previews.camp_template()
         self.assertEqual(previews.rotate_camp_view(previews.rotate_camp_view(initial)), initial)
+
+    def test_readme_images_match_the_blueprints(self):
+        for path, text in readme_previews.outputs().items():
+            self.assertEqual(path.read_text(encoding="utf-8"), text, f"Run tools/readme_previews.py ({path.name})")
 
 
 if __name__ == "__main__":

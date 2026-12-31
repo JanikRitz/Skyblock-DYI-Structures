@@ -32,7 +32,8 @@ python tools/site_previews.py                # regenerate the beach and trail ru
 python tools/test_site_datapack.py -v        # check their files, previews and requirements
 python tools/gametest.py                     # test all structures on a Java 26.3 GameTest server
 python tools/structure_previews.py           # regenerate camp, mineshaft and village blueprints
-python tools/test_structure_previews.py -v   # check those previews against the datapack
+python tools/readme_previews.py              # export the README images; run after the other previews
+python tools/test_structure_previews.py -v   # check those previews and the README images
 ```
 
 Vanilla data is downloaded from `misode/mcmeta` (tag `26.3-summary`) into
