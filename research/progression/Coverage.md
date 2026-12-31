@@ -8,8 +8,8 @@ and the vanilla Minecraft 26.3 data. Do not edit by hand.
 - Vanilla items: 1657
 - Out of scope (creative-only, technical, or deliberately excluded): 123
 - In scope: 1534
-- Obtainable on the main line: 1126 (73%)
-- Obtainable only through optional routes: 408
+- Obtainable on the main line: 1125 (73%)
+- Obtainable only through optional routes: 409
 - Total covered: 1534 (100%)
 - Not yet obtainable: 0
 
@@ -17,9 +17,9 @@ and the vanilla Minecraft 26.3 data. Do not edit by hand.
 
 | Tier | Name | New on main line | New with optional routes |
 | --- | --- | --- | --- |
-| 0 | Starter island | 477 | 477 |
-| 1 | Early Overworld | 253 | 363 |
-| 2 | Developed Overworld | 155 | 344 |
+| 0 | Starter island | 383 | 383 |
+| 1 | Early Overworld | 343 | 454 |
+| 2 | Developed Overworld | 158 | 347 |
 | 3 | Advanced Overworld | 87 | 166 |
 | 4 | Nether | 122 | 147 |
 | 5 | End | 32 | 37 |
@@ -111,6 +111,7 @@ flowchart LR
   u_starter_island --> u_abandoned_camp
   u_abandoned_camp -.-> u_abandoned_camp_cache
   u_dripstone_cave -.-> u_amethyst_geode
+  u_beach -.-> u_ancient_city
   u_deep_dark -.-> u_ancient_city
   u_snowy_tundra -.-> u_ancient_city
   u_desert -.-> u_badlands
@@ -126,7 +127,7 @@ flowchart LR
   u_abandoned_camp --> u_beach
   u_pasture -.-> u_birch_forest
   u_nether_wastes --> u_blaze_spawner
-  u_shipwreck -.-> u_buried_treasure
+  u_ocean_ruins -.-> u_buried_treasure
   u_flower_meadow -.-> u_cherry_grove
   u_bastion -.-> u_crimson_forest
   u_beach -.-> u_dappled_forest
@@ -138,7 +139,7 @@ flowchart LR
   u_beach -.-> u_desert
   u_desert_well -.-> u_desert_pyramid
   u_desert -.-> u_desert_well
-  u_pasture -.-> u_desert_well
+  u_village -.-> u_desert_well
   u_deep_dark --> u_dripstone_cave
   u_pale_garden --> u_dripstone_cave
   u_trail_ruins --> u_dripstone_cave
@@ -162,8 +163,8 @@ flowchart LR
   u_spruce_taiga -.-> u_mushroom_island
   u_ruined_portal --> u_nether_wastes
   u_deep_ocean -.-> u_ocean_monument
-  u_beach -.-> u_ocean_ruins
   u_jungle -.-> u_ocean_ruins
+  u_village -.-> u_ocean_ruins
   u_deep_dark -.-> u_ominous_trials
   u_village_professions --> u_pale_garden
   u_abandoned_camp --> u_pasture
@@ -187,9 +188,8 @@ flowchart LR
   u_spruce_taiga -.-> u_swamp_hut
   u_village -.-> u_swamp_hut
   u_stronghold --> u_the_end
-  u_beach --> u_trail_ruins
   u_mineshaft --> u_trail_ruins
-  u_pasture --> u_trail_ruins
+  u_village --> u_trail_ruins
   u_mineshaft_depths --> u_trial_chambers
   u_beach --> u_village
   u_pasture --> u_village
@@ -211,23 +211,23 @@ that become unobtainable when the unlock is removed.
 
 | Tier | Route | Unlock | Fires | First | Exclusive | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | main | Abandoned Camp restoration (`abandoned_camp`) | yes | 337 | 1198 | [[research/structures/abandoned-camp]] |
-| 0 | main | Starter Island (`starter_island`) | yes | 140 | 1535 | [[research/structures/abandoned-camp]] |
-| 1 | main | Beach and shallow ocean (`beach`) | yes | 145 | 662 | [[research/structures/beach]] |
-| 1 | main | Mineshaft (`mineshaft`) | yes | 4 | 394 | [[research/structures/mineshaft]] |
-| 1 | main | Pasture (plains animals) (`pasture`) | yes | 29 | 439 | [[research/structures/pasture]] |
-| 1 | main | Trail Ruins (`trail_ruins`) | yes | 18 | 253 | [[research/structures/trail-ruins]] |
-| 1 | main | Village (first villagers) (`village`) | yes | 39 | 299 | [[research/structures/village-variants]] |
+| 0 | main | Abandoned Camp restoration (`abandoned_camp`) | yes | 235 | 1198 | [[research/structures/abandoned-camp]] |
+| 0 | main | Starter Island (`starter_island`) | yes | 148 | 1535 | [[research/structures/abandoned-camp]] |
+| 1 | main | Beach and shallow ocean (`beach`) | yes | 222 | 663 | [[research/structures/beach]] |
+| 1 | main | Mineshaft (`mineshaft`) | yes | 6 | 396 | [[research/structures/mineshaft]] |
+| 1 | main | Pasture (plains animals) (`pasture`) | yes | 23 | 439 | [[research/structures/pasture]] |
+| 1 | main | Trail Ruins (`trail_ruins`) | yes | 19 | 253 | [[research/structures/trail-ruins]] |
+| 1 | main | Village (first villagers) (`village`) | yes | 64 | 299 | [[research/structures/village-variants]] |
 | 1 | optional | Birch Forest (`birch_forest`) | yes | 22 | 23 | [[research/structures/birch-forest]] |
 | 1 | optional | Dappled Forest (poplar) (`dappled_forest`) | yes | 24 | 24 | [[research/structures/dappled-forest]] |
-| 1 | optional | Flower Forest and Meadow (`flower_meadow`) | yes | 15 | 27 | [[research/structures/flower-meadow]] |
+| 1 | optional | Flower Forest and Meadow (`flower_meadow`) | yes | 6 | 27 | [[research/structures/flower-meadow]] |
 | 1 | optional | Mushroom Island (`mushroom_island`) | yes | 3 | 1 | [[research/structures/mushroom-island]] |
-| 1 | optional | Savanna (acacia) (`savanna`) | yes | 29 | 8 | [[research/structures/savanna]] |
+| 1 | optional | Savanna (acacia) (`savanna`) | yes | 30 | 8 | [[research/structures/savanna]] |
 | 1 | optional | Spruce Taiga (`spruce_taiga`) | yes | 35 | 24 | [[research/structures/spruce-taiga]] |
-| 2 | main | Mineshaft Depths (spider corridor) (`mineshaft_depths`) | yes | 41 | 331 | [[research/structures/mineshaft]] |
-| 2 | main | Trial Chambers (`trial_chambers`) | yes | 19 | 310 | [[research/structures/trial-chambers]] |
-| 2 | main | Village professions and breeding (`village_professions`) | yes | 27 | 287 | [[research/structures/village-variants]] |
-| 2 | optional | Abandoned Camp hidden cache (`abandoned_camp_cache`) | yes | 4 | 4 | [[research/structures/abandoned-camp]] |
+| 2 | main | Mineshaft Depths (spider corridor) (`mineshaft_depths`) | yes | 41 | 333 | [[research/structures/mineshaft]] |
+| 2 | main | Trial Chambers (`trial_chambers`) | yes | 44 | 311 | [[research/structures/trial-chambers]] |
+| 2 | main | Village professions and breeding (`village_professions`) | yes | 31 | 287 | [[research/structures/village-variants]] |
+| 2 | optional | Abandoned Camp hidden cache (`abandoned_camp_cache`) | yes | 5 | 5 | [[research/structures/abandoned-camp]] |
 | 2 | optional | Badlands (`badlands`) | yes | 14 | 11 | [[research/structures/badlands]] |
 | 2 | optional | Bamboo Jungle (`bamboo_jungle`) | yes | 0 | 0 | [[research/structures/bamboo-jungle]] |
 | 2 | optional | Buried Treasure (`buried_treasure`) | yes | 3 | 2 | [[research/structures/buried-treasure]] |
@@ -237,15 +237,15 @@ that become unobtainable when the unlock is removed.
 | 2 | optional | Desert biome (`desert`) | yes | 21 | 31 | [[research/structures/desert]] |
 | 2 | optional | Desert Well (`desert_well`) | yes | 2 | 7 | [[research/structures/desert-well]] |
 | 2 | optional | Igloo (`igloo`) | yes | 0 | 0 | [[research/structures/igloo]] |
-| 2 | optional | Jungle tree (`jungle`) | yes | 63 | 31 | [[research/structures/jungle-tree]] |
+| 2 | optional | Jungle tree (`jungle`) | yes | 48 | 31 | [[research/structures/jungle-tree]] |
 | 2 | optional | Jungle Temple (`jungle_temple`) | yes | 1 | 1 | [[research/structures/jungle-temple]] |
-| 2 | optional | Mangrove Swamp (`mangrove_swamp`) | yes | 27 | 28 | [[research/structures/mangrove-swamp]] |
-| 2 | optional | Monster Room (`monster_room`) | yes | 5 | 0 | [[research/structures/monster-room]] |
-| 2 | optional | Ocean Ruins (`ocean_ruins`) | yes | 12 | 12 | [[research/structures/ocean-ruins]] |
-| 2 | optional | Shipwreck (`shipwreck`) | yes | 15 | 1 | [[research/structures/shipwreck]] |
+| 2 | optional | Mangrove Swamp (`mangrove_swamp`) | yes | 26 | 28 | [[research/structures/mangrove-swamp]] |
+| 2 | optional | Monster Room (`monster_room`) | yes | 1 | 0 | [[research/structures/monster-room]] |
+| 2 | optional | Ocean Ruins (`ocean_ruins`) | yes | 17 | 12 | [[research/structures/ocean-ruins]] |
+| 2 | optional | Shipwreck (`shipwreck`) | yes | 2 | 1 | [[research/structures/shipwreck]] |
 | 2 | optional | Snowy plains and frozen peaks (`snowy_tundra`) | yes | 7 | 27 | [[research/structures/snowy-tundra]] |
 | 2 | optional | Swamp Hut (`swamp_hut`) | yes | 0 | 0 | [[research/structures/swamp-hut]] |
-| 2 | optional | Warm ocean and coral reef (`warm_ocean`) | yes | 42 | 32 | [[research/structures/warm-ocean]] |
+| 2 | optional | Warm ocean and coral reef (`warm_ocean`) | yes | 43 | 32 | [[research/structures/warm-ocean]] |
 | 3 | main | Deep Dark (`deep_dark`) | yes | 38 | 293 | [[research/structures/deep-dark]] |
 | 3 | main | Dripstone Cave (`dripstone_cave`) | yes | 3 | 241 | [[research/structures/dripstone-cave]] |
 | 3 | main | Pale Garden (`pale_garden`) | yes | 34 | 267 | [[research/structures/pale-garden]] |
@@ -288,6 +288,7 @@ None.
 
 | Item | Tier | Unlock |
 | --- | --- | --- |
+| `abandoned_camp_map` | 2 | abandoned_camp_cache |
 | `acacia_hanging_sign` | 1 | savanna |
 | `acacia_leaves` | 1 | savanna |
 | `acacia_log` | 1 | savanna |
@@ -348,7 +349,7 @@ None.
 | `bubble_coral_fan` | 2 | warm_ocean |
 | `buried_ancient_city_map` | 2 | abandoned_camp_cache |
 | `buried_mineshaft_map` | 2 | abandoned_camp_cache |
-| `buried_treasure_map` | 2 | shipwreck |
+| `buried_treasure_map` | 2 | ocean_ruins |
 | `cactus` | 2 | desert |
 | `cactus_flower` | 2 | badlands |
 | `calcite` | 3 | amethyst_geode |
@@ -385,7 +386,7 @@ None.
 | `cocoa_beans` | 2 | jungle |
 | `conduit` | 2 | buried_treasure |
 | `cooked_rabbit` | 1 | spruce_taiga |
-| `copper_nautilus_armor` | 2 | shipwreck |
+| `copper_nautilus_armor` | 2 | ocean_ruins |
 | `cut_red_sandstone` | 2 | badlands |
 | `cut_red_sandstone_slab` | 2 | badlands |
 | `cyan_bundle` | 2 | desert |
@@ -435,7 +436,7 @@ None.
 | `dead_tube_coral_block` | 2 | warm_ocean |
 | `dead_tube_coral_fan` | 2 | warm_ocean |
 | `desert_pyramid_map` | 2 | abandoned_camp_cache |
-| `diamond_nautilus_armor` | 2 | shipwreck |
+| `diamond_nautilus_armor` | 2 | ocean_ruins |
 | `disc_fragment_5` | 3 | ancient_city |
 | `dune_armor_trim_smithing_template` | 3 | desert_pyramid |
 | `echo_shard` | 3 | ancient_city |
@@ -453,7 +454,7 @@ None.
 | `glow_item_frame` | 3 | lush_caves |
 | `glow_lichen` | 3 | lush_caves |
 | `goat_horn` | 2 | snowy_tundra |
-| `golden_nautilus_armor` | 2 | shipwreck |
+| `golden_nautilus_armor` | 2 | ocean_ruins |
 | `green_bundle` | 2 | desert |
 | `green_concrete` | 2 | desert |
 | `green_concrete_powder` | 2 | desert |
@@ -469,7 +470,7 @@ None.
 | `horn_coral_block` | 2 | warm_ocean |
 | `horn_coral_fan` | 2 | warm_ocean |
 | `ice` | 2 | snowy_tundra |
-| `iron_nautilus_armor` | 2 | shipwreck |
+| `iron_nautilus_armor` | 2 | ocean_ruins |
 | `jungle_boat` | 2 | jungle |
 | `jungle_button` | 2 | jungle |
 | `jungle_chest_boat` | 2 | jungle |
@@ -664,7 +665,7 @@ None.
 | `torchflower` | 2 | ocean_ruins |
 | `torchflower_seeds` | 2 | ocean_ruins |
 | `totem_of_undying` | 3 | woodland_mansion |
-| `tropical_fish_bucket` | 2 | mangrove_swamp |
+| `tropical_fish_bucket` | 2 | warm_ocean |
 | `tube_coral` | 2 | warm_ocean |
 | `tube_coral_block` | 2 | warm_ocean |
 | `tube_coral_fan` | 2 | warm_ocean |

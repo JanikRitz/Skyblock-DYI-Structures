@@ -28,4 +28,4 @@ shaper and wayfinder trim templates and the Relic disc. Decorated pots follow.
 ## Open Questions
 
 - How fast should gravel turn suspicious without trivializing archaeology?
-- Copper for the brush must be available at tier 1 (drowned or camp loot) - confirm.
+- Confirm drowned conversion supplies the copper needed for a brush at tier 1.

@@ -2,6 +2,8 @@
 
 **Status:** An older activation prototype is implemented; the revised starting design
 below is not yet implemented (definitions in `research/progression/00-mechanics.toml`).
+The [camp preview](camp-preview.html) shows the current island template and an example
+of the proposed restoration; it distinguishes the current and planned chest contents.
 
 ## Progression Role
 
@@ -21,12 +23,12 @@ later biome, structure or End unlocks such as `pasture`.
 - Break the extinguished campfire to recover charcoal, craft and place a replacement lit
   campfire at the campsite, and place a crafting table. No cobblestone, furnace, upgraded
   floor, or other restoration materials are required.
-- The first successful restoration awards one lava bucket and one ice block in the camp
-  chest. The chest starts empty, so the player cannot access either item beforehand.
+- The first successful restoration awards one lava bucket, one ice block and one oak
+  sapling in the camp chest. The chest starts empty.
 - The award must be delivered exactly once without overwriting existing chest contents,
   even when the chest is missing or full at activation or the world is reloaded.
 - The restored camp continues to restock small amounts of sticks, apples and oak saplings.
-  The intended timing and full vanilla camp loot remain subject to testing.
+  Full vanilla camp loot and crop starts are not part of this design.
 
 The original campfire yields two charcoal when broken normally. The replacement needs
 three logs, three sticks, and one charcoal; the crafting table also needs planks. The
@@ -67,19 +69,22 @@ and does not restock the full vanilla camp barrel and common-chest tables.
 
 ## Rewards and Unlocks
 
-- **Restored camp (tier 0, main):** one lava bucket and one ice block, then the chest restocks small amounts of sticks, apples and oak
-  saplings on a cooldown. The eventual full implementation will also use the vanilla
-  `barrels/abandoned_camp_barrel` and `chests/abandoned_camp_common_chest` tables. The overgrown
-  crop patch also yields pumpkin seeds, carrots and potatoes, which are the island's basic crops.
+- **Restored camp (tier 0, main):** one lava bucket, one ice block and one oak sapling,
+  then small amounts of sticks, apples and oak saplings on a cooldown. There is no
+  full camp-loot table or crop patch reward.
 - **Hidden cache (`abandoned_camp_cache`, tier 2, optional):** bury an oxidized copper chest and
   an oxidized copper lantern under the camp, next to cobblestone or mossy cobblestone walls. It
   then restocks slowly from `chests/abandoned_camp_secret_chest`: a diamond or potions, iron, gold
   and copper ingots, iron gear and explorer maps. It is gated to tier 2 because of the diamonds
-  and gold. The oxidized chest comes from the copper oxidation process.
+  and gold. The cache also provides the abandoned camp map, which would otherwise be
+  unavailable after removing the initial camp loot. How to populate a usable map with
+  vanilla camp generation disabled needs testing. The oxidized chest comes from the copper
+  oxidation process.
 
 The other tier-0 basics are universal processes, not camp rewards:
 
-- Water from the awarded ice, or from rain filling a cauldron.
+- Water from the awarded ice; bone meal can convert full-height falling water to a
+  seagrass-contained source. Rain filling a cauldron is another route.
 - Cobblestone, stone and obsidian generators.
 - Oak trees, plus bee nests when saplings grow near flowers.
 - Bone meal flowers and grass.
@@ -95,11 +100,10 @@ The other tier-0 basics are universal processes, not camp rewards:
 ## Open Questions
 
 - Restock timing and trigger: daily timer, sleeping in the straw bed, or a vault-style key?
-- Should the common chest's spyglass, saddle and copper armor be toned down for tier 0?
 - Bone meal flowers on grass need `minecraft:flower_plains` in `plains.json`. Its feature list
   is currently empty, so bone meal would only grow grass. Is that intended?
-- Copper reaches tier 0 through drowned and smelted camp copper gear. That puts lightning rods,
+- Copper reaches tier 0 through drowned. That puts lightning rods,
   charged-creeper heads and copper golems very early. Is this acceptable?
 - How close to the original campsite must the replacement campfire and crafting table be?
 - How should the one-off reward be safely delivered if the chest is full or missing?
-- Can a clean-world player reliably obtain a second water source for an infinite pool?
+- Verify the falling-water and bone-meal route in a clean world.

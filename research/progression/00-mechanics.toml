@@ -5,8 +5,8 @@
 
 # The island is placed by skstru_world:place_island (structure skyblock_tent): dirt, grass, one
 # oak tree, a white wool stair tent on oak fences, an extinguished campfire, a red cushion and
-# an initially empty chest. Camp restoration awards one lava bucket and one ice block in the
-# chest. The whole Overworld is a fixed `plains` biome
+# an initially empty chest. Camp restoration awards one lava bucket, one ice block and one
+# oak sapling in the chest. The whole Overworld is a fixed `plains` biome
 # (dimension/overworld.json), so natural spawning follows plains.json. Night spawns on the main
 # line are deliberately limited to the four "classic" Overworld monsters: zombie (rotten flesh,
 # 10% iron nugget, rare carrot/potato), skeleton (bones -> bone meal, arrows), spider (string)
@@ -27,7 +27,7 @@ mobs = ["zombie", "skeleton", "spider", "creeper"]
 
 # First mandatory milestone: replace the extinguished campfire and place a crafting table.
 # Breaking the original campfire gives charcoal for a replacement without cobblestone. Activation
-# awards one lava bucket and one ice block in the chest, then restocks starter supplies over time.
+# awards one lava bucket, one ice block and one sapling, then restocks starter supplies over time.
 [[unlock]]
 id = "abandoned_camp"
 name = "Abandoned Camp restoration"
@@ -36,11 +36,10 @@ route = "main"
 note = "research/structures/abandoned-camp"
 after = ["starter_island"]
 method = "structure"
-summary = "Replace the extinguished campfire and place a crafting table; the camp chest awards one lava bucket and one ice block, then restocks starter supplies."
+summary = "Replace the extinguished campfire and place a crafting table; the empty camp chest awards one lava bucket, one ice block and one oak sapling, then restocks starter supplies."
 build = ["campfire", "crafting_table"]
-gives = ["pumpkin_seeds", "carrot", "potato"]
-once = ["lava_bucket", "ice"]
-loot = ["barrels/abandoned_camp_barrel", "chests/abandoned_camp_common_chest"]
+gives = ["stick", "apple", "oak_sapling"]
+once = ["lava_bucket", "ice", "oak_sapling"]
 
 # Vanilla camps rarely hide an oxidized copper chest under the camp with better loot. Here the
 # player buries an oxidized copper chest (and lantern) beneath the restored camp; it then acts as
@@ -54,8 +53,9 @@ route = "optional"
 note = "research/structures/abandoned-camp"
 after = ["abandoned_camp"]
 method = "vault"
-summary = "Bury an oxidized copper chest with an oxidized copper lantern under the restored camp; it slowly restocks from the vanilla abandoned-camp secret chest loot."
+summary = "Bury an oxidized copper chest with an oxidized copper lantern under the restored camp; it provides an abandoned camp map and slowly restocks from the vanilla secret chest loot."
 build = ["oxidized_copper_chest", "oxidized_copper_lantern", "mossy_cobblestone_wall|cobblestone_wall"]
+gives = ["abandoned_camp_map"]
 loot = ["chests/abandoned_camp_secret_chest"]
 
 # ============================================================================ placement
@@ -175,10 +175,22 @@ loot = ["charged_creeper/wither_skeleton"]
 # --- Water, lava and stone ---
 
 [[process]]
+id = "empty_starter_lava_bucket"
+requires = ["once:lava_bucket"]
+gives = ["bucket"]
+note = "Placing the starter lava source leaves an empty bucket; the placed lava source is not replenished."
+
+[[process]]
 id = "water_from_ice"
 requires = ["ice|once:ice", "bucket"]
 gives = ["water_bucket"]
-note = "Breaking ice over a block leaves a water source; two sources make an infinite water pool."
+note = "Breaking ice over a supporting block leaves a water source that can be collected in the emptied lava bucket."
+
+[[process]]
+id = "water_from_bone_meal"
+requires = ["water_bucket", "bone_meal", "dirt|grass_block|cobblestone"]
+gives = ["water_bucket"]
+note = "Bone meal grows seagrass in full-height falling water over a suitable block; the seagrass contains a new water source."
 
 [[process]]
 id = "water_from_rain"
@@ -214,7 +226,7 @@ note = "Lava flowing over soul soil next to blue ice forms basalt."
 
 [[process]]
 id = "oak_tree_growth"
-requires = ["oak_sapling", "dirt|grass_block"]
+requires = ["oak_sapling|once:oak_sapling", "dirt|grass_block"]
 gives = ["oak_log", "oak_leaves"]
 note = "Normal and fancy (big) oak trees; leaves drop saplings, sticks and apples."
 
@@ -271,7 +283,7 @@ gives = ["big_dripleaf"]
 
 [[process]]
 id = "bone_meal_underwater"
-requires = ["bone_meal", "water_bucket", "sand|dirt|gravel"]
+requires = ["bone_meal", "water_bucket", "sand|dirt|gravel|grass_block|cobblestone"]
 gives = ["seagrass"]
 note = "Bone meal on an underwater block grows seagrass (coral only in warm oceans)."
 
